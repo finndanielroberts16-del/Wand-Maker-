@@ -12,15 +12,20 @@ h1{text-align:center;color:#d4af37;margin:0 0 18px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 label{display:block;color:#f3d97c;font-weight:bold;font-size:.9rem;margin:10px 0 4px}
 select,input{width:100%;padding:8px;border-radius:8px;border:1px solid #2c334d;background:#10131f;color:#fff}
-.btns{display:flex;gap:10px;margin-top:14px}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 button{flex:1;padding:10px;border-radius:8px;border:1px solid #d4af37;background:none;color:#f3d97c;font-weight:bold;cursor:pointer}
 button:hover{background:#d4af37;color:#0f111a}
+.cast-btn{background:#d4af37;color:#0f111a}
+.cast-btn:hover{background:#f3d97c}
 .preview{background:#111421;border:1px solid #2c334d;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
-.stage{height:150px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(212,175,55,.15),transparent 70%);border-radius:10px;margin-bottom:14px}
-.wand{display:flex;align-items:center;transform-origin:left center;transition:.2s}
+.stage{height:165px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(212,175,55,.15),transparent 70%);border-radius:10px;margin-bottom:14px;position:relative;overflow:hidden}
+.wand{display:flex;align-items:center;transform-origin:left center;transition:.18s}
 .pommel{width:20px;height:20px;border-radius:50%;margin-right:-4px;background:#cbbba0}
 .shaft{height:14px;width:220px;border-radius:4px 50% 50% 4px;background:#cbbba0;transition:.2s}
-.tip{width:20px;height:20px;border-radius:50%;margin-left:-10px;background:#fff5bd;box-shadow:0 0 18px 8px #ff8800;transition:.2s}
+.tip{width:20px;height:20px;border-radius:50%;margin-left:-10px;background:#fff5bd;box-shadow:0 0 18px 8px #ff8800;transition:.15s;position:relative}
+.spell-banner{position:absolute;top:10px;right:14px;color:#f3d97c;font-style:italic;font-size:.95rem;opacity:0;transition:opacity .3s}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:fly .65s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2)}}
 h2{color:#d4af37;margin:0 0 6px;font-size:1.2rem}
 .specs{color:#f3d97c;font-size:.9rem;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #2c334d}
 p{font-size:.92rem;line-height:1.5;margin:0 0 8px}
@@ -69,12 +74,14 @@ p{font-size:.92rem;line-height:1.5;margin:0 0 8px}
 <option value="-9">Whippy</option>
 </select>
 <div class="btns">
+<button class="cast-btn" onclick="cast()">Cast Spell</button>
 <button onclick="rnd()">Randomize</button>
 <button onclick="cpy()">Copy Profile</button>
 </div>
 </div>
 <div class="preview">
-<div class="stage">
+<div class="stage" id="stg">
+<div class="spell-banner" id="sp">Lumos Maxima!</div>
 <div class="wand" id="wand">
 <div class="pommel" id="pom"></div>
 <div class="shaft" id="shf"></div>
@@ -109,6 +116,7 @@ const C=[
 ["Thestral Tail Hair","#ebd6ff","#994dff","An elusive core mastered only by witches and wizards who understand loss."],
 ["Veela Hair","#ffe6f5","#ff4da6","Temperamental and fiercely expressive, amplifying emotional spellcasting."]
 ];
+const SP=["Lumos Maxima!","Expelliarmus!","Expecto Patronum!","Protego!","Stupefy!","Wingardium Leviosa!","Accio!"];
 function go(){
 const w=W[document.getElementById("w").value];
 const c=C[document.getElementById("c").value];
@@ -131,6 +139,32 @@ document.getElementById("tit").textContent=w[0]+" & "+c[0];
 document.getElementById("spc").textContent=l+'" • '+f.options[f.selectedIndex].text+" • "+h.options[h.selectedIndex].text;
 document.getElementById("wl").textContent=w[3];
 document.getElementById("cl").textContent=c[3];
+}
+function cast(){
+const c=C[document.getElementById("c").value];
+const wand=document.getElementById("wand");
+const tip=document.getElementById("tip");
+const f=parseFloat(document.getElementById("f").value);
+wand.style.transform="rotate("+(f-12)+"deg)";
+tip.style.boxShadow="0 0 36px 18px "+c[2];
+setTimeout(()=>{wand.style.transform="rotate("+f+"deg)";tip.style.boxShadow="0 0 18px 8px "+c[2]},220);
+const sp=document.getElementById("sp");
+sp.textContent=SP[Math.floor(Math.random()*SP.length)];
+sp.style.color=c[1];
+sp.style.opacity="1";
+setTimeout(()=>{sp.style.opacity="0"},1100);
+for(let i=0;i<14;i++){
+const d=document.createElement("div");
+d.className="spark";
+d.style.background=i%2?c[1]:c[2];
+d.style.boxShadow="0 0 8px "+c[2];
+d.style.left="8px";
+d.style.top="8px";
+d.style.setProperty("--tx",(40+Math.random()*95)+"px");
+d.style.setProperty("--ty",(-55+Math.random()*110)+"px");
+tip.appendChild(d);
+setTimeout(()=>d.remove(),650);
+}
 }
 function rnd(){
 ["w","c","h","f"].forEach(id=>{const e=document.getElementById(id);e.selectedIndex=Math.floor(Math.random()*e.options.length)});
