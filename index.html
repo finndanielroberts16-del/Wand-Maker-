@@ -1,180 +1,323 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101d">
 <title>Arcane Wand Crafter</title>
 <style>
-body{margin:0;padding:20px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#0f111a;color:#e6e8f0;font-family:Georgia,serif}
-.card{width:100%;max-width:850px;background:#181c2b;border:1px solid #2c334d;border-radius:16px;padding:24px}
-h1{text-align:center;color:#d4af37;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:22px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-label{display:block;color:#f3d97c;font-weight:bold;font-size:.9rem;margin:10px 0 4px}
-select,input{width:100%;padding:8px;border-radius:8px;border:1px solid #2c334d;background:#10131f;color:#fff}
-.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-button{flex:1;padding:10px;border-radius:8px;border:1px solid #d4af37;background:none;color:#f3d97c;font-weight:bold;cursor:pointer}
-button:hover{background:#d4af37;color:#0f111a}
-.cast-btn{background:#d4af37;color:#0f111a}
-.cast-btn:hover{background:#f3d97c}
-.preview{background:#111421;border:1px solid #2c334d;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
-.stage{height:165px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(212,175,55,.15),transparent 70%);border-radius:10px;margin-bottom:14px;position:relative;overflow:hidden}
-.wand{display:flex;align-items:center;transform-origin:left center;transition:.18s}
-.pommel{width:20px;height:20px;border-radius:50%;margin-right:-4px;background:#cbbba0}
-.shaft{height:14px;width:220px;border-radius:4px 50% 50% 4px;background:#cbbba0;transition:.2s}
-.tip{width:20px;height:20px;border-radius:50%;margin-left:-10px;background:#fff5bd;box-shadow:0 0 18px 8px #ff8800;transition:.15s;position:relative}
-.spell-banner{position:absolute;top:10px;right:14px;color:#f3d97c;font-style:italic;font-size:.95rem;opacity:0;transition:opacity .3s}
-.spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:fly .65s ease-out forwards}
-@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2)}}
-h2{color:#d4af37;margin:0 0 6px;font-size:1.2rem}
-.specs{color:#f3d97c;font-size:.9rem;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #2c334d}
-p{font-size:.92rem;line-height:1.5;margin:0 0 8px}
+:root{
+  --gold:#e7c66b;--gold-bright:#ffe7a0;--ink:#10101d;--panel:#1b1b2c;
+  --panel-2:#141525;--line:rgba(231,198,107,.22);--muted:#b9b4c9;
+  --core:#ffb52e;--core-soft:#fff0b3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:28px 16px;color:#f4f0e8;
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(103,75,155,.28),transparent 48%),
+    radial-gradient(circle at 12% 80%,rgba(44,86,112,.16),transparent 32%),
+    #0d0e18;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+  background-image:radial-gradient(#f4d98b 1px,transparent 1px);
+  background-size:57px 57px;mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+button,select,input{font:inherit}
+.shell{width:min(1060px,100%);margin:auto;position:relative}
+header{text-align:center;margin:0 0 24px}
+.eyebrow{color:#b9a6e8;text-transform:uppercase;letter-spacing:.24em;font:700 .7rem system-ui,sans-serif}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.05;margin:9px 0;color:var(--gold-bright);text-shadow:0 0 28px rgba(231,198,107,.2)}
+.subtitle{color:var(--muted);margin:0;font-style:italic}
+.card{
+  background:linear-gradient(145deg,rgba(32,31,51,.97),rgba(19,20,34,.98));
+  border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);
+  box-shadow:0 24px 80px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.035);
+}
+.layout{display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.12fr);gap:24px}
+.section-title{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:1.12rem;margin:0 0 14px}
+.section-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.field{min-width:0;margin-bottom:12px}
+.field.wide{grid-column:1/-1}
+label{display:flex;justify-content:space-between;gap:8px;color:#f0d994;font-size:.88rem;font-weight:bold;margin:0 0 6px}
+.value{color:#fff0b3;font-weight:normal}
+select{
+  width:100%;padding:11px 12px;border:1px solid #3a3854;border-radius:10px;
+  background:#111220;color:#f8f4eb;outline:none;min-height:43px;
+}
+select:focus,input:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0 3px;cursor:pointer}
+.range-ends{display:flex;justify-content:space-between;color:#928da6;font: .72rem system-ui,sans-serif}
+.actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px;margin-top:9px}
+button{
+  border:1px solid rgba(231,198,107,.65);border-radius:10px;padding:11px 9px;
+  background:rgba(231,198,107,.06);color:#f4d98b;font-weight:bold;cursor:pointer;
+  transition:transform .16s,background .16s,border-color .16s,box-shadow .16s;
+}
+button:hover{background:rgba(231,198,107,.16);border-color:var(--gold-bright);transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(135deg,#f0d887,#bd8e38);color:#211a13;border-color:#f8df98;box-shadow:0 5px 20px rgba(213,168,71,.18)}
+button.primary:hover{background:linear-gradient(135deg,#fff0b3,#d8ad55);box-shadow:0 7px 24px rgba(213,168,71,.28)}
+.preview-panel{min-width:0;background:linear-gradient(180deg,rgba(12,13,25,.75),rgba(20,20,36,.8));border:1px solid rgba(255,255,255,.07);border-radius:17px;padding:15px}
+.preview-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.preview-top .section-title{margin:0;flex:1}
+.status{font: .68rem system-ui,sans-serif;color:#b7a8d8;border:1px solid rgba(183,168,216,.25);border-radius:99px;padding:5px 8px;white-space:nowrap}
+.stage{
+  height:230px;position:relative;overflow:hidden;border-radius:13px;
+  background:radial-gradient(ellipse at 50% 52%,rgba(208,168,88,.18),transparent 48%),
+    radial-gradient(ellipse at 50% 110%,rgba(109,79,159,.19),transparent 60%),#10111f;
+  border:1px solid rgba(231,198,107,.12);display:flex;align-items:center;justify-content:center;
+}
+.stage:before,.stage:after{content:"";position:absolute;inset:12px;border:1px solid rgba(231,198,107,.07);border-radius:9px;pointer-events:none}
+.stage:after{inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.035) 48%,transparent 70%);transform:translateX(-100%);animation:stageShimmer 9s ease-in-out infinite}
+@keyframes stageShimmer{0%,65%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.wand-wrap{position:relative;z-index:2;display:flex;align-items:center;transform-origin:50% 50%;transition:transform .25s ease;filter:drop-shadow(0 7px 5px rgba(0,0,0,.35))}
+.wand{height:18px;width:min(330px,66vw);display:flex;align-items:center;position:relative;transform:rotate(-2deg)}
+.pommel{width:21px;height:23px;flex:0 0 21px;border-radius:50% 7px 7px 50%;background:linear-gradient(135deg,#e9d7b9,#765b40);box-shadow:inset -4px 0 5px #392b22}
+.grip{height:23px;width:47px;flex:0 0 47px;margin-left:-2px;border-radius:5px;background:linear-gradient(90deg,#4c3027,#d1a35c 35%,#583a2a 70%,#241b1b);position:relative;z-index:1;box-shadow:inset 0 2px 4px rgba(255,255,255,.2),inset 0 -3px 4px rgba(0,0,0,.5)}
+.shaft{height:12px;flex:1;min-width:0;border-radius:3px 70% 70% 3px;position:relative;overflow:hidden;background:linear-gradient(180deg,#f1dfbb,#9a7651 55%,#4e382a);box-shadow:inset 0 2px 2px rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.5)}
+.shaft:after{content:"";position:absolute;left:10%;right:8%;top:2px;height:2px;background:rgba(255,255,255,.28);border-radius:100%}
+.tip{width:12px;height:15px;flex:0 0 12px;margin-left:-3px;border-radius:3px 80% 80% 3px;background:var(--core-soft);box-shadow:0 0 15px 5px var(--core);position:relative;z-index:2}
+.handle-ring{position:absolute;top:-2px;bottom:-2px;width:4px;background:linear-gradient(90deg,#8b6424,#ffe7a0,#a47727);border-radius:4px}
+.handle-ring.r1{left:8px}.handle-ring.r2{left:20px}.handle-ring.r3{left:32px}
+.handle-spiral{position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 6px,rgba(25,14,9,.55) 6px 9px);border-radius:5px}
+.spell-banner{position:absolute;z-index:4;top:17px;left:10px;right:10px;text-align:center;color:var(--core-soft);font-size:clamp(1rem,3vw,1.25rem);font-style:italic;text-shadow:0 0 14px var(--core);opacity:0;transform:translateY(7px);pointer-events:none}
+.spell-banner.show{animation:spellReveal 1.8s ease both}
+@keyframes spellReveal{0%{opacity:0;transform:translateY(8px) scale(.96)}15%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-5px) scale(1.02)}}
+.spark{position:absolute;z-index:5;width:var(--size,6px);height:var(--size,6px);border-radius:50%;background:var(--spark-color);box-shadow:0 0 8px 2px var(--spark-glow);pointer-events:none;animation:sparkFly var(--duration,850ms) ease-out forwards}
+@keyframes sparkFly{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.05)}}
+.ring{position:absolute;z-index:1;width:22px;height:22px;border:2px solid var(--core);border-radius:50%;opacity:0;pointer-events:none}
+.ring.burst{animation:ringBurst .8s ease-out}
+@keyframes ringBurst{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(8)}}
+.info{padding:17px 5px 4px}
+h2{margin:0 0 7px;color:#f2d98d;font-size:1.35rem}
+.specs{color:#c7b9e4;font: .82rem system-ui,sans-serif;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(231,198,107,.16)}
+.description{color:#d2cddd;font-size:.91rem;line-height:1.55;margin:0 0 8px}
+.description strong{color:#f0d994}
+.magic-note{margin-top:14px;padding:11px 12px;border:1px solid rgba(231,198,107,.13);border-radius:10px;color:#bdb5cc;font-size:.8rem;line-height:1.45;background:rgba(255,255,255,.025)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#29243a;border:1px solid var(--line);border-radius:99px;padding:10px 16px;color:#fff0b3;box-shadow:0 8px 30px #0008;z-index:20;transition:.25s;font: .86rem system-ui,sans-serif;max-width:calc(100% - 30px);text-align:center}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#77738a;font: .72rem system-ui,sans-serif;margin:17px 0 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.stage{height:205px}}
+@media(max-width:430px){body{padding:20px 10px}.card{padding:14px}.controls{grid-template-columns:1fr}.field.wide{grid-column:auto}.actions{grid-template-columns:1fr 1fr}.actions .primary{grid-column:1/-1}.stage{height:180px}.wand{width:75vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>Arcane Wand Crafter</h1>
-<div class="grid">
-<div>
-<label>Wand Wood</label>
-<select id="w" onchange="go()">
-<option value="0">Holly (Pale Ivory)</option>
-<option value="1">Yew (Crimson-Brown)</option>
-<option value="2">Elder (Ashen Grey)</option>
-<option value="3">Hawthorn (Chestnut)</option>
-<option value="4">Vine (Mossy Olive)</option>
-<option value="5">Willow (Golden Blonde)</option>
-<option value="6">Ebony (Jet Black)</option>
-<option value="7">English Oak (Amber)</option>
-<option value="8">Rowan (Reddish Russet)</option>
-</select>
-<label>Magical Core</label>
-<select id="c" onchange="go()">
-<option value="0">Phoenix Feather (Gold Glow)</option>
-<option value="1">Dragon Heartstring (Crimson Glow)</option>
-<option value="2">Unicorn Hair (Ice-Blue Glow)</option>
-<option value="3">Thestral Tail Hair (Violet Glow)</option>
-<option value="4">Veela Hair (Rose-Pink Glow)</option>
-</select>
-<label>Handle Style</label>
-<select id="h" onchange="go()">
-<option value="0">Gold Ringed</option>
-<option value="1">Spiral Carved</option>
-<option value="2">Classic Smooth</option>
-</select>
-<label>Length: <span id="lt">11.5"</span></label>
-<input type="range" id="l" min="9" max="15" step="0.25" value="11.5" oninput="go()">
-<label>Flexibility</label>
-<select id="f" onchange="go()">
-<option value="0">Unyielding</option>
-<option value="-1.5">Rigid</option>
-<option value="-3">Slightly Yielding</option>
-<option value="-4.5" selected>Reasonably Springy</option>
-<option value="-6.5">Swishy</option>
-<option value="-9">Whippy</option>
-</select>
-<div class="btns">
-<button class="cast-btn" onclick="cast()">Cast Spell</button>
-<button onclick="rnd()">Randomize</button>
-<button onclick="cpy()">Copy Profile</button>
-</div>
-</div>
-<div class="preview">
-<div class="stage" id="stg">
-<div class="spell-banner" id="sp">Lumos Maxima!</div>
-<div class="wand" id="wand">
-<div class="pommel" id="pom"></div>
-<div class="shaft" id="shf"></div>
-<div class="tip" id="tip"></div>
-</div>
-</div>
-<div>
-<h2 id="tit">Holly &amp; Phoenix Feather</h2>
-<div class="specs" id="spc">11.5" • Reasonably Springy • Gold Ringed</div>
-<p id="wl"></p>
-<p id="cl"></p>
-</div>
-</div>
-</div>
-</div>
+<main class="shell">
+  <header>
+    <div class="eyebrow">The Enchanted Workshop</div>
+    <h1>Arcane Wand Crafter</h1>
+    <p class="subtitle">Shape a wand. Discover its magic. Find your spark.</p>
+  </header>
+
+  <section class="card">
+    <div class="layout">
+      <section aria-label="Wand customisation">
+        <h3 class="section-title">Craft your wand</h3>
+        <div class="controls">
+          <div class="field wide">
+            <label for="w">Wand wood</label>
+            <select id="w">
+              <option value="0">Holly · Pale Ivory</option><option value="1">Yew · Crimson-Brown</option>
+              <option value="2">Elder · Ashen Grey</option><option value="3">Hawthorn · Chestnut</option>
+              <option value="4">Vine · Mossy Olive</option><option value="5">Willow · Golden Blonde</option>
+              <option value="6">Ebony · Jet Black</option><option value="7">English Oak · Amber</option>
+              <option value="8">Rowan · Reddish Russet</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="c">Magical core</label>
+            <select id="c">
+              <option value="0">Phoenix Feather · Gold Glow</option><option value="1">Dragon Heartstring · Crimson Glow</option>
+              <option value="2">Unicorn Hair · Ice-Blue Glow</option><option value="3">Thestral Tail Hair · Violet Glow</option>
+              <option value="4">Veela Hair · Rose-Pink Glow</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="h">Handle style</label>
+            <select id="h"><option value="0">Gold Ringed</option><option value="1">Spiral Carved</option><option value="2">Classic Smooth</option></select>
+          </div>
+          <div class="field wide">
+            <label for="l">Length <span class="value" id="lt">11.5"</span></label>
+            <input type="range" id="l" min="9" max="15" step=".25" value="11.5">
+            <div class="range-ends"><span>9"</span><span>15"</span></div>
+          </div>
+          <div class="field wide">
+            <label for="f">Flexibility</label>
+            <select id="f">
+              <option value="0">Unyielding</option><option value="-1.5">Rigid</option>
+              <option value="-3">Slightly Yielding</option><option value="-4.5" selected>Reasonably Springy</option>
+              <option value="-6.5">Swishy</option><option value="-9">Whippy</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="castBtn" type="button">✧ Cast Spell</button>
+          <button id="randomBtn" type="button">⟳ Randomize</button>
+          <button id="copyBtn" type="button">▣ Copy Profile</button>
+        </div>
+        <div class="magic-note">Every wand is unique. Try different combinations of wood and core, then cast a spell to see its magic burst into life.</div>
+      </section>
+
+      <section class="preview-panel" aria-label="Wand preview">
+        <div class="preview-top"><h3 class="section-title">Wand preview</h3><span class="status" id="status">READY TO CRAFT</span></div>
+        <div class="stage" id="stage">
+          <div class="spell-banner" id="spellBanner" aria-live="polite"></div>
+          <div class="ring" id="magicRing"></div>
+          <div class="wand-wrap" id="wandWrap">
+            <div class="wand" id="wand">
+              <div class="pommel" id="pommel"></div>
+              <div class="grip" id="grip"></div>
+              <div class="shaft" id="shaft"></div>
+              <div class="tip" id="tip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h2 id="title">Holly &amp; Phoenix Feather</h2>
+          <div class="specs" id="specs">11.5" · Reasonably Springy · Gold Ringed</div>
+          <p class="description"><strong>Wood lore:</strong> <span id="woodLore"></span></p>
+          <p class="description"><strong>Core lore:</strong> <span id="coreLore"></span></p>
+        </div>
+      </section>
+    </div>
+  </section>
+  <footer>✦ Crafted in the Arcane Workshop ✦</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+"use strict";
 const W=[
-["Holly","#f2eadf","#b5a387","Protective wood suited to bold casters on spiritual or dangerous quests."],
-["Yew","#b54836","#4d180f","Fierce and enduring wood prized for duelling and high-stakes magic."],
-["Elder","#857d73","#332f2a","The rarest of wand woods, demanding extraordinary skill and destiny."],
-["Hawthorn","#c29267","#5e3f24","Complex wood that excels equally at healing charms and defensive hexes."],
-["Vine","#8c9458","#3c4220","Seeks owners with hidden depths and strong vision, reacting to subtle intent."],
-["Willow","#dec485","#7d6838","Uncommon wood with natural affinity for non-verbal and restorative magic."],
-["Ebony","#52525c","#121217","Jet-black wood favouring combative magic and Transfiguration."],
-["English Oak","#cc9456","#63411c","Loyal companion demanding strength, courage, and affinity with nature."],
-["Rowan","#db805c","#73361d","Renowned for producing the strongest and hardest-to-break protective charms."]
+ ["Holly","#f2eadf","#b5a387","Protective wood suited to bold casters on spiritual or dangerous quests."],
+ ["Yew","#b54836","#4d180f","Fierce and enduring wood prized for duelling and high-stakes magic."],
+ ["Elder","#857d73","#332f2a","The rarest of wand woods, demanding extraordinary skill and destiny."],
+ ["Hawthorn","#c29267","#5e3f24","Complex wood that excels equally at healing charms and defensive hexes."],
+ ["Vine","#8c9458","#3c4220","Seeks owners with hidden depths and strong vision, reacting to subtle intent."],
+ ["Willow","#dec485","#7d6838","Uncommon wood with natural affinity for non-verbal and restorative magic."],
+ ["Ebony","#52525c","#121217","Jet-black wood favouring combative magic and Transfiguration."],
+ ["English Oak","#cc9456","#63411c","Loyal companion demanding strength, courage, and affinity with nature."],
+ ["Rowan","#db805c","#73361d","Renowned for producing the strongest and hardest-to-break protective charms."]
 ];
 const C=[
-["Phoenix Feather","#fff5bd","#ff8800","Capable of the widest range of magic, though slow to reveal its full loyalty."],
-["Dragon Heartstring","#ffc2c2","#e61919","Produces the most raw power and flamboyant spellwork, learning spells rapidly."],
-["Unicorn Hair","#e6f9ff","#33bbff","Yields the most consistent and faithful magic, rarely turning to the Dark Arts."],
-["Thestral Tail Hair","#ebd6ff","#994dff","An elusive core mastered only by witches and wizards who understand loss."],
-["Veela Hair","#ffe6f5","#ff4da6","Temperamental and fiercely expressive, amplifying emotional spellcasting."]
+ ["Phoenix Feather","#fff5bd","#ff8800","Capable of the widest range of magic, though slow to reveal its full loyalty."],
+ ["Dragon Heartstring","#ffc2c2","#e61919","Produces the most raw power and flamboyant spellwork, learning spells rapidly."],
+ ["Unicorn Hair","#e6f9ff","#33bbff","Yields the most consistent and faithful magic, rarely turning to the Dark Arts."],
+ ["Thestral Tail Hair","#ebd6ff","#994dff","An elusive core mastered only by witches and wizards who understand loss."],
+ ["Veela Hair","#ffe6f5","#ff4da6","Temperamental and fiercely expressive, amplifying emotional spellcasting."]
 ];
-const SP=["Lumos Maxima!","Expelliarmus!","Expecto Patronum!","Protego!","Stupefy!","Wingardium Leviosa!","Accio!"];
+const SPELLS=[
+ ["Lumos Maxima!","A brilliant light blooms from your wand."],
+ ["Expelliarmus!","A sharp flash of magic bursts from the tip."],
+ ["Expecto Patronum!","A shimmering aura dances through the air."],
+ ["Protego!","A protective ring of light ripples outward."],
+ ["Stupefy!","A bright pulse of energy flashes across the stage."],
+ ["Wingardium Leviosa!","A trail of glittering sparks drifts upward."],
+ ["Accio!","A swirling stream of sparks rushes towards the wand."]
+];
+const $=id=>document.getElementById(id);
+const controls=["w","c","h","f","l"];
+let toastTimer,castTimer;
+function selected(){
+ return {wi:+$("w").value,ci:+$("c").value,hi:+$("h").value,fi:+$("f").value,len:+$("l").value};
+}
 function go(){
-const w=W[document.getElementById("w").value];
-const c=C[document.getElementById("c").value];
-const h=document.getElementById("h");
-const l=document.getElementById("l").value;
-const f=document.getElementById("f");
-document.getElementById("lt").textContent=l+'"';
-document.getElementById("pom").style.background="radial-gradient(circle at 30% 30%,"+w[1]+","+w[2]+")";
-const s=document.getElementById("shf");
-s.style.width=(160+(l-9)*25)+"px";
-const g="linear-gradient(180deg,"+w[1]+","+w[2]+")";
-if(h.value=="0")s.style.background="linear-gradient(90deg,transparent 14px,#d4af37 14px,#d4af37 19px,transparent 19px,transparent 32px,#d4af37 32px,#d4af37 37px,transparent 37px,transparent 50px,#d4af37 50px,#d4af37 55px,transparent 55px),"+g;
-else if(h.value=="1")s.style.background="repeating-linear-gradient(120deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 4px,transparent 4px,transparent 12px) 0 0/70px 100% no-repeat,"+g;
-else s.style.background=g;
-const t=document.getElementById("tip");
-t.style.background=c[1];
-t.style.boxShadow="0 0 18px 8px "+c[2];
-document.getElementById("wand").style.transform="rotate("+f.value+"deg)";
-document.getElementById("tit").textContent=w[0]+" & "+c[0];
-document.getElementById("spc").textContent=l+'" • '+f.options[f.selectedIndex].text+" • "+h.options[h.selectedIndex].text;
-document.getElementById("wl").textContent=w[3];
-document.getElementById("cl").textContent=c[3];
+ const v=selected(),w=W[v.wi],c=C[v.ci],handle=$("h").options[$("h").selectedIndex].text,flex=$("f").options[$("f").selectedIndex].text;
+ $("lt").textContent=v.len.toFixed(2).replace(/0$/,"").replace(/\.$/,"")+'"';
+ $("pommel").style.background=`radial-gradient(circle at 30% 30%,${w[1]},${w[2]})`;
+ $("grip").style.background=`linear-gradient(90deg,${w[2]},${w[1]} 35%,${w[2]} 72%,#211b1c)`;
+ const shaft=$("shaft"),lengthPx=175+(v.len-9)*24;
+ shaft.style.flex="0 0 "+lengthPx+"px";
+ const woodGradient=`linear-gradient(180deg,${w[1]},${w[2]} 58%,${w[2]})`;
+ if(v.hi===0){
+   shaft.style.background=`linear-gradient(90deg,transparent 10px,#e4bd62 10px,#e4bd62 14px,transparent 14px,transparent 26px,#e4bd62 26px,#e4bd62 30px,transparent 30px,transparent 42px,#e4bd62 42px,#e4bd62 46px,transparent 46px),${woodGradient}`;
+   $("grip").style.background="linear-gradient(90deg,#694b27,#f0d27d 35%,#765222 70%,#30201a)";
+ }else if(v.hi===1){
+   shaft.style.background=`repeating-linear-gradient(125deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.42) 4px,transparent 4px,transparent 13px),${woodGradient}`;
+   $("grip").style.background=`repeating-linear-gradient(125deg,${w[2]} 0 5px,${w[1]} 5px 10px)`;
+ }else{
+   shaft.style.background=woodGradient;
+   $("grip").style.background=`linear-gradient(180deg,${w[1]},${w[2]})`;
+ }
+ $("tip").style.background=c[1];$("tip").style.boxShadow=`0 0 16px 5px ${c[2]}`;
+ $("wandWrap").style.transform=`rotate(${v.fi}deg)`;
+ $("title").textContent=w[0]+" & "+c[0];
+ $("specs").textContent=`${v.len.toFixed(2).replace(/0$/,"").replace(/\.$/,"")}" · ${flex} · ${handle}`;
+ $("woodLore").textContent=w[3];$("coreLore").textContent=c[3];
+ document.documentElement.style.setProperty("--core",c[2]);
+ document.documentElement.style.setProperty("--core-soft",c[1]);
+}
+function showToast(message){
+ const el=$("toast");el.textContent=message;el.classList.add("visible");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("visible"),2200);
+}
+function sparkBurst(){
+ const stage=$("stage"),tip=$("tip"),c=C[+$("c").value];
+ const stageRect=stage.getBoundingClientRect(),tipRect=tip.getBoundingClientRect();
+ const originX=tipRect.left+tipRect.width/2-stageRect.left;
+ const originY=tipRect.top+tipRect.height/2-stageRect.top;
+ const count=window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:34;
+ for(let i=0;i<count;i++){
+   const d=document.createElement("i");d.className="spark";
+   const angle=(Math.PI*2*i/count)+(Math.random()-.5)*.45;
+   const distance=38+Math.random()*105;
+   d.style.left=originX+"px";d.style.top=originY+"px";
+   d.style.setProperty("--tx",Math.cos(angle)*distance+"px");
+   d.style.setProperty("--ty",Math.sin(angle)*distance+"px");
+   d.style.setProperty("--spark-color",i%3===0?c[1]:c[2]);
+   d.style.setProperty("--spark-glow",c[2]);
+   d.style.setProperty("--size",(3+Math.random()*5)+"px");
+   d.style.setProperty("--duration",(550+Math.random()*550)+"ms");
+   stage.appendChild(d);d.addEventListener("animationend",()=>d.remove(),{once:true});
+ }
+ const ring=$("magicRing");ring.style.left=originX+"px";ring.style.top=originY+"px";
+ ring.classList.remove("burst");void ring.offsetWidth;ring.classList.add("burst");
 }
 function cast(){
-const c=C[document.getElementById("c").value];
-const wand=document.getElementById("wand");
-const tip=document.getElementById("tip");
-const f=parseFloat(document.getElementById("f").value);
-wand.style.transform="rotate("+(f-12)+"deg)";
-tip.style.boxShadow="0 0 36px 18px "+c[2];
-setTimeout(()=>{wand.style.transform="rotate("+f+"deg)";tip.style.boxShadow="0 0 18px 8px "+c[2]},220);
-const sp=document.getElementById("sp");
-sp.textContent=SP[Math.floor(Math.random()*SP.length)];
-sp.style.color=c[1];
-sp.style.opacity="1";
-setTimeout(()=>{sp.style.opacity="0"},1100);
-for(let i=0;i<14;i++){
-const d=document.createElement("div");
-d.className="spark";
-d.style.background=i%2?c[1]:c[2];
-d.style.boxShadow="0 0 8px "+c[2];
-d.style.left="8px";
-d.style.top="8px";
-d.style.setProperty("--tx",(40+Math.random()*95)+"px");
-d.style.setProperty("--ty",(-55+Math.random()*110)+"px");
-tip.appendChild(d);
-setTimeout(()=>d.remove(),650);
+ const v=selected(),c=C[v.ci],spell=SPELLS[Math.floor(Math.random()*SPELLS.length)];
+ const wrap=$("wandWrap"),banner=$("spellBanner"),status=$("status"),tip=$("tip");
+ clearTimeout(castTimer);
+ banner.classList.remove("show");void banner.offsetWidth;
+ banner.textContent=spell[0];banner.style.color=c[1];banner.style.textShadow=`0 0 14px ${c[2]}`;
+ banner.classList.add("show");status.textContent=spell[1].toUpperCase();
+ wrap.animate([{transform:`rotate(${v.fi}deg) translateY(0)`},{transform:`rotate(${v.fi-13}deg) translateY(-7px)`},{transform:`rotate(${v.fi+3}deg) translateY(2px)`},{transform:`rotate(${v.fi}deg) translateY(0)`}],{duration:430,easing:"ease-out"});
+ tip.animate([{filter:"brightness(1)",boxShadow:`0 0 16px 5px ${c[2]}`},{filter:"brightness(2.3)",boxShadow:`0 0 38px 19px ${c[2]}`},{filter:"brightness(1)",boxShadow:`0 0 16px 5px ${c[2]}`}],{duration:520});
+ sparkBurst();
+ castTimer=setTimeout(()=>{status.textContent="READY TO CRAFT";},2100);
 }
+function randomize(){
+ $("w").value=Math.floor(Math.random()*W.length);
+ $("c").value=Math.floor(Math.random()*C.length);
+ $("h").value=Math.floor(Math.random()*3);
+ $("f").selectedIndex=Math.floor(Math.random()*$("f").options.length);
+ $("l").value=(9+Math.floor(Math.random()*25)*.25).toFixed(2);
+ go();showToast("A new wand has chosen its shape.");
 }
-function rnd(){
-["w","c","h","f"].forEach(id=>{const e=document.getElementById(id);e.selectedIndex=Math.floor(Math.random()*e.options.length)});
-document.getElementById("l").value=(9+Math.floor(Math.random()*25)*.25).toFixed(2);
-go();
+function profileText(){
+ const v=selected(),w=W[v.wi],c=C[v.ci];
+ return `ARCANE WAND PROFILE\n${w[0]} wood & ${c[0]} core\nLength: ${$("specs").textContent.split(" · ")[0]}\n${$("specs").textContent}\nWood lore: ${w[3]}\nCore lore: ${c[3]}`;
 }
-function cpy(){
-navigator.clipboard.writeText(document.getElementById("tit").textContent+" ("+document.getElementById("spc").textContent+")\n"+document.getElementById("wl").textContent+"\n"+document.getElementById("cl").textContent);
-alert("Wand profile copied!");
+async function copyProfile(){
+ const text=profileText();
+ try{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}
+   else{
+     const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";
+     document.body.appendChild(area);area.select();
+     const ok=document.execCommand("copy");area.remove();
+     if(!ok)throw new Error("Clipboard copy was not available");
+   }
+   showToast("Wand profile copied to clipboard!");
+ }catch(err){showToast("Clipboard unavailable — you can select and copy your wand details.");}
 }
+controls.forEach(id=>$(id).addEventListener(id==="l"?"input":"change",go));
+$("castBtn").addEventListener("click",cast);
+$("randomBtn").addEventListener("click",randomize);
+$("copyBtn").addEventListener("click",copyProfile);
 go();
 </script>
 </body>
