@@ -1,118 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arcane Wand Crafter</title>
-<style>
-:root{--a:#d4af37;--b:#f3d97c;--bg:#1a0d10;--cd:#291419;--bd:#3d2229}
-*{box-sizing:border-box}
-body{margin:0;padding:16px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:var(--bg);color:#e6e8f0;font-family:Georgia,serif;transition:.3s}
-.card{width:100%;max-width:860px;background:var(--cd);border:2px solid var(--a);border-radius:16px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.6)}
-h1{text-align:center;color:var(--a);margin:0 0 12px;font-size:1.65rem}
-.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-label{display:block;color:var(--b);font-weight:bold;font-size:.84rem;margin:7px 0 3px}
-select,input{width:100%;padding:7px;border-radius:8px;border:1px solid var(--bd);background:#10131f;color:#fff;font-size:.9rem}
-.btns{display:flex;gap:8px;margin-top:12px}
-button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--a);background:none;color:var(--b);font-weight:bold;cursor:pointer;transition:.2s}
-button:hover,.cast{background:var(--a);color:#0f111a}
-.prev{background:#111421;border:1px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.stg{height:165px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%);border-radius:10px;margin-bottom:12px;position:relative;overflow:hidden;transition:.3s}
-.wand{display:flex;align-items:center;transform-origin:left center;transition:.18s}
-.pom{width:20px;height:20px;border-radius:50%;margin-right:-4px;border:2px solid var(--a)}
-.shf{height:14px;width:210px;border-radius:4px 50% 50% 4px;transition:.2s}
-.tip{width:20px;height:20px;border-radius:50%;margin-left:-10px;transition:.15s;position:relative}
-.ban{position:absolute;top:10px;right:14px;font-style:italic;font-weight:bold;opacity:0;transition:opacity .3s}
-.spk{position:absolute;width:7px;height:7px;border-radius:50%;left:6px;top:6px;pointer-events:none;animation:fly .65s ease-out forwards}
-.wv{position:absolute;width:14px;height:14px;border-radius:50%;border:3px solid #fff;left:3px;top:3px;pointer-events:none;animation:wv .7s ease-out forwards}
-@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
-@keyframes wv{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(7)}}
-h2{color:var(--a);margin:0 0 5px;font-size:1.15rem}
-.spc{color:var(--b);font-size:.85rem;padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid var(--bd)}
-p{font-size:.88rem;line-height:1.45;margin:0 0 6px}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>Arcane Wand Crafter</h1>
-<div class="grid">
-<div>
-<label for="hs">House Theme</label>
-<select id="hs" onchange="go()">
-<option value="0">Crimson Lion (Scarlet &amp; Gold)</option>
-<option value="1">Emerald Serpent (Green &amp; Silver)</option>
-<option value="2">Sapphire Eagle (Blue &amp; Bronze)</option>
-<option value="3">Amber Badger (Yellow &amp; Charcoal)</option>
-</select>
-<label for="w">Wand Wood</label>
-<select id="w" onchange="go()">
-<option value="0">Holly (Pale Ivory)</option>
-<option value="1">Yew (Crimson-Brown)</option>
-<option value="2">Elder (Ashen Grey)</option>
-<option value="3">Hawthorn (Chestnut)</option>
-<option value="4">Vine (Mossy Olive)</option>
-<option value="5">Willow (Golden Blonde)</option>
-<option value="6">Ebony (Jet Black)</option>
-<option value="7">English Oak (Amber)</option>
-<option value="8">Rowan (Reddish Russet)</option>
-</select>
-<label for="c">Magical Core</label>
-<select id="c" onchange="go()">
-<option value="0">Phoenix Feather (Gold Glow)</option>
-<option value="1">Dragon Heartstring (Crimson Glow)</option>
-<option value="2">Unicorn Hair (Ice-Blue Glow)</option>
-<option value="3">Thestral Tail Hair (Violet Glow)</option>
-<option value="4">Veela Hair (Rose-Pink Glow)</option>
-</select>
-<label for="h">Handle Style</label>
-<select id="h" onchange="go()">
-<option value="0">House Ringed</option>
-<option value="1">Spiral Carved</option>
-<option value="2">Classic Smooth</option>
-</select>
-<label for="l">Length: <span id="lt">11.5"</span></label>
-<input type="range" id="l" min="9" max="15" step="0.25" value="11.5" oninput="go()">
-<label for="f">Flexibility</label>
-<select id="f" onchange="go()">
-<option value="0">Unyielding</option>
-<option value="-1.5">Rigid</option>
-<option value="-3">Slightly Yielding</option>
-<option value="-4.5" selected>Reasonably Springy</option>
-<option value="-6.5">Swishy</option>
-<option value="-9">Whippy</option>
-</select>
-<label for="sp">Spell to Cast</label>
-<select id="sp">
-<option value="0">Lumos Maxima (Lantern Flare)</option>
-<option value="1">Expelliarmus (Scarlet Bolt)</option>
-<option value="2">Expecto Patronum (Silver Wave)</option>
-<option value="3">Protego (Shield Ripple)</option>
-<option value="4">Stupefy (Crimson Shockwave)</option>
-</select>
-<div class="btns">
-<button type="button" class="cast" onclick="cast()">Cast Spell</button>
-<button type="button" onclick="rnd()">Randomize</button>
-</div>
-</div>
-<div class="prev">
-<div class="stg" id="stg">
-<div class="ban" id="ban"></div>
-<div class="wand" id="wand">
-<div class="pom" id="pom"></div>
-<div class="shf" id="shf"></div>
-<div class="tip" id="tip"></div>
-</div>
-</div>
-<div>
-<h2 id="tit"></h2>
-<div class="spc" id="spc"></div>
-<p id="wl"></p>
-<p id="cl"></p>
-</div>
-</div>
-</div>
-</div>
 <script>
 const HS=[
 {n:"Crimson Lion",a:"#d4af37",b:"#ff5959",bg:"#1a0d10",cd:"#291419"},
@@ -151,15 +36,15 @@ try{
 if(!ax)ax=new(window.AudioContext||window.webkitAudioContext)();
 if(ax.state==="suspended")ax.resume();
 const now=ax.currentTime;
-[1,1.5].forEach((mult,idx)=>{
+[1,1.5].forEach((m,i)=>{
 const o=ax.createOscillator(),g=ax.createGain();
-o.type=idx===0?"triangle":"sine";
-o.frequency.setValueAtTime(f1*mult,now);
-o.frequency.exponentialRampToValueAtTime(f2*mult,now+.55);
-g.gain.setValueAtTime(idx===0?.45:.25,now);
-g.gain.exponentialRampToValueAtTime(.001,now+.6);
+o.type=i===0?"triangle":"sine";
+o.frequency.setValueAtTime(f1*m,now);
+o.frequency.exponentialRampToValueAtTime(f2*m,now+.5);
+g.gain.setValueAtTime(i===0?.45:.25,now);
+g.gain.exponentialRampToValueAtTime(.001,now+.55);
 o.connect(g);g.connect(ax.destination);
-o.start(now);o.stop(now+.6);
+o.start(now);o.stop(now+.55);
 });
 }catch(e){}
 }
@@ -189,7 +74,7 @@ setTimeout(()=>{wand.style.transform="rotate("+f+"deg)";tip.style.background=c.c
 const ban=document.getElementById("ban");ban.textContent=sp.n;ban.style.color=sp.c1;ban.style.opacity="1";
 setTimeout(()=>{ban.style.opacity="0"},1100);
 if(sp.t==="wave"){const wv=document.createElement("div");wv.className="wv";wv.style.borderColor=sp.c1;wv.style.boxShadow="0 0 14px "+sp.c2;tip.appendChild(wv);setTimeout(()=>wv.remove(),700)}
-else{const n=sp.t==="bolt"?18:10,spr=sp.t==="bolt"?30:110;for(let i=0;i<n;i++){const d=document.createElement("div");d.className="spk";d.style.background=i%2?sp.c1:sp.c2;d.style.boxShadow="0 0 8px "+sp.glow;d.style.setProperty("--x",(65+Math.random()*110)+"px");d.style.setProperty("--y",(-spr/2+Math.random()*spr)+"px");tip.appendChild(d);setTimeout(()=>d.remove(),650)}}
+else{const n=sp.t==="bolt"?18:10,spr=sp.t==="bolt"?30:110;for(let i=0;i<n;i++){const d=document.createElement("div");d.className="spk";d.style.background=i%2?sp.c1:sp.c2;d.style.boxShadow="0 0 8px "+sp.c2;d.style.setProperty("--x",(65+Math.random()*110)+"px");d.style.setProperty("--y",(-spr/2+Math.random()*spr)+"px");tip.appendChild(d);setTimeout(()=>d.remove(),650)}}
 }
 function rnd(){
 ["hs","w","c","h","f","sp"].forEach(id=>{const e=document.getElementById(id);e.selectedIndex=Math.floor(Math.random()*e.options.length)});
