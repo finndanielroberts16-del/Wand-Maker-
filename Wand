@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcane Wand Crafter</title>
+<style>
+body{margin:0;padding:20px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#0f111a;color:#e6e8f0;font-family:Georgia,serif}
+.card{width:100%;max-width:850px;background:#181c2b;border:1px solid #2c334d;border-radius:16px;padding:24px}
+h1{text-align:center;color:#d4af37;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:22px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{display:block;color:#f3d97c;font-weight:bold;font-size:.9rem;margin:10px 0 4px}
+select,input{width:100%;padding:8px;border-radius:8px;border:1px solid #2c334d;background:#10131f;color:#fff}
+.btns{display:flex;gap:10px;margin-top:14px}
+button{flex:1;padding:10px;border-radius:8px;border:1px solid #d4af37;background:none;color:#f3d97c;font-weight:bold;cursor:pointer}
+button:hover{background:#d4af37;color:#0f111a}
+.preview{background:#111421;border:1px solid #2c334d;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.stage{height:150px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(212,175,55,.15),transparent 70%);border-radius:10px;margin-bottom:14px}
+.wand{display:flex;align-items:center;transform-origin:left center;transition:.2s}
+.pommel{width:20px;height:20px;border-radius:50%;margin-right:-4px;background:#cbbba0}
+.shaft{height:14px;width:220px;border-radius:4px 50% 50% 4px;background:#cbbba0;transition:.2s}
+.tip{width:20px;height:20px;border-radius:50%;margin-left:-10px;background:#fff5bd;box-shadow:0 0 18px 8px #ff8800;transition:.2s}
+h2{color:#d4af37;margin:0 0 6px;font-size:1.2rem}
+.specs{color:#f3d97c;font-size:.9rem;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #2c334d}
+p{font-size:.92rem;line-height:1.5;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Arcane Wand Crafter</h1>
+<div class="grid">
+<div>
+<label>Wand Wood</label>
+<select id="w" onchange="go()">
+<option value="0">Holly (Pale Ivory)</option>
+<option value="1">Yew (Crimson-Brown)</option>
+<option value="2">Elder (Ashen Grey)</option>
+<option value="3">Hawthorn (Chestnut)</option>
+<option value="4">Vine (Mossy Olive)</option>
+<option value="5">Willow (Golden Blonde)</option>
+<option value="6">Ebony (Jet Black)</option>
+<option value="7">English Oak (Amber)</option>
+<option value="8">Rowan (Reddish Russet)</option>
+</select>
+<label>Magical Core</label>
+<select id="c" onchange="go()">
+<option value="0">Phoenix Feather (Gold Glow)</option>
+<option value="1">Dragon Heartstring (Crimson Glow)</option>
+<option value="2">Unicorn Hair (Ice-Blue Glow)</option>
+<option value="3">Thestral Tail Hair (Violet Glow)</option>
+<option value="4">Veela Hair (Rose-Pink Glow)</option>
+</select>
+<label>Handle Style</label>
+<select id="h" onchange="go()">
+<option value="0">Gold Ringed</option>
+<option value="1">Spiral Carved</option>
+<option value="2">Classic Smooth</option>
+</select>
+<label>Length: <span id="lt">11.5"</span></label>
+<input type="range" id="l" min="9" max="15" step="0.25" value="11.5" oninput="go()">
+<label>Flexibility</label>
+<select id="f" onchange="go()">
+<option value="0">Unyielding</option>
+<option value="-1.5">Rigid</option>
+<option value="-3">Slightly Yielding</option>
+<option value="-4.5" selected>Reasonably Springy</option>
+<option value="-6.5">Swishy</option>
+<option value="-9">Whippy</option>
+</select>
+<div class="btns">
+<button onclick="rnd()">Randomize</button>
+<button onclick="cpy()">Copy Profile</button>
+</div>
+</div>
+<div class="preview">
+<div class="stage">
+<div class="wand" id="wand">
+<div class="pommel" id="pom"></div>
+<div class="shaft" id="shf"></div>
+<div class="tip" id="tip"></div>
+</div>
+</div>
+<div>
+<h2 id="tit">Holly &amp; Phoenix Feather</h2>
+<div class="specs" id="spc">11.5" • Reasonably Springy • Gold Ringed</div>
+<p id="wl"></p>
+<p id="cl"></p>
+</div>
+</div>
+</div>
+</div>
+<script>
+const W=[
+["Holly","#f2eadf","#b5a387","Protective wood suited to bold casters on spiritual or dangerous quests."],
+["Yew","#b54836","#4d180f","Fierce and enduring wood prized for duelling and high-stakes magic."],
+["Elder","#857d73","#332f2a","The rarest of wand woods, demanding extraordinary skill and destiny."],
+["Hawthorn","#c29267","#5e3f24","Complex wood that excels equally at healing charms and defensive hexes."],
+["Vine","#8c9458","#3c4220","Seeks owners with hidden depths and strong vision, reacting to subtle intent."],
+["Willow","#dec485","#7d6838","Uncommon wood with natural affinity for non-verbal and restorative magic."],
+["Ebony","#52525c","#121217","Jet-black wood favouring combative magic and Transfiguration."],
+["English Oak","#cc9456","#63411c","Loyal companion demanding strength, courage, and affinity with nature."],
+["Rowan","#db805c","#73361d","Renowned for producing the strongest and hardest-to-break protective charms."]
+];
+const C=[
+["Phoenix Feather","#fff5bd","#ff8800","Capable of the widest range of magic, though slow to reveal its full loyalty."],
+["Dragon Heartstring","#ffc2c2","#e61919","Produces the most raw power and flamboyant spellwork, learning spells rapidly."],
+["Unicorn Hair","#e6f9ff","#33bbff","Yields the most consistent and faithful magic, rarely turning to the Dark Arts."],
+["Thestral Tail Hair","#ebd6ff","#994dff","An elusive core mastered only by witches and wizards who understand loss."],
+["Veela Hair","#ffe6f5","#ff4da6","Temperamental and fiercely expressive, amplifying emotional spellcasting."]
+];
+function go(){
+const w=W[document.getElementById("w").value];
+const c=C[document.getElementById("c").value];
+const h=document.getElementById("h");
+const l=document.getElementById("l").value;
+const f=document.getElementById("f");
+document.getElementById("lt").textContent=l+'"';
+document.getElementById("pom").style.background="radial-gradient(circle at 30% 30%,"+w[1]+","+w[2]+")";
+const s=document.getElementById("shf");
+s.style.width=(160+(l-9)*25)+"px";
+const g="linear-gradient(180deg,"+w[1]+","+w[2]+")";
+if(h.value=="0")s.style.background="linear-gradient(90deg,transparent 14px,#d4af37 14px,#d4af37 19px,transparent 19px,transparent 32px,#d4af37 32px,#d4af37 37px,transparent 37px,transparent 50px,#d4af37 50px,#d4af37 55px,transparent 55px),"+g;
+else if(h.value=="1")s.style.background="repeating-linear-gradient(120deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 4px,transparent 4px,transparent 12px) 0 0/70px 100% no-repeat,"+g;
+else s.style.background=g;
+const t=document.getElementById("tip");
+t.style.background=c[1];
+t.style.boxShadow="0 0 18px 8px "+c[2];
+document.getElementById("wand").style.transform="rotate("+f.value+"deg)";
+document.getElementById("tit").textContent=w[0]+" & "+c[0];
+document.getElementById("spc").textContent=l+'" • '+f.options[f.selectedIndex].text+" • "+h.options[h.selectedIndex].text;
+document.getElementById("wl").textContent=w[3];
+document.getElementById("cl").textContent=c[3];
+}
+function rnd(){
+["w","c","h","f"].forEach(id=>{const e=document.getElementById(id);e.selectedIndex=Math.floor(Math.random()*e.options.length)});
+document.getElementById("l").value=(9+Math.floor(Math.random()*25)*.25).toFixed(2);
+go();
+}
+function cpy(){
+navigator.clipboard.writeText(document.getElementById("tit").textContent+" ("+document.getElementById("spc").textContent+")\n"+document.getElementById("wl").textContent+"\n"+document.getElementById("cl").textContent);
+alert("Wand profile copied!");
+}
+go();
+</script>
+</body>
+</html>
