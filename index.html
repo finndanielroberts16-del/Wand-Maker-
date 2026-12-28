@@ -19,17 +19,18 @@
   --text:#f4f0e8;
   --core:#ff8800;
   --core-soft:#fff5bd;
-  --radius:16px;
-  --radius-sm:10px;
-  --shadow:0 20px 60px #00000080;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 12px 36px #00000070;
   --ease:cubic-bezier(.22,.68,0,1.2);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;min-height:100vh;padding:28px 16px 40px;
+  margin:0;min-height:100vh;padding:12px 10px 20px;
   color:var(--text);
   font-family:Georgia,"Times New Roman",serif;
+  font-size:15px;
   background:
     radial-gradient(ellipse 80% 50% at 50% -15%,#5a3d8a66,transparent 55%),
     radial-gradient(ellipse 50% 40% at 100% 80%,#2a204866,transparent 50%),
@@ -64,15 +65,15 @@ h1{
 .card{
   background:linear-gradient(155deg,rgba(28,27,48,.97),rgba(14,15,28,.98));
   border:1px solid var(--line);
-  border-radius:22px;
-  padding:clamp(16px,2.8vw,28px);
+  border-radius:14px;
+  padding:clamp(12px,2vw,18px);
   box-shadow:var(--shadow),inset 0 1px #ffffff10;
   backdrop-filter:blur(14px);
 }
 .layout{
   display:grid;
-  grid-template-columns:minmax(280px,.95fr) minmax(0,1.15fr);
-  gap:24px;
+  grid-template-columns:minmax(240px,.9fr) minmax(0,1.15fr);
+  gap:14px;
   align-items:start;
 }
 
@@ -717,12 +718,798 @@ footer{
 .mini-wand .handle-ring.r1{left:4px}.mini-wand .handle-ring.r2{left:10px}.mini-wand .handle-ring.r3{left:16px}
 .wand-card .specs-mini{font:.72rem system-ui,sans-serif;color:#9b94b0;margin:0 0 10px}
 
+
+/* ===== Duel prototype ===== */
+.duel-launch{
+  margin-top:10px;width:100%;
+  background:linear-gradient(135deg,#3a2a55,#1e1630);
+  border-color:#b9a6e8aa;color:#e8d9ff;
+}
+.duel-launch:hover{background:linear-gradient(135deg,#4a3a68,#2a2040);color:#fff}
+.duel-screen{
+  display:none;
+  background:linear-gradient(155deg,rgba(28,27,48,.97),rgba(14,15,28,.98));
+  border:1px solid var(--line);border-radius:22px;
+  padding:clamp(16px,2.8vw,28px);
+  box-shadow:var(--shadow),inset 0 1px #ffffff10;
+}
+.duel-screen.active{display:block}
+#workshop.hidden{display:none!important}
+.duel-top{
+  display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.duel-back{
+  width:42px;height:42px;border-radius:12px;padding:0;
+  font-size:1.2rem;flex-shrink:0;
+}
+.duel-top h2{margin:0;color:var(--gold2);font-size:1.4rem;flex:1}
+.duel-step{font:.75rem system-ui;color:#c4b0f0;letter-spacing:.06em;text-transform:uppercase}
+.duel-pick-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;
+}
+@media(max-width:600px){.duel-pick-grid{grid-template-columns:1fr}}
+.duel-slot{
+  border:1px dashed #e7c66b44;border-radius:14px;padding:14px;min-height:140px;
+  background:#0c0d19a8;
+}
+.duel-slot.filled{border-style:solid;border-color:#e7c66b55}
+.duel-slot h3{margin:0 0 8px;color:#f0d994;font-size:.95rem}
+.duel-slot .empty-pick{color:#9b94b0;font-style:italic;font-size:.88rem;padding:20px 0;text-align:center}
+.duel-choices{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;
+  max-height:220px;overflow:auto;margin:12px 0;
+}
+.duel-choice{
+  border:1px solid #e7c66b33;border-radius:12px;padding:10px;cursor:pointer;
+  background:#12131e;text-align:left;color:inherit;
+}
+.duel-choice:hover{border-color:#e7c66b77;background:#1a1b2a}
+.duel-choice.selected-a{border-color:#7ec8ff;box-shadow:0 0 0 2px #7ec8ff44}
+.duel-choice.selected-b{border-color:#ff8e8e;box-shadow:0 0 0 2px #ff8e8e44}
+.duel-choice h4{margin:0 0 4px;color:#f2d98d;font-size:.88rem}
+.duel-choice p{margin:0;font:.7rem system-ui;color:#9b94b0}
+.duel-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.duel-actions button{flex:1;min-width:120px}
+.duel-arena{display:none;margin-top:8px}
+.duel-arena.active{display:block}
+.duel-vs-row{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;
+  margin-bottom:14px;
+}
+.duel-fighter{text-align:center}
+.duel-fighter .name{color:#f2d98d;font-weight:bold;margin:6px 0 2px;font-size:.95rem}
+.duel-fighter .meta{font:.72rem system-ui;color:#9b94b0}
+.duel-vs-label{
+  font:700 1.1rem Georgia,serif;color:var(--gold);
+  text-shadow:0 0 20px #e7c66b55;
+}
+.duel-score{
+  text-align:center;font:700 1.3rem system-ui;color:#e8d9ff;margin:8px 0 14px;
+  letter-spacing:.08em;
+}
+.duel-stage{
+  position:relative;height:160px;border-radius:14px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 50%,#5a3d8a33,transparent 60%),#0a0b14;
+  border:1px solid #e7c66b28;margin-bottom:12px;
+}
+.duel-stage .side{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:42%;display:flex;justify-content:center;
+}
+.duel-stage .side.left{left:4%}
+.duel-stage .side.right{right:4%}
+.duel-banner{
+  text-align:center;min-height:1.4em;color:var(--core-soft);
+  font-style:italic;font-size:1.05rem;margin:8px 0;
+  text-shadow:0 0 12px var(--core);
+}
+.duel-log{
+  font:.78rem system-ui;color:#b9b4c9;max-height:100px;overflow:auto;
+  border-top:1px solid #e7c66b22;padding-top:8px;margin-top:8px;
+}
+.duel-log div{margin:3px 0}
+.duel-need-save{
+  text-align:center;color:#9b94b0;font-style:italic;padding:24px 12px;
+  border:1px dashed #e7c66b40;border-radius:14px;
+}
+
+
+/* Duel facing + crack/shatter */
+.duel-stage .side.left .mini-wand{transform:rotate(0deg) scaleX(1)}
+.duel-stage .side.right .mini-wand{transform:rotate(0deg) scaleX(-1)}
+.duel-stage .side .mini-wand{transition:filter .35s,opacity .4s,transform .45s}
+.duel-stage .side.casting .mini-wand{
+  filter:drop-shadow(0 0 12px var(--mini-core,#e7c66b)) brightness(1.25);
+}
+.duel-stage .side.cracked-1 .mini-wand{filter:grayscale(.15) brightness(.95)}
+.duel-stage .side.cracked-2 .mini-wand{filter:grayscale(.35) brightness(.88) contrast(1.1)}
+.duel-stage .side.cracked-3 .mini-wand{filter:grayscale(.5) brightness(.8)}
+.duel-stage .side .mini-wand.crack-overlay{position:relative}
+.crack-lines{
+  position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:
+    linear-gradient(115deg,transparent 42%,rgba(255,255,255,.35) 43%,transparent 44%),
+    linear-gradient(70deg,transparent 55%,rgba(200,220,255,.25) 56%,transparent 57%);
+  opacity:0;mix-blend-mode:screen;
+  transition:opacity .4s;
+}
+.cracked-1 .crack-lines{opacity:.45}
+.cracked-2 .crack-lines{
+  opacity:.75;
+  background:
+    linear-gradient(115deg,transparent 40%,rgba(255,255,255,.4) 41%,transparent 43%),
+    linear-gradient(70deg,transparent 52%,rgba(200,220,255,.3) 53%,transparent 55%),
+    linear-gradient(20deg,transparent 48%,rgba(255,255,255,.2) 49%,transparent 50%);
+}
+.cracked-3 .crack-lines{
+  opacity:1;
+  background:
+    linear-gradient(115deg,transparent 38%,rgba(255,255,255,.5) 40%,transparent 42%),
+    linear-gradient(70deg,transparent 50%,rgba(200,220,255,.35) 52%,transparent 54%),
+    linear-gradient(20deg,transparent 45%,rgba(255,255,255,.25) 47%,transparent 49%),
+    linear-gradient(160deg,transparent 60%,rgba(255,200,200,.3) 61%,transparent 63%);
+}
+.duel-stage .side.shattering .mini-wand{
+  animation:wandShatter .9s ease-in forwards;
+}
+@keyframes wandShatter{
+  0%{opacity:1;filter:brightness(1.3);transform:scaleX(var(--face,1)) scale(1) rotate(0deg)}
+  25%{opacity:1;filter:brightness(1.6);transform:scaleX(var(--face,1)) scale(1.05) rotate(-3deg)}
+  50%{opacity:.7;filter:brightness(2);transform:scaleX(var(--face,1)) scale(1.1) rotate(4deg)}
+  100%{opacity:0;filter:brightness(3);transform:scaleX(var(--face,1)) scale(1.3) rotate(12deg)}
+}
+.duel-stage .side.left.shattering .mini-wand{--face:1}
+.duel-stage .side.right.shattering .mini-wand{--face:-1}
+.shatter-bits{
+  position:absolute;width:5px;height:5px;border-radius:1px;
+  background:var(--bit,#e7c66b);box-shadow:0 0 6px var(--bit,#e7c66b);
+  pointer-events:none;z-index:6;
+  animation:bitFly .85s ease-out forwards;
+}
+@keyframes bitFly{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(.2) rotate(120deg)}
+}
+.duel-stage .side.winner-pulse .mini-wand{
+  animation:winnerGlow 1.2s ease-in-out;
+}
+@keyframes winnerGlow{
+  0%,100%{filter:drop-shadow(0 0 8px var(--mini-core)) brightness(1)}
+  40%{filter:drop-shadow(0 0 22px var(--mini-core)) brightness(1.5)}
+  70%{filter:drop-shadow(0 0 16px var(--mini-core)) brightness(1.25)}
+}
+
+
+/* Spell-hit reactions on duel wands */
+.duel-stage .side.hit-beam .mini-wand{
+  animation:hitBeam .55s ease-out;
+}
+@keyframes hitBeam{
+  0%{filter:brightness(1)}
+  30%{filter:brightness(2) drop-shadow(0 0 16px #fff)}
+  100%{filter:brightness(.9)}
+}
+.duel-stage .side.hit-shield .mini-wand{
+  animation:hitShield .6s ease-out;
+}
+@keyframes hitShield{
+  0%{transform:scaleX(var(--face,1)) scale(1)}
+  40%{transform:scaleX(var(--face,1)) scale(1.12)}
+  100%{transform:scaleX(var(--face,1)) scale(1)}
+}
+.duel-stage .side.hit-lift .mini-wand{
+  animation:hitLift .7s ease-out;
+}
+@keyframes hitLift{
+  0%{transform:scaleX(var(--face,1)) translateY(0)}
+  50%{transform:scaleX(var(--face,1)) translateY(-14px)}
+  100%{transform:scaleX(var(--face,1)) translateY(0)}
+}
+.duel-stage .side.hit-pull .mini-wand{
+  animation:hitPull .55s ease-out;
+}
+@keyframes hitPull{
+  0%{transform:scaleX(var(--face,1)) translateX(0)}
+  40%{transform:scaleX(var(--face,1)) translateX(calc(var(--face,1) * -12px))}
+  100%{transform:scaleX(var(--face,1)) translateX(0)}
+}
+.duel-stage .side.hit-aura .mini-wand{
+  animation:hitAura .8s ease-out;
+}
+@keyframes hitAura{
+  0%,100%{filter:drop-shadow(0 0 4px var(--mini-core))}
+  50%{filter:drop-shadow(0 0 24px #fff) brightness(1.4)}
+}
+.duel-stage .side.left{--face:1}
+.duel-stage .side.right{--face:-1}
+.duel-fx-layer{
+  position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;
+}
+
+
+.duel-arena{display:none;margin-top:8px}
+.duel-arena.active{display:block}
+.duel-vs-row{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;
+  margin-bottom:10px;
+}
+.duel-fighter{text-align:center}
+.duel-fighter .name{color:#f2d98d;font-weight:bold;margin:6px 0 2px;font-size:1rem}
+.duel-fighter .meta{font:.72rem system-ui;color:#9b94b0}
+.duel-vs-label{
+  font:700 1.25rem Georgia,serif;color:var(--gold);
+  text-shadow:0 0 20px #e7c66b55;padding-bottom:28px;
+}
+.duel-score{
+  text-align:center;font:700 1.4rem system-ui;color:#e8d9ff;margin:4px 0 12px;
+  letter-spacing:.1em;
+}
+.duel-stage{
+  position:relative;height:min(280px,42vw);border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 20% 50%,#3a5a8a22,transparent 45%),
+    radial-gradient(ellipse at 80% 50%,#8a3a5a22,transparent 45%),
+    radial-gradient(ellipse at 50% 100%,#5a3d8a33,transparent 55%),
+    #080910;
+  border:1px solid #e7c66b30;
+  margin-bottom:12px;
+  box-shadow:inset 0 0 60px #000a;
+}
+.duel-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.duel-stage .side{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46%;display:flex;justify-content:center;align-items:center;
+  z-index:3;
+}
+.duel-stage .side.left{left:1%;--face:1}
+.duel-stage .side.right{right:1%;--face:-1}
+/* Full duel wands */
+.duel-wand-wrap{
+  position:relative;display:flex;align-items:center;
+  filter:drop-shadow(0 10px 8px #000c);
+  transition:filter .3s,opacity .4s;
+}
+.duel-wand{
+  height:22px;width:min(280px,38vw);display:flex;align-items:center;
+}
+.duel-stage .side.right .duel-wand-wrap{transform:scaleX(-1)}
+.duel-wand .pommel{
+  width:18px;height:22px;flex:0 0 18px;border-radius:50% 5px 5px 50%;
+  box-shadow:inset 0 1px 2px #fff6;
+}
+.duel-wand .grip{
+  height:26px;width:48px;flex:0 0 48px;margin-left:-2px;border-radius:6px;
+  position:relative;z-index:1;
+  box-shadow:inset 0 2px 3px #fff4,inset 0 -2px 3px #0008;
+}
+.duel-wand .shaft{
+  height:13px;flex:1;min-width:0;border-radius:3px 70% 70% 3px;
+  box-shadow:inset 0 2px 2px #ffffff66,inset 0 -3px 3px #0008;
+}
+.duel-wand .tip{
+  width:16px;height:16px;flex:0 0 16px;margin-left:-3px;border-radius:50%;
+  animation:tipGlowPulse 2.6s ease-in-out infinite;
+}
+.duel-wand .gem{
+  width:12px;height:12px;left:14px;top:50%;
+  transform:translateY(-50%) rotate(45deg);
+}
+.duel-wand .handle-ring{width:3px;top:-2px;bottom:-2px}
+.duel-wand .handle-ring.r1{left:8px}.duel-wand .handle-ring.r2{left:18px}.duel-wand .handle-ring.r3{left:28px}
+
+.duel-stage .side.casting .duel-wand-wrap{
+  filter:drop-shadow(0 0 16px var(--mini-core,#e7c66b)) brightness(1.2);
+}
+.duel-stage .side.cracked-1 .duel-wand-wrap{filter:grayscale(.12) brightness(.96)}
+.duel-stage .side.cracked-2 .duel-wand-wrap{filter:grayscale(.3) brightness(.88)}
+.duel-stage .side.cracked-3 .duel-wand-wrap{filter:grayscale(.5) brightness(.78)}
+
+.duel-wand-wrap .crack-lines{
+  position:absolute;inset:-8px;pointer-events:none;z-index:8;
+  opacity:0;mix-blend-mode:screen;border-radius:8px;
+  transition:opacity .35s;
+}
+.cracked-1 .crack-lines{
+  opacity:.55;
+  background:
+    linear-gradient(122deg,transparent 46%,rgba(255,255,255,.55) 47%,transparent 48%),
+    linear-gradient(55deg,transparent 50%,rgba(180,210,255,.35) 51%,transparent 52%);
+}
+.cracked-2 .crack-lines{
+  opacity:.85;
+  background:
+    linear-gradient(122deg,transparent 40%,rgba(255,255,255,.6) 41.5%,transparent 43%),
+    linear-gradient(55deg,transparent 48%,rgba(180,210,255,.4) 49.5%,transparent 51%),
+    linear-gradient(10deg,transparent 52%,rgba(255,220,200,.3) 53%,transparent 54%);
+}
+.cracked-3 .crack-lines{
+  opacity:1;
+  background:
+    linear-gradient(122deg,transparent 36%,rgba(255,255,255,.7) 38%,transparent 40%),
+    linear-gradient(55deg,transparent 44%,rgba(180,210,255,.45) 46%,transparent 48%),
+    linear-gradient(10deg,transparent 50%,rgba(255,180,180,.4) 51.5%,transparent 53%),
+    linear-gradient(160deg,transparent 58%,rgba(255,255,255,.35) 59%,transparent 61%);
+}
+
+/* Shot beam across the arena */
+.duel-shot{
+  position:absolute;z-index:7;height:5px;border-radius:99px;pointer-events:none;
+  transform-origin:left center;
+  background:linear-gradient(90deg,#fff,var(--shot, #e7c66b),transparent);
+  box-shadow:0 0 14px 4px var(--shot,#e7c66b),0 0 28px 2px color-mix(in srgb,var(--shot,#e7c66b) 50%,transparent);
+  animation:duelShot .55s ease-out forwards;
+}
+@keyframes duelShot{
+  0%{opacity:1;filter:brightness(1.5);transform:rotate(var(--ang,0deg)) scaleX(.05)}
+  40%{opacity:1;filter:brightness(1.2);transform:rotate(var(--ang,0deg)) scaleX(1)}
+  100%{opacity:0;filter:brightness(.8);transform:rotate(var(--ang,0deg)) scaleX(1.02)}
+}
+.duel-impact{
+  position:absolute;z-index:7;width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--shot,#e7c66b);pointer-events:none;
+  box-shadow:0 0 20px 6px var(--shot,#e7c66b);
+  animation:duelImpact .5s ease-out forwards;
+}
+@keyframes duelImpact{
+  0%{opacity:1;transform:scale(.3)}
+  100%{opacity:0;transform:scale(2.2)}
+}
+
+.duel-stage .side.shattering .duel-wand-wrap{animation:wandShatterFull .95s ease-in forwards}
+@keyframes wandShatterFull{
+  0%{opacity:1;filter:brightness(1.2);transform:scaleX(var(--face,1)) scale(1)}
+  30%{opacity:1;filter:brightness(1.8);transform:scaleX(var(--face,1)) scale(1.06) rotate(-2deg)}
+  100%{opacity:0;filter:brightness(3);transform:scaleX(var(--face,1)) scale(1.25) rotate(10deg)}
+}
+.duel-stage .side.winner-pulse .duel-wand-wrap{animation:winnerGlowFull 1.2s ease-in-out}
+@keyframes winnerGlowFull{
+  0%,100%{filter:drop-shadow(0 0 10px var(--mini-core)) brightness(1)}
+  45%{filter:drop-shadow(0 0 28px var(--mini-core)) brightness(1.55)}
+}
+.duel-stage .side.hit-beam .duel-wand-wrap{animation:hitBeamFull .5s ease-out}
+.duel-stage .side.hit-shield .duel-wand-wrap{animation:hitShieldFull .55s ease-out}
+.duel-stage .side.hit-lift .duel-wand-wrap{animation:hitLiftFull .65s ease-out}
+.duel-stage .side.hit-pull .duel-wand-wrap{animation:hitPullFull .5s ease-out}
+.duel-stage .side.hit-aura .duel-wand-wrap{animation:hitAuraFull .7s ease-out}
+@keyframes hitBeamFull{
+  0%{filter:brightness(1)}
+  25%{filter:brightness(2.2) drop-shadow(0 0 18px #fff)}
+  100%{filter:brightness(.92)}
+}
+@keyframes hitShieldFull{
+  0%{transform:scaleX(var(--face,1)) scale(1)}
+  40%{transform:scaleX(var(--face,1)) scale(1.1)}
+  100%{transform:scaleX(var(--face,1)) scale(1)}
+}
+@keyframes hitLiftFull{
+  0%{transform:scaleX(var(--face,1)) translateY(0)}
+  45%{transform:scaleX(var(--face,1)) translateY(-16px)}
+  100%{transform:scaleX(var(--face,1)) translateY(0)}
+}
+@keyframes hitPullFull{
+  0%{transform:scaleX(var(--face,1)) translateX(0)}
+  40%{transform:scaleX(var(--face,1)) translateX(calc(var(--face,1) * 14px))}
+  100%{transform:scaleX(var(--face,1)) translateX(0)}
+}
+@keyframes hitAuraFull{
+  0%,100%{filter:drop-shadow(0 0 6px var(--mini-core))}
+  50%{filter:drop-shadow(0 0 26px #fff) brightness(1.35)}
+}
+@media(max-width:600px){
+  .duel-stage{height:200px}
+  .duel-wand{width:min(200px,42vw);height:16px}
+  .duel-wand .grip{width:36px;height:20px;flex:0 0 36px}
+}
+
+
+/* ===== Compact UI for GitHub Pages ===== */
+.wrap,main.wrap{max-width:920px;margin:0 auto}
+header{margin-bottom:12px!important;padding-bottom:8px!important}
+header h1{font-size:clamp(1.35rem,3.5vw,1.85rem)!important;margin:0 0 4px!important}
+header p{font-size:.85rem!important;margin:0!important}
+.section-title{font-size:1rem!important;margin:0 0 8px!important}
+.panel{padding:10px 12px!important;border-radius:12px!important}
+.field{margin-bottom:8px!important}
+.field label{font-size:.72rem!important;margin-bottom:3px!important}
+select,input[type="range"],button,.field select{
+  font-size:.85rem!important;
+}
+button{padding:8px 12px!important;border-radius:10px!important}
+.actions{gap:8px!important;margin-top:8px!important}
+.stage{
+  min-height:160px!important;height:180px!important;
+  border-radius:12px!important;margin:8px 0!important;
+}
+.wand-wrap,.wand{max-width:100%}
+.collection{margin-top:12px!important}
+.collection-head{margin-bottom:8px!important}
+.wand-card{padding:10px!important;border-radius:10px!important}
+.mini-wand-stage{height:40px!important;margin-bottom:6px!important}
+.mini-wand{height:8px!important}
+footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!important}
+.lore,#lore{font-size:.82rem!important;line-height:1.4!important}
+.status,#status{font-size:.78rem!important;letter-spacing:.04em!important}
+.spell-banner,#spellBanner{font-size:1rem!important}
+
+/* Duel compact */
+.duel-screen{padding:12px 14px!important;border-radius:14px!important}
+.duel-top{margin-bottom:10px!important}
+.duel-top h2{font-size:1.15rem!important}
+.duel-back{width:36px!important;height:36px!important}
+.duel-stage{
+  height:min(200px,36vw)!important;
+  border-radius:12px!important;
+  margin-bottom:8px!important;
+}
+.duel-wand{width:min(220px,34vw)!important;height:16px!important}
+.duel-wand .pommel{width:14px!important;height:16px!important;flex-basis:14px!important}
+.duel-wand .grip{width:36px!important;height:20px!important;flex-basis:36px!important}
+.duel-wand .shaft{height:10px!important}
+.duel-wand .tip{width:12px!important;height:12px!important;flex-basis:12px!important}
+.duel-score{font-size:1.1rem!important;margin:4px 0 8px!important}
+.duel-banner{font-size:.92rem!important}
+.duel-log{max-height:72px!important;font-size:.72rem!important}
+.duel-choices{max-height:160px!important;gap:8px!important}
+.duel-choice{padding:8px!important}
+.duel-pick-grid{gap:10px!important;margin-bottom:10px!important}
+.duel-slot{padding:10px!important;min-height:100px!important}
+@media(max-width:720px){
+  .layout{grid-template-columns:1fr!important;gap:12px!important}
+  .stage{height:150px!important}
+  .duel-stage{height:160px!important}
+}
+
+/* ===== Cleaner crack animation ===== */
+.duel-wand-wrap .crack-lines{
+  position:absolute;inset:-6px;pointer-events:none;z-index:8;
+  opacity:0;border-radius:6px;
+  transition:opacity .5s ease;
+  /* soft fracture marks, not harsh lines */
+  background:
+    linear-gradient(125deg,transparent 47%,rgba(255,255,255,0) 48%),
+    linear-gradient(55deg,transparent 50%,rgba(255,255,255,0) 51%);
+}
+.cracked-1 .crack-lines{
+  opacity:1;
+  background:
+    linear-gradient(128deg,transparent 48.2%,rgba(255,255,255,.28) 48.6%,rgba(200,220,255,.15) 49%,transparent 49.5%),
+    linear-gradient(62deg,transparent 51%,rgba(255,255,255,.18) 51.4%,transparent 52%);
+  animation:crackReveal .55s ease-out;
+}
+.cracked-2 .crack-lines{
+  opacity:1;
+  background:
+    linear-gradient(128deg,transparent 46%,rgba(255,255,255,.38) 46.6%,rgba(200,220,255,.2) 47.2%,transparent 48%),
+    linear-gradient(62deg,transparent 49%,rgba(255,255,255,.25) 49.5%,transparent 50.5%),
+    linear-gradient(15deg,transparent 53%,rgba(255,210,200,.2) 53.5%,transparent 54.5%);
+  animation:crackReveal .55s ease-out;
+}
+.cracked-3 .crack-lines{
+  opacity:1;
+  background:
+    linear-gradient(128deg,transparent 44%,rgba(255,255,255,.5) 44.8%,rgba(200,220,255,.25) 45.6%,transparent 46.5%),
+    linear-gradient(62deg,transparent 47%,rgba(255,255,255,.35) 47.8%,transparent 49%),
+    linear-gradient(15deg,transparent 51%,rgba(255,180,180,.28) 51.8%,transparent 53%),
+    linear-gradient(155deg,transparent 56%,rgba(255,255,255,.22) 56.6%,transparent 57.5%);
+  animation:crackReveal .55s ease-out;
+}
+@keyframes crackReveal{
+  0%{opacity:0;filter:brightness(2)}
+  40%{opacity:1;filter:brightness(1.4)}
+  100%{opacity:1;filter:brightness(1)}
+}
+/* subtle wand stress on crack gain */
+.duel-stage .side.cracked-1 .duel-wand-wrap{
+  filter:grayscale(.08) brightness(.97);
+  transition:filter .5s ease;
+}
+.duel-stage .side.cracked-2 .duel-wand-wrap{
+  filter:grayscale(.22) brightness(.9) contrast(1.05);
+  transition:filter .5s ease;
+}
+.duel-stage .side.cracked-3 .duel-wand-wrap{
+  filter:grayscale(.4) brightness(.82) contrast(1.08);
+  transition:filter .5s ease;
+}
+/* cleaner shatter */
+.shatter-bits{
+  border-radius:1px;
+  animation:bitFlyClean .95s cubic-bezier(.15,.7,.25,1) forwards;
+}
+@keyframes bitFlyClean{
+  0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg);filter:brightness(1.5)}
+  70%{opacity:.85}
+  100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(.2) rotate(var(--br,120deg));filter:brightness(.8)}
+}
+.shatter-flash{
+  animation:shatterFlashClean .55s ease-out forwards;
+}
+@keyframes shatterFlashClean{
+  0%{opacity:.95;transform:scale(.15);filter:brightness(2)}
+  100%{opacity:0;transform:scale(2.8);filter:brightness(1)}
+}
+.duel-stage .side.shattering .duel-wand-wrap{
+  animation:wandShatterClean 1.05s cubic-bezier(.25,.8,.3,1) forwards;
+}
+@keyframes wandShatterClean{
+  0%{opacity:1;filter:brightness(1.15);transform:scaleX(var(--face,1)) scale(1) rotate(0)}
+  20%{opacity:1;filter:brightness(1.7);transform:scaleX(var(--face,1)) scale(1.03) rotate(-1.5deg)}
+  45%{opacity:.9;filter:brightness(2.2);transform:scaleX(var(--face,1)) scale(1.06) rotate(2deg)}
+  70%{opacity:.45;filter:brightness(2.8);transform:scaleX(var(--face,1)) scale(1.12) rotate(-4deg)}
+  100%{opacity:0;filter:brightness(3.2);transform:scaleX(var(--face,1)) scale(1.22) rotate(8deg)}
+}
+
+
+/* ===== Wood cracks along the shaft ===== */
+.duel-wand-wrap{position:relative}
+.duel-wand .shaft{position:relative;overflow:visible}
+.shaft-cracks{
+  position:absolute;inset:0;pointer-events:none;z-index:6;
+  overflow:visible;
+}
+.shaft-cracks span{
+  position:absolute;display:block;
+  background:linear-gradient(90deg,
+    transparent,
+    rgba(20,12,8,.55) 8%,
+    rgba(255,255,255,.22) 45%,
+    rgba(10,8,6,.65) 92%,
+    transparent
+  );
+  box-shadow:0 0 1px rgba(0,0,0,.4);
+  border-radius:1px;
+  opacity:0;
+  transform-origin:left center;
+  transition:opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+}
+/* crack pieces — staggered along shaft */
+.shaft-cracks .c1{left:8%;top:28%;width:22%;height:1.5px;transform:rotate(-4deg) scaleX(.3)}
+.shaft-cracks .c2{left:28%;top:62%;width:18%;height:1.5px;transform:rotate(6deg) scaleX(.3)}
+.shaft-cracks .c3{left:42%;top:35%;width:26%;height:1.5px;transform:rotate(-2deg) scaleX(.3)}
+.shaft-cracks .c4{left:58%;top:58%;width:16%;height:1.5px;transform:rotate(8deg) scaleX(.3)}
+.shaft-cracks .c5{left:70%;top:30%;width:20%;height:1.5px;transform:rotate(-7deg) scaleX(.3)}
+.shaft-cracks .c6{left:18%;top:48%;width:14%;height:1.5px;transform:rotate(3deg) scaleX(.3)}
+.shaft-cracks .c7{left:50%;top:18%;width:12%;height:1.5px;transform:rotate(-11deg) scaleX(.3)}
+.shaft-cracks .c8{left:78%;top:55%;width:15%;height:1.5px;transform:rotate(5deg) scaleX(.3)}
+.shaft-cracks .c9{left:35%;top:72%;width:19%;height:1.5px;transform:rotate(-5deg) scaleX(.3)}
+
+/* level 1 — a few small cracks appear and grow in */
+.cracked-1 .shaft-cracks .c1,
+.cracked-1 .shaft-cracks .c2,
+.cracked-1 .shaft-cracks .c6{
+  opacity:1;transform:rotate(var(--r,0deg)) scaleX(1);
+}
+.cracked-1 .shaft-cracks .c1{--r:-4deg;transition-delay:.05s}
+.cracked-1 .shaft-cracks .c2{--r:6deg;transition-delay:.12s}
+.cracked-1 .shaft-cracks .c6{--r:3deg;transition-delay:.2s}
+
+/* level 2 — more splits, slightly wider */
+.cracked-2 .shaft-cracks .c1,
+.cracked-2 .shaft-cracks .c2,
+.cracked-2 .shaft-cracks .c3,
+.cracked-2 .shaft-cracks .c4,
+.cracked-2 .shaft-cracks .c6,
+.cracked-2 .shaft-cracks .c7,
+.cracked-2 .shaft-cracks .c9{
+  opacity:1;transform:rotate(var(--r,0deg)) scaleX(1);
+}
+.cracked-2 .shaft-cracks .c1{--r:-4deg}
+.cracked-2 .shaft-cracks .c2{--r:6deg}
+.cracked-2 .shaft-cracks .c3{--r:-2deg;transition-delay:.08s}
+.cracked-2 .shaft-cracks .c4{--r:8deg;transition-delay:.15s}
+.cracked-2 .shaft-cracks .c6{--r:3deg}
+.cracked-2 .shaft-cracks .c7{--r:-11deg;transition-delay:.2s}
+.cracked-2 .shaft-cracks .c9{--r:-5deg;transition-delay:.25s}
+.cracked-2 .shaft-cracks span{
+  height:2px;
+  background:linear-gradient(90deg,
+    transparent,
+    rgba(15,10,6,.7) 6%,
+    rgba(255,255,255,.28) 40%,
+    rgba(8,6,4,.75) 94%,
+    transparent
+  );
+}
+
+/* level 3 — full fracture web, ready to break */
+.cracked-3 .shaft-cracks span{
+  opacity:1;transform:rotate(var(--r,0deg)) scaleX(1);
+  height:2.2px;
+  background:linear-gradient(90deg,
+    transparent,
+    rgba(10,6,4,.8) 5%,
+    rgba(255,240,220,.35) 42%,
+    rgba(5,3,2,.85) 95%,
+    transparent
+  );
+}
+.cracked-3 .shaft-cracks .c1{--r:-4deg}
+.cracked-3 .shaft-cracks .c2{--r:6deg}
+.cracked-3 .shaft-cracks .c3{--r:-2deg}
+.cracked-3 .shaft-cracks .c4{--r:8deg}
+.cracked-3 .shaft-cracks .c5{--r:-7deg;transition-delay:.05s}
+.cracked-3 .shaft-cracks .c6{--r:3deg}
+.cracked-3 .shaft-cracks .c7{--r:-11deg}
+.cracked-3 .shaft-cracks .c8{--r:5deg;transition-delay:.12s}
+.cracked-3 .shaft-cracks .c9{--r:-5deg}
+
+/* shaft darkens slightly in the cracks */
+.cracked-1 .duel-wand .shaft{filter:brightness(.97)}
+.cracked-2 .duel-wand .shaft{filter:brightness(.92) saturate(.92)}
+.cracked-3 .duel-wand .shaft{filter:brightness(.86) saturate(.85)}
+
+/* remove old overlay crack-lines look */
+.duel-wand-wrap .crack-lines{display:none!important}
+
+/* hit flash on shaft when cracking */
+@keyframes shaftCrackPulse{
+  0%{filter:brightness(1.4)}
+  100%{filter:brightness(1)}
+}
+.side.just-cracked .duel-wand .shaft{
+  animation:shaftCrackPulse .45s ease-out;
+}
+
+
+/* ===== CLEAR wood cracks ===== */
+.shaft-cracks{
+  position:absolute;inset:-2px 0;pointer-events:none;z-index:7;
+  overflow:visible;
+}
+.shaft-cracks span{
+  position:absolute;display:block;
+  height:2.5px;
+  border-radius:1px;
+  opacity:0;
+  transform-origin:left center;
+  /* dark split with bright edge so it reads on any wood */
+  background:linear-gradient(90deg,
+    transparent 0%,
+    #1a1008 5%,
+    #0a0604 20%,
+    rgba(255,255,255,.55) 50%,
+    #0a0604 80%,
+    #1a1008 95%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 2px #000c,
+    0 1px 0 rgba(255,255,255,.12),
+    0 0 6px rgba(0,0,0,.35);
+  transition:opacity .3s ease, transform .4s cubic-bezier(.15,.9,.25,1), height .3s;
+}
+.shaft-cracks .c1{left:6%;top:22%;width:28%;transform:rotate(-6deg) scaleX(0)}
+.shaft-cracks .c2{left:22%;top:68%;width:24%;transform:rotate(7deg) scaleX(0)}
+.shaft-cracks .c3{left:38%;top:30%;width:30%;transform:rotate(-3deg) scaleX(0)}
+.shaft-cracks .c4{left:52%;top:60%;width:22%;transform:rotate(9deg) scaleX(0)}
+.shaft-cracks .c5{left:68%;top:25%;width:26%;transform:rotate(-8deg) scaleX(0)}
+.shaft-cracks .c6{left:12%;top:48%;width:20%;transform:rotate(4deg) scaleX(0)}
+.shaft-cracks .c7{left:45%;top:12%;width:18%;transform:rotate(-13deg) scaleX(0)}
+.shaft-cracks .c8{left:75%;top:52%;width:20%;transform:rotate(6deg) scaleX(0)}
+.shaft-cracks .c9{left:30%;top:78%;width:25%;transform:rotate(-5deg) scaleX(0)}
+
+.cracked-1 .shaft-cracks .c1,
+.cracked-1 .shaft-cracks .c2,
+.cracked-1 .shaft-cracks .c6{
+  opacity:1;transform:rotate(var(--r)) scaleX(1);
+}
+.cracked-1 .shaft-cracks .c1{--r:-6deg;transition-delay:0s}
+.cracked-1 .shaft-cracks .c2{--r:7deg;transition-delay:.08s}
+.cracked-1 .shaft-cracks .c6{--r:4deg;transition-delay:.16s}
+
+.cracked-2 .shaft-cracks .c1,
+.cracked-2 .shaft-cracks .c2,
+.cracked-2 .shaft-cracks .c3,
+.cracked-2 .shaft-cracks .c4,
+.cracked-2 .shaft-cracks .c6,
+.cracked-2 .shaft-cracks .c7,
+.cracked-2 .shaft-cracks .c9{
+  opacity:1;height:3px;transform:rotate(var(--r)) scaleX(1);
+}
+.cracked-2 .shaft-cracks .c1{--r:-6deg}
+.cracked-2 .shaft-cracks .c2{--r:7deg}
+.cracked-2 .shaft-cracks .c3{--r:-3deg;transition-delay:.06s}
+.cracked-2 .shaft-cracks .c4{--r:9deg;transition-delay:.12s}
+.cracked-2 .shaft-cracks .c6{--r:4deg}
+.cracked-2 .shaft-cracks .c7{--r:-13deg;transition-delay:.18s}
+.cracked-2 .shaft-cracks .c9{--r:-5deg;transition-delay:.22s}
+
+.cracked-3 .shaft-cracks span{
+  opacity:1;height:3.5px;transform:rotate(var(--r)) scaleX(1);
+  background:linear-gradient(90deg,
+    transparent 0%,
+    #100800 4%,
+    #050302 18%,
+    rgba(255,250,240,.7) 48%,
+    #050302 82%,
+    #100800 96%,
+    transparent 100%
+  );
+  box-shadow:0 0 3px #000e,0 0 8px rgba(255,200,100,.25);
+}
+.cracked-3 .shaft-cracks .c1{--r:-6deg}
+.cracked-3 .shaft-cracks .c2{--r:7deg}
+.cracked-3 .shaft-cracks .c3{--r:-3deg}
+.cracked-3 .shaft-cracks .c4{--r:9deg}
+.cracked-3 .shaft-cracks .c5{--r:-8deg;transition-delay:.05s}
+.cracked-3 .shaft-cracks .c6{--r:4deg}
+.cracked-3 .shaft-cracks .c7{--r:-13deg}
+.cracked-3 .shaft-cracks .c8{--r:6deg;transition-delay:.1s}
+.cracked-3 .shaft-cracks .c9{--r:-5deg}
+
+.cracked-1 .duel-wand .shaft{filter:brightness(.95)}
+.cracked-2 .duel-wand .shaft{filter:brightness(.88) saturate(.9)}
+.cracked-3 .duel-wand .shaft{filter:brightness(.78) saturate(.8)}
+
+.side.just-cracked .duel-wand .shaft{
+  animation:shaftCrackPulse .5s ease-out;
+}
+@keyframes shaftCrackPulse{
+  0%{filter:brightness(1.6);box-shadow:0 0 12px rgba(255,255,255,.4)}
+  100%{filter:brightness(1);box-shadow:none}
+}
+
+/* ===== ENDER-STYLE core burst + full wand shatter ===== */
+.core-burst{
+  position:absolute;z-index:12;pointer-events:none;
+  width:12px;height:12px;border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 20px 8px var(--burst,#fff),0 0 60px 20px var(--burst,#e7c66b);
+  animation:coreBurstExpand 1.4s ease-out forwards;
+}
+@keyframes coreBurstExpand{
+  0%{opacity:1;transform:scale(1)}
+  15%{opacity:1;transform:scale(3)}
+  40%{opacity:1;transform:scale(8)}
+  100%{opacity:0;transform:scale(18)}
+}
+.dragon-beam{
+  position:absolute;z-index:11;pointer-events:none;
+  width:4px;border-radius:2px;
+  background:linear-gradient(180deg,#fff,var(--burst,#e7c66b),transparent);
+  box-shadow:0 0 10px 2px var(--burst,#e7c66b);
+  transform-origin:bottom center;
+  animation:dragonBeam 1.1s ease-out forwards;
+}
+@keyframes dragonBeam{
+  0%{opacity:1;height:8px;transform:scaleY(1)}
+  30%{opacity:1;height:120px;transform:scaleY(1)}
+  100%{opacity:0;height:160px;transform:scaleY(1.05)}
+}
+.dragon-ring{
+  position:absolute;z-index:10;pointer-events:none;border-radius:50%;
+  border:3px solid var(--burst,#e7c66b);
+  box-shadow:0 0 24px var(--burst,#e7c66b),inset 0 0 20px rgba(255,255,255,.4);
+  animation:dragonRing 1.2s ease-out forwards;
+}
+@keyframes dragonRing{
+  0%{opacity:1;width:16px;height:16px;margin:-8px}
+  100%{opacity:0;width:220px;height:220px;margin:-110px}
+}
+.wand-piece{
+  position:absolute;z-index:13;pointer-events:none;
+  border-radius:2px;
+  box-shadow:0 0 6px rgba(0,0,0,.5);
+  animation:pieceFly 1.15s cubic-bezier(.15,.7,.2,1) forwards;
+}
+@keyframes pieceFly{
+  0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}
+  100%{opacity:0;transform:translate(var(--px),var(--py)) rotate(var(--pr)) scale(.6)}
+}
+.duel-stage .side.shattering .duel-wand-wrap{
+  animation:wandVanish .35s ease-in forwards;
+}
+@keyframes wandVanish{
+  0%{opacity:1;filter:brightness(2)}
+  100%{opacity:0;filter:brightness(3.5)}
+}
+
 </style>
 </head>
 <body>
 <main class="shell">
 <header><div class="eyebrow">The Enchanted Workshop</div><h1>Arcane Wand Crafter</h1><p class="subtitle">Shape a wand. Discover its magic. Find your spark.</p></header>
-<section class="card">
+<section class="card" id="workshop">
 <div class="layout">
 <section aria-label="Wand customisation">
 <h3 class="section-title">Craft your wand</h3>
@@ -750,9 +1537,54 @@ footer{
 </div>
 <section class="collection">
 <div class="collection-head"><h3 class="section-title">Your wand collection</h3><span class="count" id="count">0 saved</span></div>
+<div class="actions" style="margin:10px 0 0"><button type="button" class="duel-launch" id="duelBtn">⚔ Enter Duel Arena</button></div>
 <div class="collection-grid" id="collectionGrid"><div class="empty">Your collection is waiting for its first wand. Craft one and save it here!</div></div>
 </section>
 </section>
+
+<section class="duel-screen" id="duelScreen" aria-label="Duel arena">
+  <div class="duel-top">
+    <button type="button" class="duel-back" id="duelBack" aria-label="Back to workshop">←</button>
+    <h2>Duel Arena</h2>
+    <span class="duel-step" id="duelStep">Select wands</span>
+  </div>
+
+  <div id="duelPickPhase">
+    <p style="color:#b9b4c9;margin:0 0 12px;font-size:.9rem">Choose two wands from your collection, then start the duel.</p>
+    <div class="duel-pick-grid">
+      <div class="duel-slot" id="slotA"><h3 style="color:#7ec8ff">Wand A</h3><div class="empty-pick" id="slotABody">Tap a wand below</div></div>
+      <div class="duel-slot" id="slotB"><h3 style="color:#ff8e8e">Wand B</h3><div class="empty-pick" id="slotBBody">Tap a wand below</div></div>
+    </div>
+    <div class="duel-choices" id="duelChoices"></div>
+    <div class="duel-need-save" id="duelNeedSave" hidden>Save at least two wands in your collection to duel.</div>
+    <div class="duel-actions">
+      <button type="button" class="primary" id="duelStartBtn" disabled>⚔ Start Duel</button>
+      <button type="button" id="duelClearPick">Clear picks</button>
+    </div>
+  </div>
+
+  <div class="duel-arena" id="duelArena">
+    <div class="duel-vs-row">
+      <div class="duel-fighter" id="fightA"></div>
+      <div class="duel-vs-label">VS</div>
+      <div class="duel-fighter" id="fightB"></div>
+    </div>
+    <div class="duel-score" id="duelScore">0 — 0</div>
+    <div class="duel-stage" id="duelStage">
+      <div class="duel-fx-layer" id="duelFxLayer"></div>
+      <div class="side left" id="duelSideA"></div>
+      <div class="side right" id="duelSideB"></div>
+    </div>
+    <div class="duel-banner" id="duelBanner"></div>
+    <div class="duel-actions">
+      <button type="button" class="primary" id="duelNextBtn" hidden>Next round</button>
+      <button type="button" id="duelRematchBtn" hidden>Rematch</button>
+      <button type="button" id="duelNewPickBtn" hidden>Choose other wands</button>
+    </div>
+    <div class="duel-log" id="duelLog"></div>
+  </div>
+</section>
+
 <footer>✦ Your saved wands stay in this browser on this device. ✦</footer>
 <p style="text-align:center;color:#aaa1b7;font: .7rem system-ui">Visual in this file was generated with Microsoft Copilot.</p></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -896,13 +1728,22 @@ function spawnParticle(stage,x,y,tx,ty,c,opts={}){
   stage.appendChild(p);
   p.addEventListener("animationend",()=>p.remove(),{once:true});
 }
-function particleBurst(fx){
+function particleBurst(fx, opt){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced)return;
-  const {stage,x,y,c}=tipOrigin();
+  opt=opt||{};
+  let stage,x,y,c;
+  if(opt.stage!=null){
+    stage=opt.stage;x=opt.x;y=opt.y;c=opt.c||C[0];
+  }else{
+    const o=tipOrigin();stage=o.stage;x=o.x;y=o.y;c=o.c;
+  }
+  // wave only on main craft stage
   const wave=$("wave");
-  wave.style.left=x+"px";wave.style.top=y+"px";
-  wave.classList.remove("go");void wave.offsetWidth;wave.classList.add("go");
+  if(wave&&stage.id==="stage"){
+    wave.style.left=x+"px";wave.style.top=y+"px";
+    wave.classList.remove("go");void wave.offsetWidth;wave.classList.add("go");
+  }
 
   if(fx==="lumos"){
     stage.classList.add("spell-glow");
@@ -919,10 +1760,13 @@ function particleBurst(fx){
     stage.classList.add("spell-burst");
     setTimeout(()=>stage.classList.remove("spell-burst"),500);
     const beam=document.createElement("div");beam.className="fx-beam";
-    beam.style.left=x+"px";beam.style.top=(y-2)+"px";stage.appendChild(beam);
+    beam.style.left=x+"px";beam.style.top=(y-2)+"px";
+    if(opt.dir<0){beam.style.transform="scaleX(-1)";beam.style.transformOrigin="left center";}
+    stage.appendChild(beam);
     beam.addEventListener("animationend",()=>beam.remove(),{once:true});
     for(let i=0;i<22;i++){
-      spawnParticle(stage,x,y,40+Math.random()*100,(Math.random()-.5)*50,c,{cls:"shard",size:5+Math.random()*4,dur:400+Math.random()*300});
+      const dx=(opt.dir||1)*(40+Math.random()*100);
+      spawnParticle(stage,x,y,dx,(Math.random()-.5)*50,c,{cls:"shard",size:5+Math.random()*4,dur:400+Math.random()*300});
     }
   }
   else if(fx==="patronum"){
@@ -954,12 +1798,15 @@ function particleBurst(fx){
     setTimeout(()=>stage.classList.remove("spell-burst"),450);
     const beam=document.createElement("div");beam.className="fx-beam";
     beam.style.left=x+"px";beam.style.top=(y-2)+"px";
-    beam.style.height="6px";beam.style.background=`linear-gradient(90deg,#fff,${c[1]},${c[2]},transparent)`;
+    beam.style.height="6px";
+    beam.style.background=`linear-gradient(90deg,#fff,${c[1]},${c[2]},transparent)`;
+    if(opt.dir<0){beam.style.transform="scaleX(-1)";beam.style.transformOrigin="left center";}
     stage.appendChild(beam);
     beam.addEventListener("animationend",()=>beam.remove(),{once:true});
     for(let i=0;i<30;i++){
       const a=(Math.random()-.5)*.8;
-      spawnParticle(stage,x,y,Math.cos(a)*120,Math.sin(a)*40,c,{size:4+Math.random()*5,dur:350+Math.random()*250,cls:"shard"});
+      const dx=(opt.dir||1)*Math.cos(a)*120;
+      spawnParticle(stage,x,y,dx,Math.sin(a)*40,c,{size:4+Math.random()*5,dur:350+Math.random()*250,cls:"shard"});
     }
   }
   else if(fx==="leviosa"){
@@ -970,13 +1817,11 @@ function particleBurst(fx){
   else if(fx==="accio"){
     for(let i=0;i<40;i++){
       const a=i*.55,dist=50+Math.random()*90;
-      // particles fly IN toward tip (start outward, tx/ty toward center = negative of outward)
       const ox=Math.cos(a)*dist,oy=Math.sin(a)*dist;
       spawnParticle(stage,x+ox,y+oy,-ox*.9,-oy*.9,c,{size:3+Math.random()*4,dur:500+Math.random()*400});
     }
   }
   else{
-    // fallback burst
     for(let i=0;i<30;i++){
       const a=2*Math.PI*i/30,d=40+Math.random()*80;
       spawnParticle(stage,x,y,Math.cos(a)*d,Math.sin(a)*d,c,{});
@@ -1070,6 +1915,50 @@ function buildMiniWand(v){
   wand.append(pommel,grip,shaft,tip);
   stage.appendChild(wand);
   return stage;
+}
+
+function buildDuelWand(v){
+  const w=W[v.w],c=C[v.c];
+  const wrap=document.createElement("div");wrap.className="duel-wand-wrap";
+  wrap.style.setProperty("--mini-core",c[2]);
+  const wand=document.createElement("div");wand.className="duel-wand";
+  const pommel=document.createElement("div");pommel.className="pommel";
+  pommel.style.background=`radial-gradient(circle at 30% 30%,${w[1]},${w[2]})`;
+  const grip=document.createElement("div");grip.className="grip";
+  if(v.h===0) grip.style.background="linear-gradient(90deg,#694b27,#f0d27d 35%,#765222 70%,#30201a)";
+  else if(v.h===1) grip.style.background=`repeating-linear-gradient(125deg,${w[2]} 0 4px,${w[1]} 4px 8px)`;
+  else grip.style.background=`linear-gradient(180deg,${w[1]},${w[2]})`;
+  const gem=document.createElement("span");gem.className="gem "+(v.gem||"none");
+  grip.appendChild(gem);
+  if(v.h===0){
+    [8,18,28].forEach((left,i)=>{
+      const ring=document.createElement("i");ring.className="handle-ring r"+(i+1);
+      ring.style.left=left+"px";grip.appendChild(ring);
+    });
+  }
+  const shaft=document.createElement("div");shaft.className="shaft";
+  shaft.style.setProperty("--w1",w[1]);shaft.style.setProperty("--w2",w[2]);
+  shaft.dataset.wood=String(v.w);
+  const len=Math.max(70, 70+(v.l-9)*11);
+  shaft.style.flex=`1 1 ${len}px`;
+  if(v.h===0){
+    shaft.style.background=`linear-gradient(90deg,transparent 8px,#e4bd62 8px,#e4bd62 11px,transparent 11px,transparent 20px,#e4bd62 20px,#e4bd62 23px,transparent 23px),linear-gradient(180deg,${w[1]},${w[2]})`;
+  }else if(v.h===1){
+    shaft.style.background=`repeating-linear-gradient(125deg,#0006 0 3px,transparent 3px 9px),linear-gradient(180deg,${w[1]},${w[2]})`;
+  }else{
+    shaft.style.background=`linear-gradient(180deg,${w[1]},${w[2]})`;
+  }
+  const cracks=document.createElement("div");cracks.className="shaft-cracks";
+  for(let i=1;i<=9;i++){
+    const s=document.createElement("span");s.className="c"+i;cracks.appendChild(s);
+  }
+  shaft.appendChild(cracks);
+  const tip=document.createElement("div");tip.className="tip round";
+  tip.style.background=`radial-gradient(circle at 32% 28%,#fff9,transparent 42%),radial-gradient(circle at 50% 55%,${c[1]},${c[2]})`;
+  tip.style.boxShadow=`0 0 14px 5px ${c[2]},0 0 28px 4px ${c[2]}88`;
+  wand.append(pommel,grip,shaft,tip);
+  wrap.appendChild(wand);
+  return wrap;
 }
 function renderCollection(){
   const items=readCollection(),grid=$("collectionGrid");$("count").textContent=`${items.length} saved`;
@@ -1268,6 +2157,450 @@ ARCHIVE.forEach(a=>{
  sync();
  btn.addEventListener("click",()=>{Sound.muted=!Sound.muted;localStorage.setItem("arcaneMute",Sound.muted?"1":"0");sync();if(!Sound.muted)Sound.click();});
 })();
+
+
+/* ===== Duel prototype ===== */
+
+const Duel={
+  a:null,b:null,
+  scoreA:0,scoreB:0,round:0,maxRounds:3,busy:false,
+  cracksA:0,cracksB:0,
+  stats(v){
+    const power=4+((v.c%5)+1)+((v.w%3));
+    const control=3+((v.c+2)%4)+Math.floor((15-v.l)/2);
+    const rarity=v.w>=9||v.c>=5?2:0;
+    return {power,control,rarity};
+  },
+  open(){
+    $("workshop").classList.add("hidden");
+    $("duelScreen").classList.add("active");
+    $("duelStep").textContent="Select wands";
+    this.resetPick();
+    this.renderChoices();
+    try{Sound.book();}catch(e){}
+  },
+  close(){
+    $("duelScreen").classList.remove("active");
+    $("workshop").classList.remove("hidden");
+    $("duelArena").classList.remove("active");
+    $("duelPickPhase").style.display="";
+    this.busy=false;
+    try{Sound.click();}catch(e){}
+  },
+  resetPick(){
+    this.a=null;this.b=null;
+    $("slotA").classList.remove("filled");
+    $("slotB").classList.remove("filled");
+    $("slotABody").className="empty-pick";$("slotABody").textContent="Tap a wand below";
+    $("slotBBody").className="empty-pick";$("slotBBody").textContent="Tap a wand below";
+    $("duelStartBtn").disabled=true;
+    $("duelArena").classList.remove("active");
+    $("duelPickPhase").style.display="";
+  },
+  renderChoices(){
+    const items=readCollection(),box=$("duelChoices"),need=$("duelNeedSave");
+    box.replaceChildren();
+    if(items.length<2){
+      need.hidden=false;box.hidden=true;
+      $("duelStartBtn").disabled=true;
+      return;
+    }
+    need.hidden=true;box.hidden=false;
+    items.forEach(item=>{
+      const btn=document.createElement("button");
+      btn.type="button";btn.className="duel-choice";
+      btn.innerHTML=`<h4></h4><p></p>`;
+      btn.querySelector("h4").textContent=item.name;
+      btn.querySelector("p").textContent=`${item.v.l}" · ${W[item.v.w][0]}`;
+      if(this.a&&this.a.id===item.id)btn.classList.add("selected-a");
+      if(this.b&&this.b.id===item.id)btn.classList.add("selected-b");
+      btn.addEventListener("click",()=>this.pick(item));
+      box.appendChild(btn);
+    });
+  },
+  pick(item){
+    if(this.a&&this.a.id===item.id){this.a=null;this.fillSlot("a",null);this.renderChoices();this.syncStart();return;}
+    if(this.b&&this.b.id===item.id){this.b=null;this.fillSlot("b",null);this.renderChoices();this.syncStart();return;}
+    if(!this.a){this.a=item;this.fillSlot("a",item);}
+    else if(!this.b){
+      if(this.a.id===item.id)return;
+      this.b=item;this.fillSlot("b",item);
+    }else{
+      this.b=item;this.fillSlot("b",item);
+    }
+    this.renderChoices();
+    this.syncStart();
+    try{Sound.click();}catch(e){}
+  },
+  fillSlot(which,item){
+    const slot=$(which==="a"?"slotA":"slotB");
+    const body=$(which==="a"?"slotABody":"slotBBody");
+    if(!item){
+      slot.classList.remove("filled");
+      body.className="empty-pick";body.textContent="Tap a wand below";
+      return;
+    }
+    slot.classList.add("filled");
+    body.className="";body.replaceChildren();
+    body.appendChild(buildMiniWand(item.v));
+    const n=document.createElement("div");n.style.cssText="text-align:center;color:#f2d98d;font-size:.88rem;margin-top:6px";
+    n.textContent=item.name;body.appendChild(n);
+  },
+  syncStart(){
+    $("duelStartBtn").disabled=!(this.a&&this.b&&this.a.id!==this.b.id);
+  },
+  start(){
+    if(!this.a||!this.b)return;
+    this.scoreA=0;this.scoreB=0;this.round=0;this.busy=false;
+    this.cracksA=0;this.cracksB=0;this.maxCracks=3;
+    $("duelPickPhase").style.display="none";
+    $("duelArena").classList.add("active");
+    $("duelStep").textContent="Dueling";
+    $("duelNextBtn").hidden=true;
+    $("duelRematchBtn").hidden=true;
+    $("duelNewPickBtn").hidden=true;
+    $("duelLog").replaceChildren();
+    $("duelScore").textContent="✧ 0  —  0 ✧";
+    $("duelBanner").textContent="First wand to shatter loses. Cracks only on a lost exchange…";
+    this.showFighters();
+    try{Sound.cast();}catch(e){}
+    setTimeout(()=>this.playRound(),800);
+  },
+  showFighters(){
+    const fill=(el,item)=>{
+      el.replaceChildren();
+      el.appendChild(buildMiniWand(item.v));
+      const name=document.createElement("div");name.className="name";name.textContent=item.name;
+      const meta=document.createElement("div");meta.className="meta";
+      const st=this.stats(item.v);
+      meta.textContent=`${W[item.v.w][0]} · P${st.power} C${st.control}`;
+      el.append(name,meta);
+    };
+    fill($("fightA"),this.a);
+    fill($("fightB"),this.b);
+    this.mountStageWands();
+  },
+  mountStageWands(){
+    const mount=(sideEl,item)=>{
+      sideEl.classList.remove("cracked-1","cracked-2","cracked-3","shattering","casting","winner-pulse");
+      sideEl.replaceChildren();
+      sideEl.appendChild(buildDuelWand(item.v));
+    };
+    mount($("duelSideA"),this.a);
+    mount($("duelSideB"),this.b);
+    this.applyCrackClasses();
+  },
+  applyCrackClasses(){
+    const set=(side,n)=>{
+      side.classList.remove("cracked-1","cracked-2","cracked-3");
+      if(n>=1)side.classList.add("cracked-"+Math.min(3,n));
+    };
+    set($("duelSideA"),this.cracksA);
+    set($("duelSideB"),this.cracksB);
+  },
+  log(msg){
+    const d=document.createElement("div");d.textContent=msg;
+    $("duelLog").prepend(d);
+  },
+  pulseCast(side){
+    side.classList.add("casting");
+    setTimeout(()=>side.classList.remove("casting"),550);
+  },
+  shatterSide(side){
+    const stage=$("duelStage");
+    const wrap=side.querySelector(".duel-wand-wrap");
+    const tip=side.querySelector(".tip");
+    const shaft=side.querySelector(".shaft");
+    const sr=stage.getBoundingClientRect();
+    // core origin = tip (magical core)
+    const tr=(tip||side).getBoundingClientRect();
+    const cx=tr.left+tr.width/2-sr.left;
+    const cy=tr.top+tr.height/2-sr.top;
+    const coreEl=wrap||side;
+    const core=(getComputedStyle(coreEl).getPropertyValue("--mini-core")||"#e7c66b").trim()||"#e7c66b";
+    const wood=shaft?getComputedStyle(shaft).backgroundColor:"#8b6914";
+
+    // 1) Core burst flash (ender-style)
+    const burst=document.createElement("div");
+    burst.className="core-burst";
+    burst.style.left=(cx-6)+"px";burst.style.top=(cy-6)+"px";
+    burst.style.setProperty("--burst",core);
+    stage.appendChild(burst);
+    burst.addEventListener("animationend",()=>burst.remove(),{once:true});
+
+    // 2) Expanding rings
+    for(let r=0;r<3;r++){
+      setTimeout(()=>{
+        const ring=document.createElement("div");
+        ring.className="dragon-ring";
+        ring.style.left=cx+"px";ring.style.top=cy+"px";
+        ring.style.setProperty("--burst",r===0?"#fff":core);
+        ring.style.animationDuration=(1.1+r*.15)+"s";
+        stage.appendChild(ring);
+        ring.addEventListener("animationend",()=>ring.remove(),{once:true});
+      },r*90);
+    }
+
+    // 3) Upward beams (ender dragon death rays)
+    for(let i=0;i<8;i++){
+      setTimeout(()=>{
+        const beam=document.createElement("div");
+        beam.className="dragon-beam";
+        const ang=-70+i*20+(Math.random()*10-5);
+        beam.style.left=(cx-2)+"px";
+        beam.style.top=cy+"px";
+        beam.style.setProperty("--burst",i%2?core:"#fff");
+        beam.style.transform=`rotate(${ang}deg)`;
+        beam.style.transformOrigin="bottom center";
+        stage.appendChild(beam);
+        beam.addEventListener("animationend",()=>beam.remove(),{once:true});
+      },i*40);
+    }
+
+    // 4) Whole wand breaks into pieces flying outward
+    if(wrap){
+      const wr=wrap.getBoundingClientRect();
+      const pieces=14;
+      for(let i=0;i<pieces;i++){
+        const piece=document.createElement("div");
+        piece.className="wand-piece";
+        const pw=6+Math.random()*14,ph=3+Math.random()*8;
+        piece.style.width=pw+"px";piece.style.height=ph+"px";
+        // distribute along wand body
+        const along=i/(pieces-1);
+        const px0=wr.left-sr.left+wr.width*along;
+        const py0=wr.top-sr.top+wr.height/2+(Math.random()*6-3);
+        piece.style.left=px0+"px";piece.style.top=py0+"px";
+        // wood or core colored
+        piece.style.background=i%4===0
+          ?`radial-gradient(circle,${core},#fff8)`
+          :`linear-gradient(135deg,#c4a574,#6b4423)`;
+        const ang=Math.random()*Math.PI*2;
+        const dist=50+Math.random()*100;
+        piece.style.setProperty("--px",(Math.cos(ang)*dist)+"px");
+        piece.style.setProperty("--py",(Math.sin(ang)*dist-30-Math.random()*50)+"px");
+        piece.style.setProperty("--pr",(100+Math.random()*260)+"deg");
+        piece.style.animationDelay=(Math.random()*0.12)+"s";
+        stage.appendChild(piece);
+        piece.addEventListener("animationend",()=>piece.remove(),{once:true});
+      }
+    }
+
+    // 5) Spark particles from core
+    const c=core.match(/#[0-9a-fA-F]+/) ? [core,core,core] : ["#fff",core,core];
+    // use C colors if we can - fake with spark
+    const cArr=["#fff",core,core];
+    for(let i=0;i<40;i++){
+      const ang=Math.random()*Math.PI*2,d=30+Math.random()*120;
+      try{
+        spawnParticle(stage,cx,cy,Math.cos(ang)*d,Math.sin(ang)*d-20,cArr,
+          {size:3+Math.random()*6,dur:700+Math.random()*600,cls:i%2?"sparkle":"shard",spark:core,glow:core});
+      }catch(e){}
+    }
+
+    side.classList.add("shattering");
+    try{Sound.noise(0.3,0.18);Sound.tone(120,0.5,"sawtooth",0.08,40);Sound.tone(320,0.35,"sine",0.05,80);}catch(e){}
+
+    setTimeout(()=>{
+      side.classList.remove("shattering");
+      if(wrap){wrap.style.opacity="0";wrap.style.pointerEvents="none";}
+    },400);
+  },
+  winnerPulse(side){
+    side.classList.add("winner-pulse");
+    setTimeout(()=>side.classList.remove("winner-pulse"),1200);
+  },
+
+  sideOrigin(side){
+    const stage=$("duelStage");
+    const tip=side.querySelector(".tip")||side;
+    const sr=stage.getBoundingClientRect(),tr=tip.getBoundingClientRect();
+    return {stage,x:tr.left+tr.width/2-sr.left,y:tr.top+tr.height/2-sr.top};
+  },
+  shootAt(fromSide,toSide,spell,casterItem){
+    const stage=$("duelStage");
+    const c=C[casterItem.v.c];
+    const a=this.sideOrigin(fromSide);
+    const b=this.sideOrigin(toSide);
+    const dx=b.x-a.x, dy=b.y-a.y;
+    const dist=Math.sqrt(dx*dx+dy*dy)||1;
+    const ang=Math.atan2(dy,dx)*180/Math.PI;
+    // glowing shot beam from tip to tip
+    const shot=document.createElement("div");
+    shot.className="duel-shot";
+    shot.style.left=a.x+"px";
+    shot.style.top=(a.y-2)+"px";
+    shot.style.width=dist+"px";
+    shot.style.setProperty("--ang",ang+"deg");
+    shot.style.setProperty("--shot",c[2]);
+    shot.style.background=`linear-gradient(90deg,#fff,${c[1]},${c[2]},transparent)`;
+    stage.appendChild(shot);
+    shot.addEventListener("animationend",()=>shot.remove(),{once:true});
+    // impact ring on target
+    setTimeout(()=>{
+      const impact=document.createElement("div");
+      impact.className="duel-impact";
+      impact.style.left=(b.x-14)+"px";
+      impact.style.top=(b.y-14)+"px";
+      impact.style.setProperty("--shot",c[2]);
+      stage.appendChild(impact);
+      impact.addEventListener("animationend",()=>impact.remove(),{once:true});
+      // local particles at impact
+      for(let i=0;i<16;i++){
+        const ang2=Math.random()*Math.PI*2,d=12+Math.random()*50;
+        spawnParticle(stage,b.x,b.y,Math.cos(ang2)*d,Math.sin(ang2)*d,c,{size:3+Math.random()*5,dur:400+Math.random()*400,cls:"shard"});
+      }
+    },280);
+    // also tip spark on caster
+    this.pulseCast(fromSide);
+    particleBurst(spell.fx,{stage:stage,x:a.x,y:a.y,c:c,dir:fromSide.classList.contains("right")?-1:1});
+    try{Sound.cast();}catch(e){}
+  },
+  castOnSide(side,item,spell,targetSide){
+    if(targetSide) this.shootAt(side,targetSide,spell,item);
+    else {
+      this.pulseCast(side);
+      const o=this.sideOrigin(side);
+      particleBurst(spell.fx,{stage:o.stage,x:o.x,y:o.y,c:C[item.v.c],dir:side.classList.contains("right")?-1:1});
+      try{Sound.cast();}catch(e){}
+    }
+  },
+  hitReaction(side,spellFx){
+    const map={
+      lumos:"hit-aura",expelliarmus:"hit-beam",patronum:"hit-aura",
+      protego:"hit-shield",stupefy:"hit-beam",leviosa:"hit-lift",accio:"hit-pull"
+    };
+    const cls=map[spellFx]||"hit-beam";
+    side.classList.remove("hit-beam","hit-shield","hit-lift","hit-pull","hit-aura");
+    void side.offsetWidth;
+    side.classList.add(cls);
+    setTimeout(()=>side.classList.remove(cls),750);
+  },
+  playRound(){
+    if(this.busy)return;
+    this.busy=true;
+    this.round++;
+    const spellA=SPELLS[Math.floor(Math.random()*SPELLS.length)];
+    const spellB=SPELLS[Math.floor(Math.random()*SPELLS.length)];
+    const stA=this.stats(this.a.v),stB=this.stats(this.b.v);
+    const rollA=stA.power+stA.rarity+Math.floor(Math.random()*(stA.control+3));
+    const rollB=stB.power+stB.rarity+Math.floor(Math.random()*(stB.control+3));
+    const sideA=$("duelSideA"),sideB=$("duelSideB");
+
+    $("duelBanner").textContent=`Round ${this.round} · ${this.a.name}: ${spellA.n}`;
+    this.log(`R${this.round} · ${this.a.name} casts ${spellA.n}`);
+    this.castOnSide(sideA,this.a,spellA,sideB);
+
+    setTimeout(()=>{
+      $("duelBanner").textContent=`Round ${this.round} · ${this.b.name}: ${spellB.n}`;
+      this.log(`R${this.round} · ${this.b.name} casts ${spellB.n}`);
+      this.castOnSide(sideB,this.b,spellB,sideA);
+
+      setTimeout(()=>{
+        let loserSide=null,winnerSide=null,winSpell=null,line;
+        // Only the loser cracks — winner is untouched
+        if(rollA===rollB){
+          line="Clash! Both wands hold — no crack.";
+          this.log(`R${this.round} · Draw (${rollA}–${rollB})`);
+        }else if(rollA>rollB){
+          this.scoreA++;
+          this.cracksB=Math.min(this.maxCracks,this.cracksB+1);
+          loserSide=sideB;winnerSide=sideA;winSpell=spellA;
+          line=`${spellA.n} hits — ${this.b.name}'s wand cracks (${this.cracksB}/${this.maxCracks})`;
+          this.log(`R${this.round} · ${this.a.name} wins · B crack ${this.cracksB}/${this.maxCracks}`);
+          try{Sound.save();}catch(e){}
+        }else{
+          this.scoreB++;
+          this.cracksA=Math.min(this.maxCracks,this.cracksA+1);
+          loserSide=sideA;winnerSide=sideB;winSpell=spellB;
+          line=`${spellB.n} hits — ${this.a.name}'s wand cracks (${this.cracksA}/${this.maxCracks})`;
+          this.log(`R${this.round} · ${this.b.name} wins · A crack ${this.cracksA}/${this.maxCracks}`);
+          try{Sound.save();}catch(e){}
+        }
+        // Scoreboard shows crack damage
+        $("duelScore").textContent=`✧ ${this.cracksA}  —  ${this.cracksB} ✧`;
+        $("duelScore").title="Cracks (first to shatter loses)";
+        this.applyCrackClasses();
+        if(loserSide){
+          loserSide.classList.remove("just-cracked");
+          void loserSide.offsetWidth;
+          loserSide.classList.add("just-cracked");
+          setTimeout(()=>loserSide.classList.remove("just-cracked"),500);
+        }
+        if(winnerSide)this.winnerPulse(winnerSide);
+        if(loserSide&&winSpell){
+          this.hitReaction(loserSide,winSpell.fx);
+          const o=this.sideOrigin(loserSide);
+          const c=C[(loserSide===sideA?this.a:this.b).v.c];
+          for(let i=0;i<12;i++){
+            const ang=Math.random()*Math.PI*2,d=12+Math.random()*40;
+            spawnParticle(o.stage,o.x,o.y,Math.cos(ang)*d,Math.sin(ang)*d,c,{size:3+Math.random()*4,dur:400+Math.random()*300,cls:"shard"});
+          }
+        }
+        $("duelBanner").textContent=line;
+        this.busy=false;
+
+        // First wand to fully crack out shatters and loses
+        const aBroken=this.cracksA>=this.maxCracks;
+        const bBroken=this.cracksB>=this.maxCracks;
+        if(aBroken||bBroken){
+          setTimeout(()=>this.finish(aBroken,bBroken),500);
+        }else{
+          $("duelNextBtn").hidden=false;
+          setTimeout(()=>{
+            if(!$("duelNextBtn").hidden){$("duelNextBtn").hidden=true;this.playRound();}
+          },1700);
+        }
+      },1100);
+    },1100);
+  },
+  finish(aBroken,bBroken){
+    // If called without args (legacy), infer from cracks
+    if(aBroken==null)aBroken=this.cracksA>=this.maxCracks;
+    if(bBroken==null)bBroken=this.cracksB>=this.maxCracks;
+    const sideA=$("duelSideA"),sideB=$("duelSideB");
+    let winner=null,loserSide=null,winnerSide=null;
+
+    if(aBroken&&bBroken){
+      // simultaneous — rare; both shatter, stalemate
+      $("duelBanner").textContent="Both wands shatter at once — stalemate!";
+      this.shatterSide(sideA);this.shatterSide(sideB);
+      this.log("Match · Double shatter — stalemate");
+    }else if(aBroken){
+      winner=this.b.name;loserSide=sideA;winnerSide=sideB;
+      $("duelBanner").textContent=`💥 ${this.a.name}'s wand shatters — ${winner} wins!`;
+      this.shatterSide(loserSide);
+      if(winnerSide)this.winnerPulse(winnerSide);
+      this.log(`Match · ${this.a.name} shattered first — ${winner} wins`);
+    }else if(bBroken){
+      winner=this.a.name;loserSide=sideB;winnerSide=sideA;
+      $("duelBanner").textContent=`💥 ${this.b.name}'s wand shatters — ${winner} wins!`;
+      this.shatterSide(loserSide);
+      if(winnerSide)this.winnerPulse(winnerSide);
+      this.log(`Match · ${this.b.name} shattered first — ${winner} wins`);
+    }else{
+      $("duelBanner").textContent="Duel ended.";
+    }
+    $("duelStep").textContent="Complete";
+    $("duelNextBtn").hidden=true;
+    $("duelRematchBtn").hidden=false;
+    $("duelNewPickBtn").hidden=false;
+    try{Sound.save();}catch(e){}
+  }
+};
+
+$("duelBtn").addEventListener("click",()=>Duel.open());
+$("duelBack").addEventListener("click",()=>Duel.close());
+$("duelClearPick").addEventListener("click",()=>{Duel.resetPick();Duel.renderChoices();});
+$("duelStartBtn").addEventListener("click",()=>Duel.start());
+$("duelNextBtn").addEventListener("click",()=>{$("duelNextBtn").hidden=true;Duel.playRound();});
+$("duelRematchBtn").addEventListener("click",()=>Duel.start());
+$("duelNewPickBtn").addEventListener("click",()=>{
+  $("duelArena").classList.remove("active");
+  $("duelPickPhase").style.display="";
+  $("duelStep").textContent="Select wands";
+  Duel.resetPick();Duel.renderChoices();
+});
 
 go();renderCollection();
 </script>
