@@ -1040,9 +1040,9 @@ footer{
   animation:duelShot .55s ease-out forwards;
 }
 @keyframes duelShot{
-  0%{opacity:1;filter:brightness(1.5);transform:rotate(var(--ang,0deg)) scaleX(.05)}
-  40%{opacity:1;filter:brightness(1.2);transform:rotate(var(--ang,0deg)) scaleX(1)}
-  100%{opacity:0;filter:brightness(.8);transform:rotate(var(--ang,0deg)) scaleX(1.02)}
+  0%{opacity:1;filter:brightness(1.6);transform:rotate(var(--ang,0deg)) scaleX(.02)}
+  55%{opacity:1;filter:brightness(1.25);transform:rotate(var(--ang,0deg)) scaleX(1)}
+  100%{opacity:0;filter:brightness(.7);transform:rotate(var(--ang,0deg)) scaleX(1.03)}
 }
 .duel-impact{
   position:absolute;z-index:7;width:28px;height:28px;border-radius:50%;
@@ -1504,6 +1504,183 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
   100%{opacity:0;filter:brightness(3.5)}
 }
 
+
+/* Wood chip debris */
+.wood-chip{
+  position:absolute;z-index:14;pointer-events:none;
+  border-radius:1px 2px 1px 2px;
+  box-shadow:0 1px 2px #0008;
+  animation:chipFly .7s cubic-bezier(.15,.7,.25,1) forwards;
+}
+@keyframes chipFly{
+  0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}
+  100%{opacity:0;transform:translate(var(--cx),var(--cy)) rotate(var(--cr)) scale(.4)}
+}
+.duel-stage .side.recoil-left .duel-wand-wrap{
+  animation:recoilL .4s ease-out;
+}
+.duel-stage .side.recoil-right .duel-wand-wrap{
+  animation:recoilR .4s ease-out;
+}
+@keyframes recoilL{
+  0%{transform:scaleX(var(--face,1)) translateX(0)}
+  30%{transform:scaleX(var(--face,1)) translateX(-10px)}
+  100%{transform:scaleX(var(--face,1)) translateX(0)}
+}
+@keyframes recoilR{
+  0%{transform:scaleX(var(--face,1)) translateX(0)}
+  30%{transform:scaleX(var(--face,1)) translateX(10px)}
+  100%{transform:scaleX(var(--face,1)) translateX(0)}
+}
+.duel-stage .side.casting .duel-wand-wrap{
+  animation:castKick .45s ease-out;
+}
+@keyframes castKick{
+  0%{transform:scaleX(var(--face,1)) translateX(0)}
+  40%{transform:scaleX(var(--face,1)) translateX(calc(var(--face,1) * 8px))}
+  100%{transform:scaleX(var(--face,1)) translateX(0)}
+}
+.dust-puff{
+  position:absolute;z-index:13;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,150,100,.45),transparent 70%);
+  animation:dustPuff .55s ease-out forwards;
+}
+@keyframes dustPuff{
+  0%{opacity:.8;transform:scale(.3)}
+  100%{opacity:0;transform:scale(2.2)}
+}
+
+
+/* ===== REALISTIC CRACKS (final override) ===== */
+.duel-wand .shaft{
+  position:relative !important;
+  overflow:visible !important;
+}
+.shaft-cracks{
+  position:absolute !important;
+  left:0;right:0;top:0;bottom:0;
+  pointer-events:none !important;
+  z-index:20 !important;
+  overflow:visible !important;
+}
+.shaft-cracks span{
+  position:absolute !important;
+  display:block !important;
+  height:3px !important;
+  border-radius:1px !important;
+  opacity:0 !important;
+  transform-origin:left center !important;
+  /* carved groove: black center, lit edges */
+  background: #0d0906 !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.15),
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 1px 2px #000a,
+    0 0 4px #000c !important;
+  transition: opacity .2s ease, transform .35s cubic-bezier(.2,.85,.2,1), width .35s ease !important;
+  width:0 !important;
+}
+/* positions along shaft */
+.shaft-cracks .c1{left:5%; top:20% !important; width:0; max-width:32%; transform:rotate(-8deg)}
+.shaft-cracks .c2{left:18%; top:70% !important; width:0; max-width:28%; transform:rotate(10deg)}
+.shaft-cracks .c3{left:35%; top:28% !important; width:0; max-width:34%; transform:rotate(-4deg)}
+.shaft-cracks .c4{left:48%; top:65% !important; width:0; max-width:26%; transform:rotate(12deg)}
+.shaft-cracks .c5{left:62%; top:22% !important; width:0; max-width:30%; transform:rotate(-10deg)}
+.shaft-cracks .c6{left:10%; top:48% !important; width:0; max-width:24%; transform:rotate(5deg)}
+.shaft-cracks .c7{left:40%; top:8% !important; width:0; max-width:22%; transform:rotate(-14deg)}
+.shaft-cracks .c8{left:72%; top:55% !important; width:0; max-width:24%; transform:rotate(8deg)}
+.shaft-cracks .c9{left:28%; top:82% !important; width:0; max-width:30%; transform:rotate(-6deg)}
+
+/* LEVEL 1 */
+.side.cracked-1 .shaft-cracks .c1,
+.side.cracked-1 .shaft-cracks .c2,
+.side.cracked-1 .shaft-cracks .c6{
+  opacity:1 !important;
+  width:28% !important;
+  height:3px !important;
+}
+.side.cracked-1 .shaft-cracks .c1{width:32% !important; transition-delay:0s}
+.side.cracked-1 .shaft-cracks .c2{width:26% !important; transition-delay:.1s}
+.side.cracked-1 .shaft-cracks .c6{width:22% !important; transition-delay:.18s}
+
+/* LEVEL 2 */
+.side.cracked-2 .shaft-cracks .c1,
+.side.cracked-2 .shaft-cracks .c2,
+.side.cracked-2 .shaft-cracks .c3,
+.side.cracked-2 .shaft-cracks .c4,
+.side.cracked-2 .shaft-cracks .c6,
+.side.cracked-2 .shaft-cracks .c7,
+.side.cracked-2 .shaft-cracks .c9{
+  opacity:1 !important;
+  height:4px !important;
+}
+.side.cracked-2 .shaft-cracks .c1{width:32% !important}
+.side.cracked-2 .shaft-cracks .c2{width:28% !important}
+.side.cracked-2 .shaft-cracks .c3{width:34% !important; transition-delay:.08s}
+.side.cracked-2 .shaft-cracks .c4{width:26% !important; transition-delay:.14s}
+.side.cracked-2 .shaft-cracks .c6{width:24% !important}
+.side.cracked-2 .shaft-cracks .c7{width:22% !important; transition-delay:.2s}
+.side.cracked-2 .shaft-cracks .c9{width:30% !important; transition-delay:.26s}
+
+/* LEVEL 3 — deep fractures */
+.side.cracked-3 .shaft-cracks span{
+  opacity:1 !important;
+  height:4.5px !important;
+  background:#050302 !important;
+  box-shadow:
+    0 0 0 1px rgba(255,220,180,.35),
+    inset 0 1px 0 rgba(255,255,255,.25),
+    0 0 8px rgba(255,140,40,.35),
+    0 2px 3px #000c !important;
+}
+.side.cracked-3 .shaft-cracks .c1{width:32% !important}
+.side.cracked-3 .shaft-cracks .c2{width:28% !important}
+.side.cracked-3 .shaft-cracks .c3{width:34% !important}
+.side.cracked-3 .shaft-cracks .c4{width:26% !important}
+.side.cracked-3 .shaft-cracks .c5{width:30% !important; transition-delay:.05s}
+.side.cracked-3 .shaft-cracks .c6{width:24% !important}
+.side.cracked-3 .shaft-cracks .c7{width:22% !important}
+.side.cracked-3 .shaft-cracks .c8{width:24% !important; transition-delay:.1s}
+.side.cracked-3 .shaft-cracks .c9{width:30% !important}
+
+/* hot flash when crack appears */
+.side.just-cracked .shaft-cracks span{
+  box-shadow:
+    0 0 0 1px #fff,
+    0 0 12px 2px rgba(255,180,60,.9),
+    0 0 20px rgba(255,100,20,.5) !important;
+}
+.side.just-cracked .duel-wand .shaft{
+  filter:brightness(1.35) saturate(1.2) !important;
+  transition:filter .15s !important;
+}
+.side.cracked-1 .duel-wand .shaft{filter:brightness(.93)}
+.side.cracked-2 .duel-wand .shaft{filter:brightness(.85) saturate(.88)}
+.side.cracked-3 .duel-wand .shaft{filter:brightness(.75) saturate(.75)}
+
+/* impact sparks */
+.impact-spark{
+  position:absolute;z-index:25;pointer-events:none;
+  width:3px;height:3px;border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 6px 2px #ffcc66, 0 0 12px #ff8800;
+  animation:impactSpark .55s ease-out forwards;
+}
+@keyframes impactSpark{
+  0%{opacity:1;transform:translate(0,0) scale(1.4)}
+  100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}
+}
+
+</style>
+<style>
+.shaft-cracks,.crack-lines{display:none!important}
+.fracture{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fracture path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:miter}
+.fracture .glow{stroke:var(--hot);stroke-width:3.5px;filter:drop-shadow(0 0 3px var(--hot));animation:ember 1.8s ease-in-out infinite alternate}
+.fracture .split{stroke:#160b06;stroke-width:1.3px}
+.overload .fracture .glow{stroke:#fff;stroke-width:5px;animation:none}
+@keyframes ember{from{opacity:.25}to{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.fracture .glow{animation:none}}
 </style>
 </head>
 <body>
@@ -1668,165 +1845,154 @@ function applyWand(v){
  document.documentElement.style.setProperty("--core",c[2]);document.documentElement.style.setProperty("--core-soft",c[1]);
 }
 function go(){applyWand(vals());}
+let lastBuild=null;
 function craftAssemble(){
- const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const v=vals();
- if(reduced){applyWand(v);return;}
- if(craftTimer){clearTimeout(craftTimer);craftTimer=null;}
- // cancel mid-run by clearing classes then restarting
- const wrap=$("wandWrap"),stage=$("stage"),status=$("status");
- const clearSteps=()=>wrap.classList.remove("crafting","craft-hide","craft-step-pommel","craft-step-grip","craft-step-shaft","craft-step-tip");
- clearSteps();
- craftRunning=true;
- wrap.classList.add("crafting","craft-hide");
- stage.classList.add("crafting");
- status.classList.add("crafting");
- status.textContent="CRAFTING…";
- // soft click if sound available
- try{if(typeof Sound!=="undefined")Sound.click();}catch(e){}
- // Apply materials while hidden so they appear already updated
+ const v=vals(),prev=lastBuild;lastBuild=v;
  applyWand(v);
- const steps=[
-  [90,()=>wrap.classList.add("craft-step-pommel")],
-  [200,()=>wrap.classList.add("craft-step-grip")],
-  [320,()=>wrap.classList.add("craft-step-shaft")],
-  [460,()=>{wrap.classList.add("craft-step-tip");try{if(typeof Sound!=="undefined")Sound.tone(640,0.18,"sine",0.06,420);}catch(e){}}],
-  [780,()=>{
-    clearSteps();
-    stage.classList.remove("crafting");
-    status.classList.remove("crafting");
-    status.textContent="READY TO CRAFT";
-    craftRunning=false;
-  }]
- ];
- steps.forEach(([ms,fn])=>{
-  setTimeout(()=>{if(!craftRunning&&ms<780)return;fn();},ms);
+ if(calm())return;
+ const all={pommel:-46,grip:-24,shaft:30,tip:56};
+ const owner={w:["shaft"],l:["shaft"],c:["tip"],tip:["tip"],h:["grip"],gem:["grip"]};
+ let parts=prev?[...new Set(Object.keys(owner).filter(k=>v[k]!==prev[k]).flatMap(k=>owner[k]))]:Object.keys(all);
+ if(!parts.length)return;
+ parts.forEach((id,i)=>{
+  const el=$(id);el.getAnimations().filter(a=>a.id==="build").forEach(a=>a.cancel());
+  el.animate([
+   {translate:`${all[id]*.6}px -10px`,scale:"0.9",opacity:0},
+   {translate:`${-all[id]*.06}px 0`,scale:"1.06",opacity:1,offset:.7},
+   {translate:"0 0",scale:"1",opacity:1}
+  ],{id:"build",duration:440,delay:i*70,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
+  setTimeout(()=>{const r=el.getBoundingClientRect();FX.sparks(r.left+r.width/2,r.top+r.height/2,C[v.c][2],6,34);},300+i*70);
  });
- // safety unlock
- craftTimer=setTimeout(()=>{craftRunning=false;clearSteps();stage.classList.remove("crafting");status.classList.remove("crafting");if(status.textContent==="CRAFTING…")status.textContent="READY TO CRAFT";},900);
+ try{Sound.click();}catch(e){}
 }
-function onControlChange(){
- // length slider: debounce so dragging is smooth
- craftAssemble();
-}
-
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("visible"),2200);}
+function onControlChange(){craftAssemble();}
 function tipOrigin(){
   const stage=$("stage"),tip=$("tip");
   const sr=stage.getBoundingClientRect(),tr=tip.getBoundingClientRect();
   return {stage,x:tr.left+tr.width/2-sr.left,y:tr.top+tr.height/2-sr.top,c:C[+$("c").value]};
 }
-function spawnParticle(stage,x,y,tx,ty,c,opts={}){
-  const p=document.createElement("i");
-  p.className="particle"+(opts.cls?" "+opts.cls:"");
-  p.style.left=x+"px";p.style.top=y+"px";
-  p.style.setProperty("--tx",tx+"px");p.style.setProperty("--ty",ty+"px");
-  p.style.setProperty("--spark",opts.spark||c[1]);
-  p.style.setProperty("--glow",opts.glow||c[2]);
-  p.style.setProperty("--size",(opts.size||(3+Math.random()*5))+"px");
-  p.style.setProperty("--dur",(opts.dur||(550+Math.random()*650))+"ms");
-  stage.appendChild(p);
-  p.addEventListener("animationend",()=>p.remove(),{once:true});
-}
-function particleBurst(fx, opt){
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced)return;
-  opt=opt||{};
-  let stage,x,y,c;
-  if(opt.stage!=null){
-    stage=opt.stage;x=opt.x;y=opt.y;c=opt.c||C[0];
-  }else{
-    const o=tipOrigin();stage=o.stage;x=o.x;y=o.y;c=o.c;
+/* ===== Spell effects: one canvas, time-based ===== */
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FX=(()=>{
+ const cv=document.createElement("canvas"),g=cv.getContext("2d");
+ cv.setAttribute("aria-hidden","true");
+ cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+ document.body.appendChild(cv);
+ let list=[],raf=0;
+ const R=(a,b)=>a+Math.random()*(b-a),TAU=Math.PI*2;
+ const out=t=>1-Math.pow(1-t,3);
+ function frame(now){
+  const d=devicePixelRatio||1,w=innerWidth,h=innerHeight;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  list=list.filter(e=>now<e.t0+e.dur);
+  for(const e of list){
+   if(now<e.t0)continue;
+   const t=(now-e.t0)/e.dur;
+   g.save();g.globalCompositeOperation=e.solid?"source-over":"lighter";g.globalAlpha=Math.min(1,(1-t)*1.8);g.lineCap="round";
+   e.draw(t);g.restore();
   }
-  // wave only on main craft stage
-  const wave=$("wave");
-  if(wave&&stage.id==="stage"){
-    wave.style.left=x+"px";wave.style.top=y+"px";
-    wave.classList.remove("go");void wave.offsetWidth;wave.classList.add("go");
+  raf=list.length?requestAnimationFrame(frame):0;
+  if(!raf)g.clearRect(0,0,w,h);
+ }
+ function add(dur,draw,delay=0,solid=false){
+  if(calm())return;
+  list.push({t0:performance.now()+delay,dur,draw,solid});
+  if(!raf)raf=requestAnimationFrame(frame);
+ }
+ function glow(x,y,r,col){
+  if(r<=0)return;
+  const q=g.createRadialGradient(x,y,0,x,y,r);
+  q.addColorStop(0,"#fff");q.addColorStop(.3,col);q.addColorStop(1,"transparent");
+  g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();
+ }
+ function line(pts,col,width){
+  g.strokeStyle=col;g.lineWidth=width;g.shadowColor=col;g.shadowBlur=12;
+  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ }
+ /* a mote follows path(t) and drags a short tail */
+ function trail(path,col,size,dur,delay,tail=.14){
+  add(dur,t=>{
+   const pts=[];for(let i=0;i<7;i++)pts.push(path(Math.max(0,t-tail*i/6)));
+   line(pts,col,size*(1-t*.6));glow(pts[0][0],pts[0][1],size*2.2,col);
+  },delay);
+ }
+ function sparks(x,y,col,n,reach,opt={}){
+  for(let i=0;i<n;i++){
+   const a=(opt.a??0)+R(-.5,.5)*(opt.spread??TAU),d=R(reach*.35,reach),fall=opt.fall??30;
+   trail(t=>[x+Math.cos(a)*d*out(t),y+Math.sin(a)*d*out(t)+fall*t*t],col,R(1,2.6),R(400,800),opt.delay||0);
   }
-
+ }
+ function ring(x,y,col,r,dur,delay,squash=1){
+  add(dur,t=>{g.strokeStyle=col;g.lineWidth=4*(1-t)+.5;g.shadowColor=col;g.shadowBlur=14;
+   g.beginPath();g.ellipse(x,y,r*out(t)*squash,r*out(t),0,0,TAU);g.stroke();},delay);
+ }
+ /* a charged head travels from a to b, crackling behind it */
+ function bolt(x,y,bx,by,c,jag,dur=280){
+  const dx=bx-x,dy=by-y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+  add(dur+140,t=>{
+   const k=Math.min(1,t*(dur+140)/dur),pts=[];
+   for(let i=0;i<=12;i++){const u=Math.max(0,k-.6)+Math.min(k,.6)*i/12,j=i%12?R(-jag,jag):0;pts.push([x+dx*u+nx*j,y+dy*u+ny*j]);}
+   line(pts,c[2],6);line(pts,"#fff",2);glow(x+dx*k,y+dy*k,16,c[2]);
+  });
+  ring(bx,by,c[1],40,420,dur);sparks(bx,by,c[1],18,60,{delay:dur});
+ }
+ /* gravity-bound splinters */
+ function chips(x,y,dir,n){
+  const woods=["#e8c990","#c4a574","#8b6914","#6b4423"];
+  for(let i=0;i<n;i++){
+   const vx=R(10,90)*dir,vy=R(-110,-20),spin=R(-12,12),w=R(4,10),col=woods[i%4];
+   add(R(600,1000),t=>{g.translate(x+vx*t,y+vy*t+170*t*t);g.rotate(spin*t);g.fillStyle=col;g.fillRect(-w/2,-1.5,w,3);},0,true);
+  }
+ }
+ function cast(fx,x,y,c,a){
+  const [,hi,col]=c,ux=Math.cos(a),uy=Math.sin(a);
+  add(420,t=>glow(x,y,10+34*Math.sin(Math.PI*Math.min(1,t*1.3)),col));
   if(fx==="lumos"){
-    stage.classList.add("spell-glow");
-    setTimeout(()=>stage.classList.remove("spell-glow"),900);
-    for(let i=0;i<28;i++){
-      const a=Math.random()*Math.PI*2,d=20+Math.random()*70;
-      spawnParticle(stage,x,y,Math.cos(a)*d,Math.sin(a)*d,c,{size:4+Math.random()*6,dur:700+Math.random()*500,cls:"sparkle"});
+   add(1500,t=>{
+    const r=130*out(Math.min(1,t*2.5));glow(x,y,r*.55,col);
+    for(let i=0;i<10;i++){const q=i*TAU/10+t*.7,l=r*(i%2?.65:1);line([[x+Math.cos(q)*14,y+Math.sin(q)*14],[x+Math.cos(q)*l,y+Math.sin(q)*l]],hi,1.5);}
+   });
+  }else if(fx==="expelliarmus"){
+   for(const s of[-.22,0,.22])bolt(x,y,x+Math.cos(a+s)*150,y+Math.sin(a+s)*150,c,s?6:11,220);
+  }else if(fx==="stupefy"){
+   bolt(x,y,x+ux*190,y+uy*190,c,3,300);ring(x,y,col,30,350);
+  }else if(fx==="patronum"){
+   for(let i=0;i<16;i++){const s=i*TAU/16;
+    trail(t=>{const q=s+t*5,r=110*out(t);return[x+Math.cos(q)*r,y+Math.sin(q)*r*.6-26*t];},i%2?hi:col,2.6,1400,i*18,.2);}
+   ring(x,y,hi,120,1100,120,1.4);
+  }else if(fx==="protego"){
+   const cx=x+ux*30,cy=y+uy*30;
+   add(1100,t=>{
+    for(let k=0;k<3;k++){
+     const r=(34+k*22)*out(Math.min(1,t*3-k*.25>0?t*3-k*.25:0)),pts=[];
+     for(let i=0;i<=8;i++){const q=a-1.25+i*2.5/8;pts.push([cx+Math.cos(q)*r,cy+Math.sin(q)*r]);}
+     line(pts,k?col:hi,4-k);
     }
-    const col=document.createElement("div");col.className="fx-column";
-    col.style.left=(x-5)+"px";col.style.top=y+"px";stage.appendChild(col);
-    col.addEventListener("animationend",()=>col.remove(),{once:true});
+   });
+   sparks(cx,cy,hi,14,80,{a,spread:2.5,delay:250,fall:0});
+  }else if(fx==="leviosa"){
+   for(let i=0;i<26;i++){const ox=R(-55,55),p=R(0,TAU),h=R(70,160);
+    trail(t=>[x+ox*out(t)+Math.sin(p+t*7)*9,y-h*t],i%3?col:hi,R(1.2,2.6),R(1100,1700),R(0,350),.1);}
+  }else{ /* accio: everything spirals home */
+   for(let i=0;i<22;i++){const s=i*2.4,d=R(80,160);
+    trail(t=>{const r=d*(1-t*t),q=s+t*3;return[x+Math.cos(q)*r,y+Math.sin(q)*r*.75];},i%2?col:hi,2.2,750,i*14,.18);}
+   ring(x,y,hi,55,400,900);
   }
-  else if(fx==="expelliarmus"){
-    stage.classList.add("spell-burst");
-    setTimeout(()=>stage.classList.remove("spell-burst"),500);
-    const beam=document.createElement("div");beam.className="fx-beam";
-    beam.style.left=x+"px";beam.style.top=(y-2)+"px";
-    if(opt.dir<0){beam.style.transform="scaleX(-1)";beam.style.transformOrigin="left center";}
-    stage.appendChild(beam);
-    beam.addEventListener("animationend",()=>beam.remove(),{once:true});
-    for(let i=0;i<22;i++){
-      const dx=(opt.dir||1)*(40+Math.random()*100);
-      spawnParticle(stage,x,y,dx,(Math.random()-.5)*50,c,{cls:"shard",size:5+Math.random()*4,dur:400+Math.random()*300});
-    }
-  }
-  else if(fx==="patronum"){
-    for(let i=0;i<40;i++){
-      const a=2*Math.PI*i/40,d=45+Math.random()*40;
-      spawnParticle(stage,x,y,Math.cos(a)*d,Math.sin(a)*d*.7,c,{size:3+Math.random()*4,dur:900+Math.random()*400,cls:"sparkle",spark:c[1],glow:c[1]});
-    }
-    const ring=document.createElement("div");ring.className="fx-ring";
-    ring.style.left=x+"px";ring.style.top=y+"px";stage.appendChild(ring);
-    ring.addEventListener("animationend",()=>ring.remove(),{once:true});
-  }
-  else if(fx==="protego"){
-    for(let r=0;r<3;r++){
-      setTimeout(()=>{
-        const ring=document.createElement("div");ring.className="fx-ring";
-        ring.style.left=x+"px";ring.style.top=y+"px";
-        ring.style.animationDuration=(.7+r*.15)+"s";
-        stage.appendChild(ring);
-        ring.addEventListener("animationend",()=>ring.remove(),{once:true});
-      },r*120);
-    }
-    for(let i=0;i<36;i++){
-      const a=2*Math.PI*i/36;
-      spawnParticle(stage,x,y,Math.cos(a)*110,Math.sin(a)*70,c,{size:3+Math.random()*3,dur:600+Math.random()*300});
-    }
-  }
-  else if(fx==="stupefy"){
-    stage.classList.add("spell-burst");
-    setTimeout(()=>stage.classList.remove("spell-burst"),450);
-    const beam=document.createElement("div");beam.className="fx-beam";
-    beam.style.left=x+"px";beam.style.top=(y-2)+"px";
-    beam.style.height="6px";
-    beam.style.background=`linear-gradient(90deg,#fff,${c[1]},${c[2]},transparent)`;
-    if(opt.dir<0){beam.style.transform="scaleX(-1)";beam.style.transformOrigin="left center";}
-    stage.appendChild(beam);
-    beam.addEventListener("animationend",()=>beam.remove(),{once:true});
-    for(let i=0;i<30;i++){
-      const a=(Math.random()-.5)*.8;
-      const dx=(opt.dir||1)*Math.cos(a)*120;
-      spawnParticle(stage,x,y,dx,Math.sin(a)*40,c,{size:4+Math.random()*5,dur:350+Math.random()*250,cls:"shard"});
-    }
-  }
-  else if(fx==="leviosa"){
-    for(let i=0;i<36;i++){
-      spawnParticle(stage,x,y,(Math.random()-.5)*100,-30-Math.random()*120,c,{size:3+Math.random()*5,dur:800+Math.random()*600,cls:"sparkle"});
-    }
-  }
-  else if(fx==="accio"){
-    for(let i=0;i<40;i++){
-      const a=i*.55,dist=50+Math.random()*90;
-      const ox=Math.cos(a)*dist,oy=Math.sin(a)*dist;
-      spawnParticle(stage,x+ox,y+oy,-ox*.9,-oy*.9,c,{size:3+Math.random()*4,dur:500+Math.random()*400});
-    }
-  }
-  else{
-    for(let i=0;i<30;i++){
-      const a=2*Math.PI*i/30,d=40+Math.random()*80;
-      spawnParticle(stage,x,y,Math.cos(a)*d,Math.sin(a)*d,c,{});
-    }
-  }
+ }
+ return{add,cast,bolt,sparks,chips,glow};
+})();
+const toScreen=(stage,x,y)=>{const r=stage.getBoundingClientRect();return[r.left+x,r.top+y];};
+function spawnParticle(stage,x,y,tx,ty,c,opts={}){
+ const [sx,sy]=toScreen(stage,x,y);
+ FX.sparks(sx,sy,opts.glow||c[2],1,Math.hypot(tx,ty),{a:Math.atan2(ty,tx),spread:0});
+}
+function particleBurst(fx,opt={}){
+ const o=opt.stage?opt:tipOrigin();
+ const [x,y]=toScreen(o.stage,o.x,o.y);
+ let a=opt.dir<0?Math.PI:0;
+ if(!opt.stage){const p=$("pommel").getBoundingClientRect(),r=o.stage.getBoundingClientRect();a=Math.atan2(y-(p.top+p.height/2),x-(p.left+p.width/2));}
+ FX.cast(fx,x,y,o.c||C[0],a);
 }
 function cast(){
  Sound.cast();
@@ -1834,19 +2000,16 @@ function cast(){
  banner.classList.remove("show");void banner.offsetWidth;banner.textContent=spell.n;banner.style.color=core[1];banner.style.textShadow=`0 0 15px ${core[2]}`;banner.classList.add("show");
  $("status").textContent=spell.d.toUpperCase();
  $("status").classList.add("active");
- const wrap=$("wandWrap"),tip=$("tip"),f=v.f;
- const motions={
-  lumos:[{transform:`rotate(${f}deg) scale(1)`},{transform:`rotate(${f}deg) scale(1.04)`},{transform:`rotate(${f}deg) scale(1)`}],
-  expelliarmus:[{transform:`rotate(${f}deg) translateX(0)`},{transform:`rotate(${f-8}deg) translateX(10px)`},{transform:`rotate(${f}deg) translateX(0)`}],
-  patronum:[{transform:`rotate(${f}deg)`},{transform:`rotate(${f-6}deg) translateY(-6px)`},{transform:`rotate(${f+4}deg) translateY(-2px)`},{transform:`rotate(${f}deg)`}],
-  protego:[{transform:`rotate(${f}deg) scale(1)`},{transform:`rotate(${f}deg) scale(1.06)`},{transform:`rotate(${f}deg) scale(1)`}],
-  stupefy:[{transform:`rotate(${f}deg) translateX(0)`},{transform:`rotate(${f-14}deg) translateX(12px)`},{transform:`rotate(${f+4}deg) translateX(-2px)`},{transform:`rotate(${f}deg)`}],
-  leviosa:[{transform:`rotate(${f}deg) translateY(0)`},{transform:`rotate(${f-5}deg) translateY(-12px)`},{transform:`rotate(${f}deg) translateY(-4px)`},{transform:`rotate(${f}deg) translateY(0)`}],
-  accio:[{transform:`rotate(${f}deg)`},{transform:`rotate(${f+10}deg) translateX(-8px)`},{transform:`rotate(${f}deg)`}]
- };
- wrap.animate(motions[spell.fx]||motions.lumos,{duration:520,easing:"ease-out"});
- tip.animate([{filter:"brightness(1)"},{filter:"brightness(2.6)"},{filter:"brightness(1)"}],{duration:560});
- particleBurst(spell.fx);
+ const gesture={lumos:[-4,0,-8],expelliarmus:[-14,16,0],patronum:[-18,6,-10],protego:[-22,4,-6],stupefy:[-10,22,0],leviosa:[8,0,-22],accio:[14,-18,0]};
+ const [turn,push,lift]=gesture[spell.fx]||gesture.lumos;
+ if(!calm())$("wandWrap").animate([
+  {rotate:"0deg",translate:"0 0"},
+  {rotate:`${-turn*.6}deg`,translate:`${-push*.6}px ${-lift*.3}px`,offset:.28},
+  {rotate:`${turn}deg`,translate:`${push}px ${lift}px`,offset:.46},
+  {rotate:`${-turn*.15}deg`,translate:`0 ${lift*.2}px`,offset:.74},
+  {rotate:"0deg",translate:"0 0"}
+ ],{duration:700,easing:"ease-in-out"});
+ setTimeout(()=>particleBurst(spell.fx),300);
  setTimeout(()=>{$("status").textContent="READY TO CRAFT";$("status").classList.remove("active");},2200);
 }
 function randomize(){
@@ -2307,104 +2470,45 @@ const Duel={
     setTimeout(()=>side.classList.remove("casting"),550);
   },
   shatterSide(side){
-    const stage=$("duelStage");
     const wrap=side.querySelector(".duel-wand-wrap");
-    const tip=side.querySelector(".tip");
-    const shaft=side.querySelector(".shaft");
-    const sr=stage.getBoundingClientRect();
-    // core origin = tip (magical core)
-    const tr=(tip||side).getBoundingClientRect();
-    const cx=tr.left+tr.width/2-sr.left;
-    const cy=tr.top+tr.height/2-sr.top;
-    const coreEl=wrap||side;
-    const core=(getComputedStyle(coreEl).getPropertyValue("--mini-core")||"#e7c66b").trim()||"#e7c66b";
-    const wood=shaft?getComputedStyle(shaft).backgroundColor:"#8b6914";
-
-    // 1) Core burst flash (ender-style)
-    const burst=document.createElement("div");
-    burst.className="core-burst";
-    burst.style.left=(cx-6)+"px";burst.style.top=(cy-6)+"px";
-    burst.style.setProperty("--burst",core);
-    stage.appendChild(burst);
-    burst.addEventListener("animationend",()=>burst.remove(),{once:true});
-
-    // 2) Expanding rings
-    for(let r=0;r<3;r++){
-      setTimeout(()=>{
-        const ring=document.createElement("div");
-        ring.className="dragon-ring";
-        ring.style.left=cx+"px";ring.style.top=cy+"px";
-        ring.style.setProperty("--burst",r===0?"#fff":core);
-        ring.style.animationDuration=(1.1+r*.15)+"s";
-        stage.appendChild(ring);
-        ring.addEventListener("animationend",()=>ring.remove(),{once:true});
-      },r*90);
+    if(!wrap)return;
+    if(calm()){wrap.style.opacity="0";return;}
+    const c=C[(side.id==="duelSideA"?this.a:this.b).v.c];
+    const r=wrap.getBoundingClientRect(),cy=r.top+r.height/2;
+    const BUILD=650;
+    /* 1. strain: the wand shudders harder while light pulls into the breaks */
+    side.classList.add("overload");
+    const shake=[];
+    for(let i=0;i<=16;i++){const k=i/16*5;shake.push({translate:i%16?`${(Math.random()-.5)*k}px ${(Math.random()-.5)*k}px`:"0 0",filter:`brightness(${1+i/16*.9}) drop-shadow(0 0 ${i}px ${c[2]})`});}
+    wrap.animate(shake,{duration:BUILD});
+    for(let i=0;i<20;i++){
+      const x=r.left+r.width*(.15+Math.random()*.7),a=Math.random()*Math.PI*2,d=30+Math.random()*60;
+      FX.add(300,t=>FX.glow(x+Math.cos(a)*d*(1-t*t),cy+Math.sin(a)*d*(1-t*t),5,c[2]),i*17);
     }
-
-    // 3) Upward beams (ender dragon death rays)
-    for(let i=0;i<8;i++){
-      setTimeout(()=>{
-        const beam=document.createElement("div");
-        beam.className="dragon-beam";
-        const ang=-70+i*20+(Math.random()*10-5);
-        beam.style.left=(cx-2)+"px";
-        beam.style.top=cy+"px";
-        beam.style.setProperty("--burst",i%2?core:"#fff");
-        beam.style.transform=`rotate(${ang}deg)`;
-        beam.style.transformOrigin="bottom center";
-        stage.appendChild(beam);
-        beam.addEventListener("animationend",()=>beam.remove(),{once:true});
-      },i*40);
-    }
-
-    // 4) Whole wand breaks into pieces flying outward
-    if(wrap){
-      const wr=wrap.getBoundingClientRect();
-      const pieces=14;
-      for(let i=0;i<pieces;i++){
-        const piece=document.createElement("div");
-        piece.className="wand-piece";
-        const pw=6+Math.random()*14,ph=3+Math.random()*8;
-        piece.style.width=pw+"px";piece.style.height=ph+"px";
-        // distribute along wand body
-        const along=i/(pieces-1);
-        const px0=wr.left-sr.left+wr.width*along;
-        const py0=wr.top-sr.top+wr.height/2+(Math.random()*6-3);
-        piece.style.left=px0+"px";piece.style.top=py0+"px";
-        // wood or core colored
-        piece.style.background=i%4===0
-          ?`radial-gradient(circle,${core},#fff8)`
-          :`linear-gradient(135deg,#c4a574,#6b4423)`;
-        const ang=Math.random()*Math.PI*2;
-        const dist=50+Math.random()*100;
-        piece.style.setProperty("--px",(Math.cos(ang)*dist)+"px");
-        piece.style.setProperty("--py",(Math.sin(ang)*dist-30-Math.random()*50)+"px");
-        piece.style.setProperty("--pr",(100+Math.random()*260)+"deg");
-        piece.style.animationDelay=(Math.random()*0.12)+"s";
-        stage.appendChild(piece);
-        piece.addEventListener("animationend",()=>piece.remove(),{once:true});
-      }
-    }
-
-    // 5) Spark particles from core
-    const c=core.match(/#[0-9a-fA-F]+/) ? [core,core,core] : ["#fff",core,core];
-    // use C colors if we can - fake with spark
-    const cArr=["#fff",core,core];
-    for(let i=0;i<40;i++){
-      const ang=Math.random()*Math.PI*2,d=30+Math.random()*120;
-      try{
-        spawnParticle(stage,cx,cy,Math.cos(ang)*d,Math.sin(ang)*d-20,cArr,
-          {size:3+Math.random()*6,dur:700+Math.random()*600,cls:i%2?"sparkle":"shard",spark:core,glow:core});
-      }catch(e){}
-    }
-
-    side.classList.add("shattering");
-    try{Sound.noise(0.3,0.18);Sound.tone(120,0.5,"sawtooth",0.08,40);Sound.tone(320,0.35,"sine",0.05,80);}catch(e){}
-
+    try{Sound.tone(90,.65,"sawtooth",.05,420);}catch(e){}
     setTimeout(()=>{
-      side.classList.remove("shattering");
-      if(wrap){wrap.style.opacity="0";wrap.style.pointerEvents="none";}
-    },400);
+      if(!wrap.isConnected)return;
+      /* 2. break: the real wand is cut into jagged pieces that tumble and fall */
+      const host=wrap.parentNode;
+      if(getComputedStyle(host).position==="static")host.style.position="relative";
+      const cuts=[0,17,31,49,66,83,100],lean=cuts.map((_,i)=>i%6?(i%2?5:-5):0);
+      for(let i=0;i<6;i++){
+        const bit=wrap.cloneNode(true),l=cuts[i],q=cuts[i+1],a=lean[i],b=lean[i+1],mid=(l+q)/2;
+        bit.removeAttribute("id");bit.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
+        Object.assign(bit.style,{position:"absolute",left:wrap.offsetLeft+"px",top:wrap.offsetTop+"px",width:wrap.offsetWidth+"px",height:wrap.offsetHeight+"px",margin:"0",animation:"none",pointerEvents:"none",transformOrigin:`${mid}% 50%`,clipPath:`polygon(${l+a}% -60%,${q+b}% -60%,${q-b}% 50%,${q+b}% 160%,${l+a}% 160%,${l-a}% 50%)`});
+        host.appendChild(bit);
+        const vx=(mid-50)*2.2+(Math.random()-.5)*40,up=-(45+Math.random()*75),spin=(Math.random()-.5)*420,keys=[];
+        for(let k=0;k<=12;k++){const t=k/12;keys.push({translate:`${vx*t}px ${up*t*2+260*t*t}px`,rotate:`${spin*t}deg`,opacity:t<.65?1:(1-t)/.35});}
+        bit.animate(keys,{duration:1200,fill:"forwards"}).onfinish=()=>bit.remove();
+      }
+      wrap.style.opacity="0";wrap.style.pointerEvents="none";side.classList.remove("overload");
+      const x=r.left+r.width*.6;
+      FX.add(380,t=>FX.glow(x,cy,30+120*t,c[2]));
+      FX.cast("lumos",x,cy,c,0);
+      FX.sparks(x,cy,c[1],45,170,{fall:90});
+      FX.chips(x,cy,1,12);FX.chips(x,cy,-1,12);
+      try{Sound.noise(.3,.18);Sound.tone(120,.5,"sawtooth",.08,40);}catch(e){}
+    },BUILD);
   },
   winnerPulse(side){
     side.classList.add("winner-pulse");
@@ -2425,32 +2529,8 @@ const Duel={
     const dx=b.x-a.x, dy=b.y-a.y;
     const dist=Math.sqrt(dx*dx+dy*dy)||1;
     const ang=Math.atan2(dy,dx)*180/Math.PI;
-    // glowing shot beam from tip to tip
-    const shot=document.createElement("div");
-    shot.className="duel-shot";
-    shot.style.left=a.x+"px";
-    shot.style.top=(a.y-2)+"px";
-    shot.style.width=dist+"px";
-    shot.style.setProperty("--ang",ang+"deg");
-    shot.style.setProperty("--shot",c[2]);
-    shot.style.background=`linear-gradient(90deg,#fff,${c[1]},${c[2]},transparent)`;
-    stage.appendChild(shot);
-    shot.addEventListener("animationend",()=>shot.remove(),{once:true});
-    // impact ring on target
-    setTimeout(()=>{
-      const impact=document.createElement("div");
-      impact.className="duel-impact";
-      impact.style.left=(b.x-14)+"px";
-      impact.style.top=(b.y-14)+"px";
-      impact.style.setProperty("--shot",c[2]);
-      stage.appendChild(impact);
-      impact.addEventListener("animationend",()=>impact.remove(),{once:true});
-      // local particles at impact
-      for(let i=0;i<16;i++){
-        const ang2=Math.random()*Math.PI*2,d=12+Math.random()*50;
-        spawnParticle(stage,b.x,b.y,Math.cos(ang2)*d,Math.sin(ang2)*d,c,{size:3+Math.random()*5,dur:400+Math.random()*400,cls:"shard"});
-      }
-    },280);
+    const [ax,ay]=toScreen(stage,a.x,a.y),[bx,by]=toScreen(stage,b.x,b.y);
+    FX.bolt(ax,ay,bx,by,c,spell.fx==="expelliarmus"?11:4);
     // also tip spark on caster
     this.pulseCast(fromSide);
     particleBurst(spell.fx,{stage:stage,x:a.x,y:a.y,c:c,dir:fromSide.classList.contains("right")?-1:1});
@@ -2475,6 +2555,52 @@ const Duel={
     void side.offsetWidth;
     side.classList.add(cls);
     setTimeout(()=>side.classList.remove(cls),750);
+  },
+  emitWoodDebris(side, amount){
+    const stage=$("duelStage");
+    const shaft=side.querySelector(".shaft")||side;
+    const sr=stage.getBoundingClientRect();
+    const r=shaft.getBoundingClientRect();
+    const dir=side.classList.contains("right")?-1:1;
+    FX.chips(r.left+r.width*.55,r.top+r.height/2,dir,amount);
+    const dust=document.createElement("div");
+    dust.className="dust-puff";
+    dust.style.left=(r.left-sr.left+r.width*0.55-20)+"px";
+    dust.style.top=(r.top-sr.top-12)+"px";
+    dust.style.width="40px";dust.style.height="40px";
+    dust.style.zIndex="24";
+    stage.appendChild(dust);
+    dust.addEventListener("animationend",()=>dust.remove(),{once:true});
+  },
+  impactWand(side,spellFx){
+    this.hitReaction(side,spellFx);
+    side.classList.remove("recoil-left","recoil-right");
+    void side.offsetWidth;
+    side.classList.add(side.classList.contains("right")?"recoil-right":"recoil-left");
+    setTimeout(()=>side.classList.remove("recoil-left","recoil-right"),450);
+
+    const stage=$("duelStage");
+    const shaft=side.querySelector(".shaft")||side;
+    const tip=side.querySelector(".tip")||side;
+    const sr=stage.getBoundingClientRect();
+    const r=shaft.getBoundingClientRect();
+    const tr=tip.getBoundingClientRect();
+    // impact point mid-shaft toward tip
+    const ix=r.left-sr.left+r.width*0.65;
+    const iy=r.top-sr.top+r.height/2;
+
+    FX.sparks(sr.left+ix,sr.top+iy,"#ffaa44",22,80,{fall:60});
+    // wood chips
+    this.emitWoodDebris(side, 18);
+    // tip magical sparks
+    const item=side.id==="duelSideA"?this.a:this.b;
+    const c=C[item.v.c];
+    const ox=tr.left+tr.width/2-sr.left, oy=tr.top+tr.height/2-sr.top;
+    for(let i=0;i<14;i++){
+      const ang=Math.random()*Math.PI*2,d=12+Math.random()*40;
+      spawnParticle(stage,ox,oy,Math.cos(ang)*d,Math.sin(ang)*d,c,{size:3+Math.random()*5,dur:400+Math.random()*350,cls:"sparkle",spark:"#fff",glow:c[2]});
+    }
+    try{Sound.noise(0.15,0.09);Sound.tone(220,0.12,"square",0.04,40);}catch(e){}
   },
   playRound(){
     if(this.busy)return;
@@ -2526,16 +2652,12 @@ const Duel={
           void loserSide.offsetWidth;
           loserSide.classList.add("just-cracked");
           setTimeout(()=>loserSide.classList.remove("just-cracked"),500);
+          // extra splinters as the wood splits
+          this.emitWoodDebris(loserSide,8);
         }
         if(winnerSide)this.winnerPulse(winnerSide);
         if(loserSide&&winSpell){
-          this.hitReaction(loserSide,winSpell.fx);
-          const o=this.sideOrigin(loserSide);
-          const c=C[(loserSide===sideA?this.a:this.b).v.c];
-          for(let i=0;i<12;i++){
-            const ang=Math.random()*Math.PI*2,d=12+Math.random()*40;
-            spawnParticle(o.stage,o.x,o.y,Math.cos(ang)*d,Math.sin(ang)*d,c,{size:3+Math.random()*4,dur:400+Math.random()*300,cls:"shard"});
-          }
+          this.impactWand(loserSide,winSpell.fx);
         }
         $("duelBanner").textContent=line;
         this.busy=false;
@@ -2602,6 +2724,35 @@ $("duelNewPickBtn").addEventListener("click",()=>{
   Duel.resetPick();Duel.renderChoices();
 });
 
+/* ===== Fractures: each lost exchange opens new branching splits ===== */
+const FRACTURES=[
+ ["M62 0L59 6L65 9L60 14L63 20","M60 14L52 12L47 15"],
+ ["M32 20L36 14L30 10L35 5L33 0","M36 14L45 11L49 6L57 8","M65 9L73 11L77 7"],
+ ["M82 0L78 7L84 11L79 20","M30 10L21 12L17 8L9 11","M47 15L40 17L37 20","M77 7L88 9L96 6"]
+];
+const drawCracks=Duel.applyCrackClasses;
+Duel.applyCrackClasses=function(){
+ drawCracks.call(this);
+ [["duelSideA",this.cracksA,this.a],["duelSideB",this.cracksB,this.b]].forEach(([id,n,item])=>{
+  const side=$(id),shaft=side.querySelector(".shaft");if(!shaft)return;
+  let svg=shaft.querySelector(".fracture");
+  if(!n){svg?.remove();return;}
+  if(!svg){
+   svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   svg.setAttribute("class","fracture");svg.setAttribute("viewBox","0 0 100 20");svg.setAttribute("preserveAspectRatio","none");
+   shaft.appendChild(svg);
+  }
+  svg.style.setProperty("--hot",C[item.v.c][2]);
+  for(let lv=svg.children.length;lv<Math.min(n,3);lv++){
+   const g=document.createElementNS(svg.namespaceURI,"g");
+   g.innerHTML=FRACTURES[lv].map(d=>`<path class="glow" d="${d}"/><path class="split" d="${d}"/>`).join("");
+   svg.appendChild(g);
+   if(calm())continue;
+   g.animate([{clipPath:"inset(0 50% 100% 50%)"},{clipPath:"inset(0 0 0 0)"}],{duration:320,delay:250,easing:"steps(6,end)",fill:"backwards"});
+   setTimeout(()=>{const r=shaft.getBoundingClientRect();if(shaft.isConnected)FX.sparks(r.left+r.width*.6,r.top+r.height/2,C[item.v.c][1],10,45);},300);
+  }
+ });
+};
 go();renderCollection();
 </script>
 </body>
