@@ -689,6 +689,127 @@ footer{
 .particle.sparkle{border-radius:2px;transform:rotate(45deg)}
 .particle.shard{border-radius:1px;width:var(--size);height:calc(var(--size) * .4)}
 
+/* ===== Wand Rarity System ===== */
+.rarity-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font:.72rem/1 system-ui,sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;margin:8px 0 4px;
+  border:1px solid;backdrop-filter:blur(6px);
+}
+.rarity-badge .rarity-icon{font-size:.9em;opacity:.9}
+.rarity-common{color:#c5c9d3;border-color:#6b728055;background:linear-gradient(135deg,#2a2d35aa,#1a1c22aa);box-shadow:0 0 8px #6b728033}
+.rarity-uncommon{color:#7dffb3;border-color:#22c55e66;background:linear-gradient(135deg,#14532d55,#052e1655);box-shadow:0 0 12px #22c55e44}
+.rarity-rare{color:#7ec8ff;border-color:#3b82f666;background:linear-gradient(135deg,#1e3a5f55,#0c1a2e55);box-shadow:0 0 14px #3b82f655}
+.rarity-epic{color:#d8a0ff;border-color:#a855f766;background:linear-gradient(135deg,#4c1d6e55,#2e106555);box-shadow:0 0 16px #a855f766}
+.rarity-legendary{color:#ffd36b;border-color:#f59e0b88;background:linear-gradient(135deg,#78350f66,#451a0366);box-shadow:0 0 20px #f59e0b77,0 0 40px #f59e0b33;animation:legendaryPulse 2.4s ease-in-out infinite}
+.rarity-mythical{color:#fff;border-color:#f0abfc99;background:linear-gradient(135deg,#701a75aa,#4c1d9566,#0e7490aa);box-shadow:0 0 24px #e879f988,0 0 48px #22d3ee44;animation:mythicalShimmer 3s linear infinite;background-size:200% 200%}
+
+@keyframes legendaryPulse{
+  0%,100%{box-shadow:0 0 16px #f59e0b66,0 0 32px #f59e0b33;filter:brightness(1)}
+  50%{box-shadow:0 0 28px #fbbf2488,0 0 56px #f59e0b55;filter:brightness(1.15)}
+}
+@keyframes mythicalShimmer{
+  0%{background-position:0% 50%;box-shadow:0 0 20px #e879f977,0 0 40px #22d3ee44}
+  50%{background-position:100% 50%;box-shadow:0 0 32px #22d3ee88,0 0 60px #e879f955}
+  100%{background-position:0% 50%;box-shadow:0 0 20px #e879f977,0 0 40px #22d3ee44}
+}
+
+.stage.rarity-common{box-shadow:inset 0 0 0 1px #6b728033}
+.stage.rarity-uncommon{box-shadow:inset 0 0 0 2px #22c55e44,0 0 28px #22c55e22}
+.stage.rarity-rare{box-shadow:inset 0 0 0 2px #3b82f655,0 0 36px #3b82f633}
+.stage.rarity-epic{box-shadow:inset 0 0 0 2px #a855f766,0 0 44px #a855f744}
+.stage.rarity-legendary{
+  box-shadow:inset 0 0 0 2px #f59e0b88,0 0 50px #f59e0b44,0 0 80px #fbbf2422;
+  animation:stageLegendary 3s ease-in-out infinite;
+}
+.stage.rarity-mythical{
+  box-shadow:inset 0 0 0 3px #e879f999,0 0 60px #e879f955,0 0 100px #22d3ee33;
+  animation:stageMythical 4s ease-in-out infinite;
+}
+@keyframes stageLegendary{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.08)}
+}
+@keyframes stageMythical{
+  0%,100%{filter:brightness(1) hue-rotate(0deg)}
+  50%{filter:brightness(1.12) hue-rotate(8deg)}
+}
+
+.wand-wrap.rarity-legendary .tip{
+  animation:tipLegendary 1.8s ease-in-out infinite;
+}
+.wand-wrap.rarity-mythical .tip{
+  animation:tipMythical 2.2s ease-in-out infinite;
+}
+@keyframes tipLegendary{
+  0%,100%{filter:brightness(1) drop-shadow(0 0 8px var(--core))}
+  50%{filter:brightness(1.5) drop-shadow(0 0 18px var(--core)) drop-shadow(0 0 30px #fbbf24)}
+}
+@keyframes tipMythical{
+  0%,100%{filter:brightness(1.1) drop-shadow(0 0 10px var(--core)) drop-shadow(0 0 20px #e879f9)}
+  33%{filter:brightness(1.4) drop-shadow(0 0 16px #22d3ee) drop-shadow(0 0 28px #e879f9)}
+  66%{filter:brightness(1.6) drop-shadow(0 0 22px #f0abfc) drop-shadow(0 0 36px #22d3ee)}
+}
+
+.wand-card.rarity-common{border-color:#6b728044}
+.wand-card.rarity-uncommon{border-color:#22c55e55;box-shadow:0 0 16px #22c55e22}
+.wand-card.rarity-rare{border-color:#3b82f666;box-shadow:0 0 20px #3b82f633}
+.wand-card.rarity-epic{border-color:#a855f766;box-shadow:0 0 24px #a855f744}
+.wand-card.rarity-legendary{
+  border-color:#f59e0b88;box-shadow:0 0 28px #f59e0b44,0 0 48px #fbbf2422;
+  animation:cardLegendary 2.8s ease-in-out infinite;
+}
+.wand-card.rarity-mythical{
+  border-color:#e879f999;box-shadow:0 0 32px #e879f955,0 0 60px #22d3ee33;
+  animation:cardMythical 3.5s ease-in-out infinite;
+}
+@keyframes cardLegendary{
+  0%,100%{box-shadow:0 0 20px #f59e0b33,0 0 40px #fbbf2415}
+  50%{box-shadow:0 0 36px #f59e0b66,0 0 64px #fbbf2433}
+}
+@keyframes cardMythical{
+  0%,100%{box-shadow:0 0 24px #e879f944,0 0 48px #22d3ee22}
+  50%{box-shadow:0 0 40px #e879f977,0 0 72px #22d3ee44}
+}
+
+.wand-card .rarity-mini{
+  display:inline-block;font:.65rem system-ui;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:999px;margin:0 0 6px;border:1px solid;
+}
+.discovery-toast-extra{color:var(--gold2);font-weight:600}
+
+.secret-unlocked{
+  position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(circle at 50% 40%,#fbbf2433,transparent 60%);
+  animation:secretFlash 1.2s ease-out both;
+}
+@keyframes secretFlash{
+  0%{opacity:0;transform:scale(.8)}
+  40%{opacity:1;transform:scale(1.05)}
+  100%{opacity:0;transform:scale(1.2)}
+}
+
+.duel-choice .rarity-tag, .duel-fighter .rarity-tag{
+  display:inline-block;font:.62rem system-ui;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 7px;border-radius:999px;margin-top:4px;border:1px solid;
+}
+.info .character-tag{
+  display:inline-block;font:.75rem system-ui;color:#f0d994;background:#3a2a1055;
+  border:1px solid #e7c66b44;padding:3px 10px;border-radius:6px;margin:4px 0 6px;
+}
+.discovery-panel{
+  margin-top:14px;padding:12px 14px;border-radius:12px;
+  background:linear-gradient(135deg,#1a1528,#12101c);border:1px solid #e7c66b33;
+}
+.discovery-panel h4{margin:0 0 8px;color:var(--gold2);font-size:.9rem}
+.discovery-list{display:flex;flex-wrap:wrap;gap:6px}
+.discovery-chip{
+  font:.68rem system-ui;padding:4px 10px;border-radius:999px;border:1px solid;
+  opacity:.85;
+}
+.discovery-chip.locked{opacity:.35;filter:grayscale(.6)}
+
+
 /* Mini wand in collection cards */
 .mini-wand-stage{
   height:52px;display:flex;align-items:center;justify-content:center;
@@ -719,7 +840,8 @@ footer{
 .wand-card .specs-mini{font:.72rem system-ui,sans-serif;color:#9b94b0;margin:0 0 10px}
 
 
-/* ===== Duel prototype ===== */
+
+
 .duel-launch{
   margin-top:10px;width:100%;
   background:linear-gradient(135deg,#3a2a55,#1e1630);
@@ -1546,8 +1668,8 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
   animation:dustPuff .55s ease-out forwards;
 }
 @keyframes dustPuff{
-  0%{opacity:.8;transform:scale(.3)}
-  100%{opacity:0;transform:scale(2.2)}
+  0%{opacity:.55;transform:scale(.4)}
+  100%{opacity:0;transform:scale(1.4)}
 }
 
 
@@ -1671,6 +1793,520 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
   100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}
 }
 
+
+/* ===== Coin Wallet ===== */
+.wallet-bar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:12px 0 0;padding:10px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#1a1528ee,#12101cee);
+  border:1px solid rgba(231,198,107,.28);
+  box-shadow:0 0 24px #e7c66b18;
+}
+.wallet-coin{
+  display:inline-flex;align-items:center;gap:8px;
+  font:700 1.05rem system-ui,sans-serif;color:var(--gold2);
+  letter-spacing:.04em;
+}
+.wallet-coin .coin-icon{
+  width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff0b3,#e7c66b 45%,#a67c2a);
+  box-shadow:0 0 12px #e7c66b88,inset 0 -2px 4px #0004;
+  display:grid;place-items:center;font-size:.85rem;color:#5a3d0a;
+  animation:coinIdle 3s ease-in-out infinite;
+}
+@keyframes coinIdle{0%,100%{transform:rotateY(0)}50%{transform:rotateY(18deg)}}
+.wallet-coin.pulse .coin-icon{animation:coinGain .6s ease}
+@keyframes coinGain{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.wallet-coin.spend .coin-icon{animation:coinSpend .5s ease}
+@keyframes coinSpend{0%{transform:scale(1);filter:brightness(1)}50%{transform:scale(.85);filter:brightness(.7)}100%{transform:scale(1)}}
+.wallet-stats{font:.75rem system-ui;color:#b9b4c9;display:flex;gap:12px;flex-wrap:wrap}
+.wallet-stats strong{color:#f0d994}
+.wallet-history{
+  flex:1 1 140px;max-width:280px;font:.68rem system-ui;color:#9b94b0;
+  max-height:48px;overflow:hidden;text-align:right;
+}
+.wallet-history div{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coin-float{
+  position:fixed;z-index:10000;pointer-events:none;
+  font:700 .95rem system-ui;text-shadow:0 0 10px currentColor;
+  animation:coinFloat 1.2s ease-out forwards;
+}
+@keyframes coinFloat{
+  0%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(-48px) scale(1.15)}
+}
+
+/* ===== Prediction panel ===== */
+.predict-panel{
+  margin:14px 0;padding:14px 16px;border-radius:14px;
+  background:linear-gradient(145deg,#1c1830,#12101c);
+  border:1px solid #e7c66b44;
+  box-shadow:0 0 28px #e7c66b18;
+}
+.predict-panel h3{margin:0 0 8px;color:var(--gold2);font-size:1rem}
+.predict-panel p{margin:0 0 10px;color:#b9b4c9;font-size:.85rem}
+.predict-choices{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.predict-btn{
+  flex:1;min-width:120px;padding:12px 14px;border-radius:12px;
+  border:2px solid #6b6280;background:#16142a;color:#e8e0f0;
+  cursor:pointer;font:600 .9rem system-ui;transition:.2s;
+}
+.predict-btn:hover{border-color:#e7c66b77;background:#1e1a32}
+.predict-btn.selected-a{border-color:#7ec8ff;box-shadow:0 0 0 2px #7ec8ff44;background:#152030}
+.predict-btn.selected-b{border-color:#ff8e8e;box-shadow:0 0 0 2px #ff8e8e44;background:#2a1520}
+.predict-btn:disabled{opacity:.4;cursor:not-allowed}
+.predict-confirm{
+  width:100%;padding:12px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,#c9a84a,#e7c66b);color:#1a1208;
+  font:700 .95rem system-ui;cursor:pointer;letter-spacing:.04em;
+}
+
+.predict-confirm{cursor:pointer;pointer-events:auto;position:relative;z-index:2}
+.predict-confirm.is-locked{opacity:.7;cursor:default}
+.predict-btn{pointer-events:auto;position:relative;z-index:2}
+.predict-panel{position:relative;z-index:5}
+.predict-confirm:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+.predict-result{
+  margin-top:12px;padding:12px 14px;border-radius:12px;text-align:center;
+  font:700 1rem system-ui;animation:predictPop .5s ease;
+}
+.predict-result.win{background:linear-gradient(135deg,#14532d66,#052e1666);border:1px solid #22c55e88;color:#7dffb3}
+.predict-result.lose{background:linear-gradient(135deg,#450a0a66,#1c0a0a66);border:1px solid #ef444488;color:#fca5a5}
+.predict-result.draw{background:#2a2a3866;border:1px solid #9ca3af55;color:#d1d5db}
+@keyframes predictPop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* ===== Unlock progress ===== */
+.unlock-track{
+  margin:12px 0 0;padding:12px 14px;border-radius:12px;
+  background:#14121f;border:1px solid #e7c66b33;
+}
+.unlock-track h4{margin:0 0 8px;color:#f0d994;font-size:.85rem}
+.unlock-bar-outer{
+  height:10px;border-radius:999px;background:#0a0b14;border:1px solid #e7c66b22;
+  overflow:hidden;margin-bottom:10px;
+}
+.unlock-bar-inner{
+  height:100%;width:0%;border-radius:inherit;
+  background:linear-gradient(90deg,#c9a84a,#e7c66b,#fff0b3);
+  box-shadow:0 0 12px #e7c66b88;
+  transition:width .6s cubic-bezier(.2,.8,.2,1);
+}
+.unlock-milestones{display:flex;justify-content:space-between;gap:4px}
+.unlock-dot{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font:.7rem system-ui;font-weight:700;border:2px solid #4a4560;color:#6b6680;
+  background:#0e0d18;transition:.3s;
+}
+.unlock-dot.done{border-color:#e7c66b;color:#1a1208;background:linear-gradient(135deg,#c9a84a,#e7c66b);box-shadow:0 0 12px #e7c66b66}
+.unlock-dot.current{border-color:#fff0b3;color:#fff0b3;animation:dotPulse 1.4s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 6px #e7c66b44}50%{box-shadow:0 0 16px #e7c66b88}}
+
+/* ===== Engraving Workshop ===== */
+.engrave-launch{
+  margin-top:10px;width:100%;padding:12px 16px;border-radius:12px;
+  border:1px solid #e7c66b55;background:linear-gradient(135deg,#2a2040,#1a1528);
+  color:#f0d994;font:600 .9rem system-ui;cursor:pointer;letter-spacing:.04em;
+}
+.engrave-launch:hover{background:linear-gradient(135deg,#3a3058,#221a38);border-color:#e7c66b88}
+.engrave-launch.locked{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
+.engrave-screen{
+  display:none;margin-top:8px;
+}
+.engrave-screen.active{display:block}
+.engrave-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.engrave-top h2{margin:0;flex:1;color:var(--gold2);font-size:1.25rem}
+.engrave-back{
+  background:transparent;border:1px solid #e7c66b44;color:#f0d994;
+  border-radius:8px;padding:6px 12px;cursor:pointer;font-size:1rem;
+}
+.engrave-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px;
+}
+.engrave-card{
+  padding:12px;border-radius:12px;border:2px solid #3a3550;
+  background:#12101c;cursor:pointer;transition:.2s;text-align:center;
+}
+.engrave-card:hover{border-color:#e7c66b66;background:#1a1628}
+.engrave-card.selected{border-color:#e7c66b;box-shadow:0 0 0 2px #e7c66b44,0 0 20px #e7c66b22}
+.engrave-card h4{margin:0 0 4px;color:#f2d98d;font-size:.9rem}
+.engrave-card p{margin:0;font:.72rem system-ui;color:#9b94b0}
+.engrave-swatch{
+  height:36px;border-radius:8px;margin-bottom:8px;
+  border:1px solid #ffffff22;
+}
+.engrave-actions{display:flex;gap:10px;flex-wrap:wrap}
+.engrave-actions button{flex:1;min-width:120px}
+.engrave-note{font:.78rem system-ui;color:#9b94b0;margin:10px 0 0}
+
+/* Engraving patterns on shaft */
+.shaft.engrave-runes::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 10px,rgba(231,198,107,.35) 10px 11px,transparent 11px 22px),
+    repeating-linear-gradient(0deg,transparent 0 8px,rgba(231,198,107,.2) 8px 9px);
+  mix-blend-mode:screen;opacity:.85;
+}
+.shaft.engrave-celestial::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(circle at 30% 20%,#c8e7ffcc 0 1.5px,transparent 2px),
+    radial-gradient(circle at 70% 55%,#a8d4ffaa 0 1px,transparent 1.5px),
+    radial-gradient(circle at 45% 75%,#e8f4ffcc 0 1.2px,transparent 2px),
+    radial-gradient(circle at 80% 25%,#9ecfff88 0 1px,transparent 1.5px),
+    linear-gradient(180deg,transparent,rgba(120,180,255,.15));
+  mix-blend-mode:screen;
+}
+.shaft.engrave-dragon::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    repeating-radial-gradient(ellipse at 50% 0,transparent 0 4px,rgba(180,60,40,.45) 4px 5px,transparent 5px 12px),
+    linear-gradient(180deg,rgba(120,40,20,.2),rgba(80,30,10,.35));
+  mix-blend-mode:overlay;opacity:.9;
+}
+.shaft.engrave-vines::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    repeating-linear-gradient(125deg,transparent 0 6px,rgba(80,160,70,.4) 6px 7px,transparent 7px 14px),
+    repeating-linear-gradient(55deg,transparent 0 8px,rgba(200,170,60,.25) 8px 9px,transparent 9px 18px);
+  mix-blend-mode:screen;opacity:.8;
+}
+.mini-wand .shaft.engrave-runes::after,
+.duel-wand .shaft.engrave-runes::after,
+.mini-wand .shaft.engrave-celestial::after,
+.duel-wand .shaft.engrave-celestial::after,
+.mini-wand .shaft.engrave-dragon::after,
+.duel-wand .shaft.engrave-dragon::after,
+.mini-wand .shaft.engrave-vines::after,
+.duel-wand .shaft.engrave-vines::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.75;
+}
+.mini-wand .shaft, .duel-wand .shaft{position:relative}
+.wand-card .engrave-tag{
+  display:inline-block;font:.62rem system-ui;color:#c4b0f0;
+  border:1px solid #a855f744;padding:2px 7px;border-radius:999px;margin:0 0 6px;
+}
+
+.unlock-celebrate{
+  position:fixed;inset:0;z-index:10001;display:grid;place-items:center;
+  background:#0a0b12ee;animation:fadeIn .4s ease;
+}
+.unlock-celebrate .box{
+  text-align:center;padding:32px 28px;border-radius:20px;
+  background:linear-gradient(145deg,#2a2040,#12101c);
+  border:2px solid #e7c66b88;box-shadow:0 0 60px #e7c66b44;
+  max-width:360px;
+}
+.unlock-celebrate h2{margin:0 0 8px;color:#fff0b3;font-size:1.4rem}
+.unlock-celebrate p{margin:0 0 16px;color:#c4b0f0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+
+/* ===== Compact UI + duel layering polish ===== */
+body{
+  padding:8px 8px 16px !important;
+  font-size:14px !important;
+}
+.shell{width:min(960px,100%) !important;}
+header{margin:0 0 12px !important;}
+header h1{font-size:clamp(1.55rem,4vw,2.25rem) !important;margin:4px 0 2px !important;}
+.eyebrow{font-size:.58rem !important;letter-spacing:.22em !important;}
+.subtitle{font-size:.88rem !important;margin:0 0 6px !important;opacity:.85;}
+.wallet-bar{
+  margin:8px 0 0 !important;padding:6px 10px !important;gap:8px !important;
+  border-radius:10px !important;
+}
+.wallet-coin{font-size:.92rem !important;}
+.wallet-coin .coin-icon{width:22px !important;height:22px !important;font-size:.75rem !important;}
+.wallet-stats{font-size:.68rem !important;gap:8px !important;}
+.wallet-history{font-size:.62rem !important;max-height:36px !important;}
+.unlock-track{margin:8px 0 0 !important;padding:8px 10px !important;border-radius:10px !important;}
+.unlock-track h4{font-size:.75rem !important;margin:0 0 6px !important;}
+.unlock-bar-outer{height:7px !important;margin-bottom:6px !important;}
+.unlock-dot{width:22px !important;height:22px !important;font-size:.6rem !important;}
+
+.card{
+  padding:clamp(10px,1.6vw,14px) !important;
+  border-radius:12px !important;
+}
+.layout{
+  gap:10px !important;
+  grid-template-columns:minmax(200px,.85fr) minmax(0,1.15fr) !important;
+}
+.section-title{font-size:.95rem !important;margin:0 0 10px !important;gap:8px !important;}
+.field{margin-bottom:8px !important;}
+label{font-size:.75rem !important;margin-bottom:4px !important;}
+select,button,.actions button{
+  font-size:.82rem !important;
+}
+.actions{gap:8px !important;margin-top:8px !important;}
+.actions-row2{gap:8px !important;margin-top:6px !important;}
+.preview-panel{padding:10px !important;border-radius:12px !important;}
+.preview-top{margin-bottom:8px !important;}
+.stage{
+  height:200px !important;
+  border-radius:10px !important;
+}
+.info h2{font-size:1.05rem !important;margin:8px 0 2px !important;}
+.specs{font-size:.78rem !important;}
+.lore{font-size:.75rem !important;margin:4px 0 !important;}
+.rarity-badge{font-size:.65rem !important;padding:3px 9px !important;margin:4px 0 2px !important;}
+.discovery-panel{margin-top:8px !important;padding:8px 10px !important;}
+.discovery-panel h4{font-size:.78rem !important;}
+.collection{margin-top:16px !important;}
+.collection-head{margin-bottom:8px !important;}
+.wand-card{padding:8px !important;border-radius:10px !important;}
+.wand-card h4{font-size:.88rem !important;}
+.collection-grid{gap:8px !important;}
+
+/* Duel: keep effects UNDER the wands */
+.duel-screen{
+  padding:clamp(10px,2vw,16px) !important;
+  border-radius:14px !important;
+}
+.duel-top{margin-bottom:8px !important;gap:8px !important;}
+.duel-top h2{font-size:1.15rem !important;}
+.duel-stage{
+  height:140px !important;
+  border-radius:10px !important;
+  margin-bottom:8px !important;
+  overflow:hidden;
+}
+.duel-fx-layer{
+  z-index:1 !important;
+}
+.duel-stage .side{
+  z-index:6 !important;
+  width:40% !important;
+}
+.duel-stage .side.left{left:3% !important;}
+.duel-stage .side.right{right:3% !important;}
+.duel-wand-wrap{
+  z-index:7 !important;
+  position:relative;
+  filter:drop-shadow(0 6px 6px #000a) !important;
+}
+.duel-wand{
+  height:18px !important;
+  width:min(220px,34vw) !important;
+}
+.dust-puff{
+  z-index:2 !important; /* below wands */
+}
+.duel-banner{font-size:.9rem !important;margin:6px 0 !important;min-height:1.2em !important;}
+.duel-score{font-size:1rem !important;margin:4px 0 !important;}
+.duel-log{max-height:72px !important;font-size:.72rem !important;margin-top:6px !important;padding-top:6px !important;}
+.duel-vs-row{gap:8px !important;margin-bottom:6px !important;}
+.duel-fighter .name{font-size:.85rem !important;}
+.duel-fighter .meta{font-size:.68rem !important;}
+.predict-panel{margin:10px 0 !important;padding:10px 12px !important;border-radius:10px !important;}
+.predict-panel h3{font-size:.9rem !important;}
+.predict-panel p{font-size:.78rem !important;margin:0 0 8px !important;}
+.predict-btn{padding:8px 10px !important;font-size:.82rem !important;border-radius:10px !important;}
+.predict-confirm{padding:10px !important;font-size:.85rem !important;border-radius:10px !important;}
+.duel-slot{padding:8px !important;}
+.duel-choice{padding:8px !important;}
+.duel-actions{gap:8px !important;}
+
+/* Hit FX target duel-wand as well as legacy mini-wand */
+.duel-stage .side.hit-beam .duel-wand-wrap,
+.duel-stage .side.hit-shield .duel-wand-wrap,
+.duel-stage .side.hit-lift .duel-wand-wrap,
+.duel-stage .side.hit-pull .duel-wand-wrap,
+.duel-stage .side.hit-aura .duel-wand-wrap{
+  animation:hitBeam .5s ease-out;
+}
+.duel-stage .side.casting .duel-wand-wrap{z-index:8 !important;}
+.duel-stage .side.winner-pulse .duel-wand-wrap{z-index:8 !important;}
+
+/* Engraving compact */
+.engrave-screen{padding:0 !important;}
+.engrave-top h2{font-size:1.1rem !important;}
+.engrave-grid{gap:8px !important;}
+.engrave-card{padding:8px !important;}
+.engrave-swatch{height:28px !important;margin-bottom:6px !important;}
+
+@media(max-width:700px){
+  .layout{grid-template-columns:1fr !important;}
+  .stage{height:180px !important;}
+  .duel-stage{height:120px !important;}
+}
+
+
+/* Engraving layer — high-visibility patterns on shaft */
+.shaft .engrave-layer,
+.mini-wand .shaft .engrave-layer,
+.duel-wand .shaft .engrave-layer{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;z-index:2;
+  transition:opacity .25s ease;
+}
+.shaft .engrave-layer.active,
+.mini-wand .shaft .engrave-layer.active,
+.duel-wand .shaft .engrave-layer.active{opacity:1}
+
+.engrave-layer.engrave-runes{
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(255,220,120,.75) 7px 8.5px, transparent 8.5px 16px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(231,198,107,.4) 5px 6px, transparent 6px 12px);
+  box-shadow:inset 0 0 6px rgba(231,198,107,.35);
+  mix-blend-mode:screen;
+}
+.engrave-layer.engrave-celestial{
+  background:
+    radial-gradient(circle at 20% 30%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 55% 60%, #c8e7ff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 75% 25%, #a8d4ff 0 1.4px, transparent 2px),
+    radial-gradient(circle at 40% 80%, #e8f4ff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 85% 70%, #9ecfff 0 1.1px, transparent 1.7px),
+    linear-gradient(90deg, rgba(100,160,255,.25), rgba(180,220,255,.15), rgba(100,160,255,.25));
+  mix-blend-mode:screen;
+}
+.engrave-layer.engrave-dragon{
+  background:
+    repeating-linear-gradient(115deg, transparent 0 5px, rgba(200,70,40,.7) 5px 6.5px, transparent 6.5px 12px),
+    repeating-linear-gradient(65deg, transparent 0 7px, rgba(160,50,30,.45) 7px 8px, transparent 8px 15px),
+    linear-gradient(180deg, rgba(120,30,15,.2), rgba(80,20,10,.35));
+  mix-blend-mode:overlay;
+}
+.engrave-layer.engrave-vines{
+  background:
+    repeating-linear-gradient(130deg, transparent 0 5px, rgba(90,180,80,.7) 5px 6.5px, transparent 6.5px 13px),
+    repeating-linear-gradient(50deg, transparent 0 8px, rgba(210,180,60,.45) 8px 9px, transparent 9px 18px);
+  mix-blend-mode:screen;
+}
+
+/* Preview badge when engraved */
+.engrave-active-tag{
+  display:inline-block;margin:4px 0 0;padding:2px 8px;border-radius:999px;
+  font:.65rem system-ui;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#c4b0f0;border:1px solid #a855f766;background:#2a1a4055;
+}
+
+
+.engrave-screen.active{
+  display:block !important;
+  background:linear-gradient(155deg,rgba(28,27,48,.97),rgba(14,15,28,.98));
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:clamp(10px,1.6vw,14px);
+  box-shadow:var(--shadow),inset 0 1px #ffffff10;
+  margin-top:0;
+}
+
+.engrave-preview{
+  height:72px;margin:0 0 12px;border-radius:10px;
+  background:radial-gradient(ellipse at 50% 60%,#3a2a5544,transparent 65%),#0a0b14;
+  border:1px solid #e7c66b33;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.engrave-preview .mini-wand-stage{height:48px;width:min(280px,90%);}
+
+.duel-score{
+  text-align:center;font:700 1.15rem system-ui;color:var(--gold2);
+  letter-spacing:.08em;margin:6px 0 4px;
+}
+.duel-score:after{
+  content:attr(data-integrity);
+  display:block;font:600 .68rem system-ui;color:#9b94b0;
+  letter-spacing:.04em;margin-top:2px;min-height:1em;
+}
+
+/* Engraving unlock ceremony */
+.unlock-celebrate{
+  position:fixed;inset:0;z-index:10001;display:grid;place-items:center;
+  background:rgba(6,6,14,.88);
+  animation:unlockFadeIn .45s ease forwards;
+}
+.unlock-celebrate.fade-out{animation:unlockFadeOut .3s ease forwards}
+@keyframes unlockFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes unlockFadeOut{to{opacity:0}}
+.unlock-burst{
+  position:absolute;width:min(520px,90vw);height:min(520px,90vw);border-radius:50%;
+  background:radial-gradient(circle,#e7c66b33 0%,#a855f722 35%,transparent 70%);
+  animation:burstPulse 2.2s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes burstPulse{
+  0%,100%{transform:scale(.85);opacity:.6}
+  50%{transform:scale(1.08);opacity:1}
+}
+.unlock-sparks{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%,#e7c66b88 0 2px,transparent 3px),
+    radial-gradient(circle at 80% 25%,#f0abfc88 0 2px,transparent 3px),
+    radial-gradient(circle at 30% 75%,#7ec8ff88 0 2px,transparent 3px),
+    radial-gradient(circle at 70% 80%,#fff0b388 0 1.5px,transparent 3px),
+    radial-gradient(circle at 50% 50%,#e7c66b44 0 1px,transparent 2px);
+  animation:sparkDrift 3s linear infinite;
+  opacity:0;
+}
+.unlock-celebrate.play .unlock-sparks{opacity:1}
+@keyframes sparkDrift{
+  0%{transform:rotate(0deg) scale(1)}
+  100%{transform:rotate(20deg) scale(1.15)}
+}
+.unlock-box{
+  position:relative;z-index:2;text-align:center;
+  padding:28px 24px 22px;border-radius:18px;max-width:360px;width:90%;
+  background:linear-gradient(155deg,#2a2048,#12101c 60%,#1a1028);
+  border:2px solid #e7c66b66;
+  box-shadow:0 0 40px #e7c66b33,0 0 80px #a855f722,inset 0 1px #fff2;
+  transform:scale(.92);opacity:0;
+  animation:boxIn .5s .15s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes boxIn{to{transform:scale(1);opacity:1}}
+.unlock-lock{
+  font-size:2.8rem;line-height:1;margin:0 0 10px;
+  filter:drop-shadow(0 0 12px #e7c66b88);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s;
+  animation:lockShake .6s ease-in-out;
+}
+@keyframes lockShake{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-12deg) scale(1.05)}
+  50%{transform:rotate(10deg)}
+  75%{transform:rotate(-6deg)}
+}
+.unlock-lock.opened{
+  transform:scale(1.2) rotate(-15deg);
+  filter:drop-shadow(0 0 20px #7dffb3) drop-shadow(0 0 40px #e7c66b);
+}
+.unlock-title{
+  margin:0 0 6px;color:#fff0b3;font-size:1.35rem;
+  letter-spacing:.04em;
+}
+.unlock-sub{margin:0 0 8px;color:#c4b0f0;font-size:.9rem}
+.unlock-reveal{
+  margin:0 0 16px;font:700 .95rem system-ui;letter-spacing:.28em;
+  color:#7dffb3;opacity:0;transform:translateY(8px);
+  text-shadow:0 0 16px #22c55e88;
+}
+.unlock-celebrate.revealed .unlock-reveal{
+  animation:revealIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes revealIn{to{opacity:1;transform:translateY(0)}}
+#engraveBtn.just-unlocked{
+  animation:engraveBtnGlow 1.6s ease-in-out 3;
+  border-color:#e7c66b !important;
+}
+@keyframes engraveBtnGlow{
+  0%,100%{box-shadow:0 0 0 #e7c66b00}
+  50%{box-shadow:0 0 24px #e7c66b88,0 0 48px #a855f744}
+}
+
+.duel-screen:not(.active),
+.engrave-screen:not(.active){
+  display:none !important;
+  pointer-events:none !important;
+  visibility:hidden !important;
+}
+button,select,input,.predict-btn,.predict-confirm,.engrave-card,.duel-choice{
+  pointer-events:auto !important;
+  position:relative;
+  z-index:2;
+}
 </style>
 <style>
 .shaft-cracks,.crack-lines{display:none!important}
@@ -1685,7 +2321,18 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
 </head>
 <body>
 <main class="shell">
-<header><div class="eyebrow">The Enchanted Workshop</div><h1>Arcane Wand Crafter</h1><p class="subtitle">Shape a wand. Discover its magic. Find your spark.</p></header>
+<header><div class="eyebrow">The Enchanted Workshop</div><h1>Arcane Wand Crafter</h1><p class="subtitle">Shape a wand. Discover its magic. Find your spark.</p>
+<div class="wallet-bar" id="walletBar" aria-label="Coin wallet">
+  <div class="wallet-coin" id="walletCoinDisplay"><span class="coin-icon" aria-hidden="true">✦</span><span id="walletBalance">10</span> coins</div>
+  <div class="wallet-stats"><span>Predictions <strong id="walletPredStats">0/0</strong></span><span>Engraving <strong id="walletEngraveStatus">Locked</strong></span></div>
+  <div class="wallet-history" id="walletHistory" aria-live="polite"></div>
+</div>
+<div class="unlock-track" id="unlockTrack">
+  <h4>Engraving Workshop · <span id="unlockLabel">0/5 correct predictions</span></h4>
+  <div class="unlock-bar-outer"><div class="unlock-bar-inner" id="unlockBar"></div></div>
+  <div class="unlock-milestones" id="unlockDots"></div>
+</div>
+</header>
 <section class="card" id="workshop">
 <div class="layout">
 <section aria-label="Wand customisation">
@@ -1708,13 +2355,16 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
 <section class="preview-panel" aria-label="Wand preview">
 <div class="preview-top"><h3 class="section-title">Wand preview</h3><span class="status" id="status">READY TO CRAFT</span></div>
 <div class="stage" id="stage"><div class="spell-banner" id="spellBanner" aria-live="polite"></div><div class="wave" id="wave"></div>
-<div class="wand-wrap" id="wandWrap"><div class="wand" id="wand"><div class="pommel" id="pommel"></div><div class="grip" id="grip"><span class="gem none" id="gemDisplay"></span><i class="handle-ring r1" id="r1"></i><i class="handle-ring r2" id="r2"></i><i class="handle-ring r3" id="r3"></i></div><div class="shaft" id="shaft"></div><div class="tip round" id="tip"></div></div></div></div>
-<div class="info"><h2 id="title">Holly &amp; Phoenix Feather</h2><div class="specs" id="specs">11.5" · Reasonably Springy · Gold Ringed · Rounded tip · No gem</div><p class="lore"><strong>Wood lore:</strong> <span id="woodLore"></span></p><p class="lore"><strong>Core lore:</strong> <span id="coreLore"></span></p><p class="lore"><strong>Spell affinity:</strong> <span id="affinity">Versatile magic</span></p></div>
+<div class="wand-wrap" id="wandWrap"><div class="wand" id="wand"><div class="pommel" id="pommel"></div><div class="grip" id="grip"><span class="gem none" id="gemDisplay"></span><i class="handle-ring r1" id="r1"></i><i class="handle-ring r2" id="r2"></i><i class="handle-ring r3" id="r3"></i></div><div class="shaft" id="shaft"><div class="engrave-layer" id="shaftEngrave" aria-hidden="true"></div></div><div class="tip round" id="tip"></div></div></div></div>
+<div class="info"><h2 id="title">Holly &amp; Phoenix Feather</h2><div id="rarityBadge" class="rarity-badge rarity-common"><span class="rarity-icon">◆</span><span id="rarityLabel">Common</span></div><div id="characterTag" class="character-tag" hidden></div><div class="specs" id="specs">11.5" · Reasonably Springy · Gold Ringed · Rounded tip · No gem</div><p class="lore"><strong>Wood lore:</strong> <span id="woodLore"></span></p><p class="lore"><strong>Core lore:</strong> <span id="coreLore"></span></p><p class="lore"><strong>Spell affinity:</strong> <span id="affinity">Versatile magic</span></p><div class="discovery-panel" id="discoveryPanel"><h4>✦ Discoveries <span id="discoveryCount" style="opacity:.7;font-weight:400"></span></h4><div class="discovery-list" id="discoveryList"></div></div></div>
 </section>
 </div>
 <section class="collection">
 <div class="collection-head"><h3 class="section-title">Your wand collection</h3><span class="count" id="count">0 saved</span></div>
-<div class="actions" style="margin:10px 0 0"><button type="button" class="duel-launch" id="duelBtn">⚔ Enter Duel Arena</button></div>
+<div class="actions" style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" class="duel-launch" id="duelBtn" style="flex:1">⚔ Enter Duel Arena</button>
+<button type="button" class="engrave-launch locked" id="engraveBtn" style="flex:1">🔒 Engraving Workshop</button>
+</div>
 <div class="collection-grid" id="collectionGrid"><div class="empty">Your collection is waiting for its first wand. Craft one and save it here!</div></div>
 </section>
 </section>
@@ -1734,6 +2384,16 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
     </div>
     <div class="duel-choices" id="duelChoices"></div>
     <div class="duel-need-save" id="duelNeedSave" hidden>Save at least two wands in your collection to duel.</div>
+    <div class="predict-panel" id="predictPanel" hidden>
+      <h3>✧ Duel Prediction</h3>
+      <p>Stake <strong>2 coins</strong> on the winner. Correct prediction returns <strong>4 coins</strong> (stake + profit).</p>
+      <div class="predict-choices">
+        <button type="button" class="predict-btn" id="predictA">Wand A wins</button>
+        <button type="button" class="predict-btn" id="predictB">Wand B wins</button>
+      </div>
+      <button type="button" class="predict-confirm" id="predictConfirm">Confirm prediction · 2 ✦</button>
+      <div id="predictStatus" style="margin-top:8px;font:.8rem system-ui;color:#b9b4c9"></div>
+    </div>
     <div class="duel-actions">
       <button type="button" class="primary" id="duelStartBtn" disabled>⚔ Start Duel</button>
       <button type="button" id="duelClearPick">Clear picks</button>
@@ -1753,6 +2413,7 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
       <div class="side right" id="duelSideB"></div>
     </div>
     <div class="duel-banner" id="duelBanner"></div>
+    <div id="predictResultBox"></div>
     <div class="duel-actions">
       <button type="button" class="primary" id="duelNextBtn" hidden>Next round</button>
       <button type="button" id="duelRematchBtn" hidden>Rematch</button>
@@ -1761,6 +2422,22 @@ footer{font-size:.75rem!important;padding:12px 0!important;margin-top:12px!impor
     <div class="duel-log" id="duelLog"></div>
   </div>
 </section>
+
+<section class="engrave-screen" id="engraveScreen" aria-label="Engraving workshop">
+  <div class="engrave-top">
+    <button type="button" class="engrave-back" id="engraveBack" aria-label="Back">←</button>
+    <h2>The Engraving Workshop</h2>
+  </div>
+  <p style="color:#b9b4c9;margin:0 0 14px;font-size:.9rem">Choose a design to etch into your current wand. Engravings travel with saved wands into your collection and the Duel Arena.</p>
+  <div id="engravePreview" class="engrave-preview" aria-label="Engraving preview"></div>
+  <div class="engrave-grid" id="engraveGrid"></div>
+  <div class="engrave-actions">
+    <button type="button" class="primary" id="engraveApply">Apply engraving</button>
+    <button type="button" id="engraveClear">Remove engraving</button>
+  </div>
+  <p class="engrave-note" id="engraveNote">Select a design, then apply it to the wand on your workbench.</p>
+</section>
+
 
 <footer>✦ Your saved wands stay in this browser on this device. ✦</footer>
 <p style="text-align:center;color:#aaa1b7;font: .7rem system-ui">Visual in this file was generated with Microsoft Copilot.</p></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1817,7 +2494,162 @@ const SPELLS=[
 {n:"Wingardium Leviosa!",d:"A trail of glittering sparks drifts upward.",fx:"leviosa"},
 {n:"Accio!",d:"A swirling stream of sparks rushes towards the wand.",fx:"accio"}
 ];
+
+/* ===== Wand Rarity & Discovery System ===== */
+const RARITY_META={
+  common:{id:"common",name:"Common",icon:"◆",rank:0,color:"#9ca3af",particle:"#9ca3af"},
+  uncommon:{id:"uncommon",name:"Uncommon",icon:"◇",rank:1,color:"#22c55e",particle:"#7dffb3"},
+  rare:{id:"rare",name:"Rare",icon:"✦",rank:2,color:"#3b82f6",particle:"#7ec8ff"},
+  epic:{id:"epic",name:"Epic",icon:"✧",rank:3,color:"#a855f7",particle:"#d8a0ff"},
+  legendary:{id:"legendary",name:"Legendary",icon:"★",rank:4,color:"#f59e0b",particle:"#ffd36b"},
+  mythical:{id:"mythical",name:"Mythical",icon:"✪",rank:5,color:"#e879f9",particle:"#f0abfc"}
+};
+/* Secret recipes: exact wood+core (+optional length/handle/gem) unlock unique identity */
+const SECRETS=[
+  {id:"elder_wand",name:"Elder Wand",w:2,c:3,rarity:"mythical",spellFx:"elder_blast",lore:"The Deathstick. Unmatched power, loyalty only to the one who won it.",appearance:{h:0,gem:"none"}},
+  {id:"phoenix_bond",name:"Phoenix Bond",w:0,c:0,rarity:"legendary",spellFx:"phoenix_flare",lore:"A wand twin to another — capable of Priori Incantatem.",appearance:{}},
+  {id:"yew_phoenix",name:"Dark Phoenix",w:1,c:0,rarity:"legendary",spellFx:"dark_flare",lore:"A wand of ambition and fear, born of yew and flame.",appearance:{}},
+  {id:"vine_dragon",name:"Scholar's Flame",w:4,c:1,rarity:"epic",spellFx:"scholar_burst",lore:"Brilliant and exacting — favours those who never stop learning.",appearance:{}},
+  {id:"willow_unicorn",name:"Gentle Heart",w:5,c:2,rarity:"epic",spellFx:"gentle_wave",lore:"A restorative companion, patient and true.",appearance:{}},
+  {id:"moon_thestral",name:"Moonveil",w:9,c:3,rarity:"mythical",spellFx:"moonveil",lore:"Only those who have seen death may fully command its silvery mist.",appearance:{gem:"opal"}},
+  {id:"starfall_thunder",name:"Stormcaller",w:10,c:6,rarity:"mythical",spellFx:"stormcaller",lore:"Celestial timber bound to living lightning.",appearance:{gem:"sapphire"}},
+  {id:"ember_basilisk",name:"Serpent's Ember",w:11,c:5,rarity:"legendary",spellFx:"serpent_ember",lore:"Copper fire meets ancient venom — a duelist's nightmare.",appearance:{gem:"ruby"}},
+  {id:"frost_kelpie",name:"Tidal Frost",w:12,c:8,rarity:"legendary",spellFx:"tidal_frost",lore:"Glacial wood and water-spirit hair — calm before the flood.",appearance:{gem:"sapphire"}},
+  {id:"shadow_thestral",name:"Nightwhisper",w:13,c:3,rarity:"mythical",spellFx:"nightwhisper",lore:"An onyx wand that erases light itself.",appearance:{gem:"amethyst"}},
+  {id:"ebony_dragon",name:"Blackfire",w:6,c:1,rarity:"epic",spellFx:"blackfire",lore:"Jet wood and dragon fire — transformation through force.",appearance:{}},
+  {id:"rowan_unicorn",name:"Aegis Bloom",w:8,c:2,rarity:"rare",spellFx:"aegis",lore:"The strongest protective charms flow from this pairing.",appearance:{}},
+  {id:"oak_wampus",name:"Wildheart",w:7,c:7,rarity:"rare",spellFx:"wildheart",lore:"Courage and instinct, rooted in living oak.",appearance:{}},
+  {id:"hawthorn_veela",name:"Thornsong",w:3,c:4,rarity:"epic",spellFx:"thornsong",lore:"Healing and hexes in equal measure — never predictable.",appearance:{}},
+  {id:"starfall_jackalope",name:"Whimsy Star",w:10,c:12,rarity:"legendary",spellFx:"whimsy",lore:"Curious magic that refuses to behave.",appearance:{gem:"opal"}}
+];
+const DISC_STORE="arcaneDiscoveriesV1";
+const CHAR_STORE_KEY="character"; // stored on collection items
+let currentCharacter=null; // set when loading from Enchanted Book
+
+function readDiscoveries(){
+  try{return JSON.parse(localStorage.getItem(DISC_STORE)||"{}");}catch(e){return {};}
+}
+function writeDiscoveries(obj){
+  try{localStorage.setItem(DISC_STORE,JSON.stringify(obj));return true;}catch(e){return false;}
+}
+function markDiscovered(secretId){
+  const d=readDiscoveries();
+  if(d[secretId])return false;
+  d[secretId]={at:Date.now()};
+  writeDiscoveries(d);
+  return true;
+}
+function isDiscovered(secretId){
+  return !!readDiscoveries()[secretId];
+}
+
+function matchSecret(v){
+  return SECRETS.find(s=>s.w===v.w&&s.c===v.c)||null;
+}
+function matchArchiveCharacter(v){
+  return ARCHIVE.find(a=>a.wood===v.w&&a.core===v.c&&Math.abs(a.length-v.l)<0.01)||null;
+}
+
+function computeRarity(v){
+  const secret=matchSecret(v);
+  if(secret)return RARITY_META[secret.rarity];
+  // Famous character exact wood+core (even if length differs) elevates
+  const charMatch=ARCHIVE.find(a=>a.wood===v.w&&a.core===v.c);
+  if(charMatch){
+    if(v.w===2&&v.c===3)return RARITY_META.mythical; // Elder
+    if((v.w===0&&v.c===0)||(v.w===1&&v.c===0))return RARITY_META.legendary;
+    return RARITY_META.epic;
+  }
+  // Rare woods (index >=9)
+  const rareWood=v.w>=9;
+  const exoticCore=v.c>=5;
+  if(rareWood&&exoticCore)return RARITY_META.epic;
+  if(rareWood||exoticCore)return RARITY_META.rare;
+  // Elder wood alone
+  if(v.w===2)return RARITY_META.uncommon;
+  // Thestral core alone
+  if(v.c===3)return RARITY_META.uncommon;
+  // Slight boost for longer unusual lengths
+  if(v.l>=14.5||v.l<=9.25)return RARITY_META.uncommon;
+  return RARITY_META.common;
+}
+
+function rarityBadgeHTML(meta){
+  return `<span class="rarity-icon">${meta.icon}</span><span>${meta.name}</span>`;
+}
+
+function applyRarityVisuals(meta,v){
+  const stage=$("stage"),wrap=$("wandWrap"),badge=$("rarityBadge"),label=$("rarityLabel");
+  ["rarity-common","rarity-uncommon","rarity-rare","rarity-epic","rarity-legendary","rarity-mythical"].forEach(c=>{
+    stage.classList.remove(c);wrap.classList.remove(c);badge.classList.remove(c);
+  });
+  stage.classList.add("rarity-"+meta.id);
+  wrap.classList.add("rarity-"+meta.id);
+  badge.className="rarity-badge rarity-"+meta.id;
+  badge.innerHTML=rarityBadgeHTML(meta);
+  // Character tag
+  const tag=$("characterTag");
+  if(currentCharacter){
+    tag.hidden=false;
+    tag.textContent="✦ "+currentCharacter+"'s wand";
+  }else{
+    const arch=matchArchiveCharacter(v);
+    if(arch){tag.hidden=false;tag.textContent="✦ "+arch.name+"'s wand";}
+    else{
+      const secret=matchSecret(v);
+      if(secret){tag.hidden=false;tag.textContent="✦ "+secret.name;}
+      else{tag.hidden=true;tag.textContent="";}
+    }
+  }
+}
+
+function checkDiscovery(v){
+  const secret=matchSecret(v);
+  if(!secret)return;
+  if(markDiscovered(secret.id)){
+    toast(`✦ Discovery! Unlocked secret wand: ${secret.name} (${RARITY_META[secret.rarity].name})`);
+    renderDiscoveries();
+    // flash effect
+    const stage=$("stage");
+    const flash=document.createElement("div");
+    flash.className="secret-unlocked";
+    stage.appendChild(flash);
+    setTimeout(()=>flash.remove(),1300);
+    try{Sound.save();}catch(e){}
+  }
+}
+
+function renderDiscoveries(){
+  const list=$("discoveryList"),count=$("discoveryCount");
+  if(!list)return;
+  const found=readDiscoveries();
+  const n=Object.keys(found).length;
+  count.textContent=`(${n}/${SECRETS.length})`;
+  list.replaceChildren();
+  SECRETS.forEach(s=>{
+    const chip=document.createElement("span");
+    const meta=RARITY_META[s.rarity];
+    chip.className="discovery-chip"+(found[s.id]?"":" locked");
+    chip.style.borderColor=meta.color+"88";
+    chip.style.color=found[s.id]?meta.color:"#888";
+    chip.textContent=found[s.id]?`${meta.icon} ${s.name}`:`${meta.icon} ???`;
+    chip.title=found[s.id]?s.lore:"Craft the right combination to unlock";
+    list.appendChild(chip);
+  });
+}
+
+function specialSpellFor(v){
+  const secret=matchSecret(v);
+  if(secret&&secret.spellFx)return secret.spellFx;
+  const meta=computeRarity(v);
+  if(meta.id==="mythical")return "mythical_surge";
+  if(meta.id==="legendary")return "legendary_surge";
+  return null;
+}
+
 const $=id=>document.getElementById(id);
+function on(id,evt,fn){const el=$(id);if(el)el.addEventListener(evt,fn);return el;}
+
 const ids=["w","c","h","tipStyle","gem","f","l"];
 let toastTimer;
 function vals(){return {w:+$("w").value,c:+$("c").value,h:+$("h").value,tip:$("tipStyle").value,gem:$("gem").value,f:+$("f").value,l:+$("l").value};}
@@ -1843,12 +2675,28 @@ function applyWand(v){
  $("specs").textContent=`${v.l.toFixed(2).replace(/0$/,"").replace(/\.$/,"")}" · ${flex} · ${handle} · ${tipName} tip · ${gemName==="No gem"?"No gem":gemName}`;
  $("woodLore").textContent=w[3];$("coreLore").textContent=c[3];$("affinity").textContent=w[4];
  document.documentElement.style.setProperty("--core",c[2]);document.documentElement.style.setProperty("--core-soft",c[1]);
+ const meta=computeRarity(v);
+ applyRarityVisuals(meta,v);
+ // secret lore override
+ const secret=matchSecret(v);
+ if(secret){
+   $("affinity").textContent=secret.lore;
+ }
+ applyEngravingToShaft($("shaft"), getCurrentEngraving());
 }
-function go(){applyWand(vals());}
+function go(){applyWand(vals());checkDiscovery(vals());renderDiscoveries();}
 let lastBuild=null;
 function craftAssemble(){
  const v=vals(),prev=lastBuild;lastBuild=v;
+ // Drop character attribution if user changes away from the loaded specs
+ if(currentCharacter){
+   const arch=ARCHIVE.find(a=>a.name===currentCharacter);
+   if(arch&&(arch.wood!==v.w||arch.core!==v.c||Math.abs(arch.length-v.l)>0.01)){
+     currentCharacter=null;
+   }
+ }
  applyWand(v);
+ checkDiscovery(v);
  if(calm())return;
  const all={pommel:-46,grip:-24,shaft:30,tip:56};
  const owner={w:["shaft"],l:["shaft"],c:["tip"],tip:["tip"],h:["grip"],gem:["grip"]};
@@ -2014,12 +2862,22 @@ function cast(){
 }
 function randomize(){
  Sound.randomize();
+ currentCharacter=null;
  $("w").value=Math.floor(Math.random()*W.length);$("c").value=Math.floor(Math.random()*C.length);$("h").selectedIndex=Math.floor(Math.random()*3);
  $("tipStyle").selectedIndex=Math.floor(Math.random()*4);$("gem").selectedIndex=Math.floor(Math.random()*$("gem").options.length);
- $("f").selectedIndex=Math.floor(Math.random()*$("f").options.length);$("l").value=(9+Math.floor(Math.random()*25)*.25).toFixed(2);craftAssemble();toast("A new wand has chosen its shape.");
+ $("f").selectedIndex=Math.floor(Math.random()*$("f").options.length);$("l").value=(9+Math.floor(Math.random()*25)*.25).toFixed(2);craftAssemble();
+ const meta=computeRarity(vals());
+ toast("A new wand has chosen its shape · "+meta.name);
 }
 function profileText(v=vals()){
- return `ARCANE WAND PROFILE\n${wandName(v)}\nWood: ${W[v.w][0]}\nCore: ${C[v.c][0]}\nLength: ${v.l}"\nFlexibility: ${$("f").options[[...$("f").options].findIndex(o=>+o.value===v.f)].text}\nHandle: ${$("h").options[v.h].text}\nTip: ${v.tip}\nGem: ${v.gem}`;
+ const meta=computeRarity(v);
+ const secret=matchSecret(v);
+ let header=wandName(v);
+ if(currentCharacter)header=currentCharacter+"'s "+header;
+ else if(secret)header=secret.name+" · "+header;
+ const engId=getCurrentEngraving();
+ const eng=engId?ENGRAVINGS.find(e=>e.id===engId):null;
+ return `ARCANE WAND PROFILE\n${header}\nRarity: ${meta.name}\nWood: ${W[v.w][0]}\nCore: ${C[v.c][0]}\nLength: ${v.l}"\nFlexibility: ${$("f").options[[...$("f").options].findIndex(o=>+o.value===v.f)].text}\nHandle: ${$("h").options[v.h].text}\nTip: ${v.tip}\nGem: ${v.gem}`+(eng?`\nEngraving: ${eng.name}`:"")+(secret?`\nSecret: ${secret.lore}`:"");
 }
 async function copyProfile(){
  try{if(navigator.clipboard&&isSecureContext)await navigator.clipboard.writeText(profileText());else{const t=document.createElement("textarea");t.value=profileText();document.body.appendChild(t);t.select();if(!document.execCommand("copy"))throw Error();t.remove();}toast("Wand profile copied!");}
@@ -2032,16 +2890,39 @@ function saveWand(){
  const v=vals(),items=readCollection();
  const signature=JSON.stringify(v);
  if(items.some(item=>JSON.stringify(item.v)===signature)){toast("That exact wand is already in your collection.");return;}
- items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),v,name:wandName(v)});
- if(writeCollection(items)){renderCollection();Sound.save();toast("Wand saved to your collection!");}
+ const meta=computeRarity(v);
+ const secret=matchSecret(v);
+ let name=wandName(v);
+ let character=currentCharacter||null;
+ if(!character){
+   const arch=matchArchiveCharacter(v);
+   if(arch)character=arch.name;
+ }
+ if(character)name=character+"'s "+name;
+ else if(secret)name=secret.name+" · "+name;
+ const entry={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),v,name,rarity:meta.id};
+ if(character)entry.character=character;
+ if(secret)entry.secretId=secret.id;
+ const engId=getCurrentEngraving();
+ if(engId)entry.engraving=engId;
+ items.unshift(entry);
+ if(writeCollection(items)){renderCollection();Sound.save();toast((meta.rank>=4?"★ ":"")+"Wand saved · "+meta.name+"!");}
 }
 function loadWand(id){
  const item=readCollection().find(x=>x.id===id);if(!item)return;
+ currentCharacter=item.character||null;
  Object.entries(item.v).forEach(([key,value])=>{const map={w:"w",c:"c",h:"h",tip:"tipStyle",gem:"gem",f:"f",l:"l"};$(map[key]).value=value;});
- craftAssemble();Sound.load();toast("Wand restored to the workbench.");
+ // restore engraving onto workbench
+ const engId=item.engraving||null;
+ const w=readWallet();w.currentEngraving=engId;writeWallet(w);
+ selectedEngraving=engId;
+ craftAssemble();Sound.load();
+ const meta=computeRarity(item.v);
+ const engName=engId?(ENGRAVINGS.find(e=>e.id===engId)||{}).name:null;
+ toast((item.character?item.character+"'s wand":"Wand")+" restored · "+meta.name+(engName?" · "+engName:""));
 }
 function deleteWand(id){const items=readCollection().filter(x=>x.id!==id);if(writeCollection(items)){renderCollection();toast("Wand removed from your collection.");}}
-function buildMiniWand(v){
+function buildMiniWand(v,engId){
   const w=W[v.w],c=C[v.c];
   const stage=document.createElement("div");stage.className="mini-wand-stage";
   stage.style.setProperty("--mini-core",c[2]);
@@ -2072,6 +2953,7 @@ function buildMiniWand(v){
   }else{
     shaft.style.background=`linear-gradient(180deg,${w[1]},${w[2]})`;
   }
+  if(engId)applyEngravingToShaft(shaft,engId);
   const tip=document.createElement("div");tip.className="tip round";
   tip.style.background=`radial-gradient(circle at 32% 28%,#fff9,transparent 42%),radial-gradient(circle at 50% 55%,${c[1]},${c[2]})`;
   tip.style.boxShadow=`0 0 8px 2px ${c[2]}`;
@@ -2080,7 +2962,7 @@ function buildMiniWand(v){
   return stage;
 }
 
-function buildDuelWand(v){
+function buildDuelWand(v,engId){
   const w=W[v.w],c=C[v.c];
   const wrap=document.createElement("div");wrap.className="duel-wand-wrap";
   wrap.style.setProperty("--mini-core",c[2]);
@@ -2116,6 +2998,7 @@ function buildDuelWand(v){
     const s=document.createElement("span");s.className="c"+i;cracks.appendChild(s);
   }
   shaft.appendChild(cracks);
+  if(engId)applyEngravingToShaft(shaft,engId);
   const tip=document.createElement("div");tip.className="tip round";
   tip.style.background=`radial-gradient(circle at 32% 28%,#fff9,transparent 42%),radial-gradient(circle at 50% 55%,${c[1]},${c[2]})`;
   tip.style.boxShadow=`0 0 14px 5px ${c[2]},0 0 28px 4px ${c[2]}88`;
@@ -2132,18 +3015,27 @@ function renderCollection(){
     grid.appendChild(empty);return;
   }
   items.forEach(item=>{
-    const card=document.createElement("article");card.className="wand-card";
-    card.appendChild(buildMiniWand(item.v));
+    const meta=RARITY_META[item.rarity]||computeRarity(item.v);
+    const card=document.createElement("article");card.className="wand-card rarity-"+meta.id;
+    card.appendChild(buildMiniWand(item.v,item.engraving));
+    const rb=document.createElement("span");rb.className="rarity-mini rarity-"+meta.id;
+    rb.style.borderColor=meta.color+"88";rb.style.color=meta.color;
+    rb.textContent=meta.icon+" "+meta.name;
     const h=document.createElement("h4");h.textContent=item.name;
+    let engTag=null;
+    if(item.engraving){
+      const eng=ENGRAVINGS.find(e=>e.id===item.engraving);
+      if(eng){engTag=document.createElement("span");engTag.className="engrave-tag";engTag.textContent="✦ "+eng.name;}
+    }
     const p=document.createElement("p");p.className="specs-mini";
     const gemLabel=item.v.gem==="none"||!item.v.gem?"No gem":item.v.gem;
-    p.textContent=`${item.v.l}" · ${gemLabel}`;
+    p.textContent=`${item.v.l}" · ${gemLabel}`+(item.character?" · "+item.character:"");
     const actions=document.createElement("div");actions.className="card-actions";
     const load=document.createElement("button");load.textContent="Load wand";
     load.addEventListener("click",()=>loadWand(item.id));
     const del=document.createElement("button");del.textContent="Remove";
     del.addEventListener("click",()=>deleteWand(item.id));
-    actions.append(load,del);card.append(h,p,actions);grid.appendChild(card);
+    actions.append(load,del);card.append(rb,h);if(engTag)card.append(engTag);card.append(p,actions);grid.appendChild(card);
   });
 }
 let lengthDebounce=null;
@@ -2154,8 +3046,6 @@ ids.forEach(id=>{
       const v=vals();
       $("lt").textContent=v.l.toFixed(2).replace(/0$/,"").replace(/\.$/,"")+'"';
       $("shaft").style.flex=`1 1 ${175+(v.l-9)*24}px`;
- $("shaft").style.setProperty("--w1",w[1]);$("shaft").style.setProperty("--w2",w[2]);
- $("shaft").dataset.wood=String(v.w);
       clearTimeout(lengthDebounce);
       lengthDebounce=setTimeout(craftAssemble,180);
     });
@@ -2164,9 +3054,9 @@ ids.forEach(id=>{
   }
 });
 
-$("castBtn").addEventListener("click",cast);$("randomBtn").addEventListener("click",randomize);$("copyBtn").addEventListener("click",copyProfile);
-$("saveBtn").addEventListener("click",saveWand);
-$("clearBtn").addEventListener("click",()=>{if(!readCollection().length){toast("Your collection is already empty.");return;}if(confirm("Remove every saved wand from this browser?")){if(writeCollection([])){renderCollection();toast("Collection cleared.");}}});
+on("castBtn","click",cast);on("randomBtn","click",randomize);on("copyBtn","click",copyProfile);
+on("saveBtn","click",saveWand);
+on("clearBtn","click",()=>{if(!readCollection().length){toast("Your collection is already empty.");return;}if(confirm("Remove every saved wand from this browser?")){if(writeCollection([])){renderCollection();toast("Collection cleared.");}}});
 
 // Famous wand archive: known specifications, with optional visual details chosen for this game.
 /* ============================================================
@@ -2303,9 +3193,12 @@ ARCHIVE.forEach(a=>{
   credit.textContent=a.credit||"";
   const btn=document.createElement("button");btn.type="button";btn.textContent="✧ Load Wand";
   btn.addEventListener("click",()=>{
+    currentCharacter=a.name;
     $("w").value=a.wood;$("c").value=a.core;$("l").value=a.length;
     $("h").value=a.h;$("tipStyle").value=a.tip;$("gem").value=a.gem;$("f").value="-4.5";
-    craftAssemble();closeBook();Sound.load();toast(a.name+"'s wand loaded!");
+    craftAssemble();closeBook();Sound.load();
+    const meta=computeRarity(vals());
+    toast(a.name+"'s wand loaded · "+meta.name+"!");
     window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
   });
   entry.append(art,heading,detail,credit,btn);
@@ -2322,35 +3215,515 @@ ARCHIVE.forEach(a=>{
 })();
 
 
+/* ===== Coin Wallet, Predictions & Engraving ===== */
+const WALLET_STORE="arcaneWalletV2";
+const WALLET_STORE_LEGACY="arcaneWalletV1";
+const PREDICT_COST=2;
+const PREDICT_PAYOUT=4; // total returned on win (stake+profit)
+
+const ENGRAVINGS=[
+  {id:"runes",name:"Ancient Runes",rarity:"common",desc:"Ancient magical symbols with glowing gold details.",swatch:"linear-gradient(135deg,#3a2a10,#e7c66b88,#2a1a08)",cls:"engrave-runes"},
+  {id:"celestial",name:"Celestial",rarity:"common",desc:"Stars, moons and constellations in silver-blue light.",swatch:"linear-gradient(135deg,#0a1a2e,#7ec8ff88,#1a2a40)",cls:"engrave-celestial"},
+  {id:"dragon",name:"Dragon Scale",rarity:"common",desc:"Overlapping scales in deep red and bronze.",swatch:"linear-gradient(135deg,#2a0a08,#c44,#4a2010)",cls:"engrave-dragon"},
+  {id:"vines",name:"Enchanted Vines",rarity:"common",desc:"Twisting vines with green and gold energy.",swatch:"linear-gradient(135deg,#0a1a0a,#6a9a4088,#3a2a10)",cls:"engrave-vines"}
+];
+// Architecture ready for future rarities: rare / epic / legendary / mythical patterns can be pushed into ENGRAVINGS later.
+
+function defaultWallet(){
+  return {
+    coins:10,
+    correctPredictions:0,
+    totalPredictions:0,
+    engravingUnlocked:false,
+    history:[],
+    currentEngraving:null
+  };
+}
+function readWallet(){
+  try{
+    let raw=localStorage.getItem(WALLET_STORE);
+    // One-time migrate from V1: keep coins, reset prediction/unlock progress
+    if(!raw){
+      const legacy=localStorage.getItem(WALLET_STORE_LEGACY);
+      if(legacy){
+        try{
+          const old=JSON.parse(legacy);
+          const migrated={
+            coins:Math.max(0, Number.isFinite(+old.coins)?+old.coins:10),
+            correctPredictions:0,
+            totalPredictions:0,
+            engravingUnlocked:false,
+            history:[],
+            currentEngraving:old.currentEngraving||null
+          };
+          localStorage.setItem(WALLET_STORE,JSON.stringify(migrated));
+          raw=JSON.stringify(migrated);
+        }catch(e){}
+      }
+    }
+    if(!raw)return defaultWallet();
+    const w=JSON.parse(raw);
+    const correct=Math.max(0,+w.correctPredictions||0);
+    return {
+      coins:Math.max(0, Number.isFinite(+w.coins)?+w.coins:10),
+      correctPredictions:correct,
+      totalPredictions:Math.max(0,+w.totalPredictions||0),
+      engravingUnlocked:correct>=5,
+      history:Array.isArray(w.history)?w.history.slice(0,12):[],
+      currentEngraving:w.currentEngraving||null
+    };
+  }catch(e){return defaultWallet();}
+}
+function writeWallet(w){
+  try{localStorage.setItem(WALLET_STORE,JSON.stringify(w));return true;}catch(e){return false;}
+}
+function pushHistory(w,type,amount,note){
+  w.history.unshift({t:Date.now(),type,amount,note});
+  w.history=w.history.slice(0,10);
+}
+function floatCoin(text,color){
+  const el=document.createElement("div");
+  el.className="coin-float";
+  el.style.color=color||"#e7c66b";
+  el.textContent=text;
+  const bar=$("walletBar");
+  const r=bar?bar.getBoundingClientRect():{left:innerWidth/2,top:80,width:0};
+  el.style.left=(r.left+r.width*0.15)+"px";
+  el.style.top=(r.top+8)+"px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1300);
+}
+function spendCoins(amount,note){
+  const w=readWallet();
+  if(w.coins<amount)return false;
+  w.coins-=amount;
+  pushHistory(w,"spend",-amount,note);
+  writeWallet(w);
+  renderWallet();
+  const disp=$("walletCoinDisplay");
+  if(disp){disp.classList.remove("spend");void disp.offsetWidth;disp.classList.add("spend");}
+  floatCoin("−"+amount+" ✦","#fca5a5");
+  return true;
+}
+function earnCoins(amount,note){
+  const w=readWallet();
+  w.coins+=amount;
+  pushHistory(w,"earn",amount,note);
+  writeWallet(w);
+  renderWallet();
+  const disp=$("walletCoinDisplay");
+  if(disp){disp.classList.remove("pulse");void disp.offsetWidth;disp.classList.add("pulse");}
+  floatCoin("+"+amount+" ✦","#7dffb3");
+  return true;
+}
+function renderWallet(){
+  const w=readWallet();
+  // Keep stored unlock flag in sync with earned predictions
+  try{
+    const raw=JSON.parse(localStorage.getItem(WALLET_STORE)||"null");
+    if(raw&&!!raw.engravingUnlocked!==w.engravingUnlocked){
+      raw.engravingUnlocked=w.engravingUnlocked;
+      raw.correctPredictions=w.correctPredictions;
+      localStorage.setItem(WALLET_STORE,JSON.stringify(raw));
+    }
+  }catch(e){}
+  const bal=$("walletBalance");
+  if(bal)bal.textContent=String(w.coins);
+  const stats=$("walletPredStats");
+  if(stats)stats.textContent=w.correctPredictions+"/"+w.totalPredictions;
+  const eng=$("walletEngraveStatus");
+  if(eng)eng.textContent=w.engravingUnlocked?"Unlocked":"Locked";
+  const hist=$("walletHistory");
+  if(hist){
+    hist.replaceChildren();
+    w.history.slice(0,3).forEach(h=>{
+      const d=document.createElement("div");
+      const sign=h.amount>0?"+":"";
+      d.textContent=`${sign}${h.amount} · ${h.note}`;
+      d.style.color=h.amount>0?"#7dffb3":"#fca5a5";
+      hist.appendChild(d);
+    });
+  }
+  renderUnlockProgress(w);
+  syncEngraveButton(w);
+}
+function renderUnlockProgress(w){
+  w=w||readWallet();
+  const n=Math.min(5,w.correctPredictions);
+  const bar=$("unlockBar"),label=$("unlockLabel"),dots=$("unlockDots");
+  if(bar)bar.style.width=(n/5*100)+"%";
+  if(label)label.textContent=w.engravingUnlocked?"5/5 — ENGRAVING UNLOCKED!":`${n}/5 correct predictions`;
+  if(dots){
+    dots.replaceChildren();
+    for(let i=1;i<=5;i++){
+      const d=document.createElement("div");
+      d.className="unlock-dot"+(i<=n?" done":"")+(i===n+1&&!w.engravingUnlocked?" current":"");
+      d.textContent=i<=n?"★":String(i);
+      dots.appendChild(d);
+    }
+  }
+}
+function syncEngraveButton(w){
+  w=w||readWallet();
+  const btn=$("engraveBtn");
+  if(!btn)return;
+  btn.disabled=false; // always clickable — locked state is visual only
+  if(w.engravingUnlocked){
+    btn.classList.remove("locked");
+    btn.textContent="✦ Engraving Workshop";
+  }else{
+    btn.classList.add("locked");
+    btn.textContent=`🔒 Engraving (${Math.min(5,w.correctPredictions||0)}/5)`;
+  }
+}
+function celebrateUnlock(){
+  if($("unlockCelebrate"))return;
+  const overlay=document.createElement("div");
+  overlay.className="unlock-celebrate";overlay.id="unlockCelebrate";
+  overlay.innerHTML=`
+    <div class="unlock-burst" aria-hidden="true"></div>
+    <div class="unlock-sparks" aria-hidden="true"></div>
+    <div class="box unlock-box">
+      <div class="unlock-lock" id="unlockLock">🔒</div>
+      <h2 class="unlock-title">Engraving Workshop</h2>
+      <p class="unlock-sub">Five true predictions sealed the pact…</p>
+      <p class="unlock-reveal">✦ UNLOCKED ✦</p>
+      <button type="button" class="primary" id="unlockCelebrateBtn">Open Workshop</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  // Animate lock → open
+  const lock=$("unlockLock");
+  requestAnimationFrame(()=>{
+    overlay.classList.add("play");
+    setTimeout(()=>{
+      if(lock){lock.textContent="🔓";lock.classList.add("opened");}
+      overlay.classList.add("revealed");
+    },900);
+  });
+  // Particle burst via FX if available
+  try{
+    const r=overlay.getBoundingClientRect();
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    if(window.FX&&FX.sparks){
+      FX.sparks(cx,cy,"#e7c66b",36,120,{spread:Math.PI*2});
+      setTimeout(()=>FX.sparks(cx,cy,"#f0abfc",24,100,{spread:Math.PI*2}),200);
+      setTimeout(()=>FX.sparks(cx,cy,"#7ec8ff",18,80,{spread:Math.PI*2}),400);
+    }
+  }catch(e){}
+  try{Sound.save();}catch(e){}
+  $("unlockCelebrateBtn").addEventListener("click",()=>{
+    overlay.classList.add("fade-out");
+    setTimeout(()=>{overlay.remove();openEngraving();},320);
+  });
+  // Pulse the engraving button in the workshop
+  const btn=$("engraveBtn");
+  if(btn){btn.classList.remove("locked");btn.classList.add("just-unlocked");btn.textContent="✦ Engraving Workshop";}
+  setTimeout(()=>{if(overlay.isConnected)overlay.remove();},12000);
+}
+function recordCorrectPrediction(){
+  const w=readWallet();
+  const was=w.engravingUnlocked;
+  w.correctPredictions++;
+  if(w.correctPredictions>=5)w.engravingUnlocked=true;
+  writeWallet(w);
+  renderWallet();
+  if(!was&&w.engravingUnlocked)celebrateUnlock();
+  else toast(`Correct predictions: ${Math.min(5,w.correctPredictions)}/5`);
+}
+
+/* --- Prediction state on Duel --- */
+// prediction: null | 'a' | 'b'
+// predictionPaid: bool
+// predictionSettled: bool (prevent double payout)
+
+function resetPredictionUI(){
+  Duel.prediction=null;
+  Duel.predictionPaid=false;
+  Duel.predictionSettled=false;
+  const pa=$("predictA"),pb=$("predictB"),pc=$("predictConfirm"),ps=$("predictStatus"),panel=$("predictPanel"),box=$("predictResultBox");
+  if(pa){
+    pa.classList.remove("selected-a");
+    pa.disabled=false;
+    pa.textContent="Wand A wins";
+  }
+  if(pb){
+    pb.classList.remove("selected-b");
+    pb.disabled=false;
+    pb.textContent="Wand B wins";
+  }
+  if(pc){
+    pc.disabled=false;
+    pc.classList.remove("is-locked");
+    pc.textContent="Confirm prediction · "+PREDICT_COST+" ✦";
+  }
+  if(ps){ps.textContent="";ps.style.color="#b9b4c9";}
+  if(panel){panel.hidden=true;}
+  if(box){box.replaceChildren();box.innerHTML="";}
+}
+function updatePredictionPanel(){
+  const panel=$("predictPanel"),pa=$("predictA"),pb=$("predictB"),pc=$("predictConfirm"),ps=$("predictStatus");
+  if(!panel)return;
+  const ready=!!(Duel.a&&Duel.b&&Duel.a.id!==Duel.b.id);
+  if(!ready){panel.hidden=true;return;}
+  panel.hidden=false;
+  const w=readWallet();
+  const coins=Math.max(0,+w.coins||0);
+  const canAfford=coins>=PREDICT_COST;
+  if(pa)pa.textContent=(Duel.a&&Duel.a.name?Duel.a.name:"Wand A")+" wins";
+  if(pb)pb.textContent=(Duel.b&&Duel.b.name?Duel.b.name:"Wand B")+" wins";
+  if(Duel.predictionPaid){
+    if(pa)pa.disabled=true;
+    if(pb)pb.disabled=true;
+    if(pc){pc.disabled=true;pc.classList.add("is-locked");pc.textContent="Prediction locked · stake paid";}
+    if(ps){
+      ps.textContent="Prediction locked on Wand "+(Duel.prediction==="a"?"A":"B")+". You can start the duel.";
+      ps.style.color="#7dffb3";
+    }
+    return;
+  }
+  if(pa){pa.disabled=false;pa.classList.toggle("selected-a",Duel.prediction==="a");}
+  if(pb){pb.disabled=false;pb.classList.toggle("selected-b",Duel.prediction==="b");}
+  if(pc){
+    pc.disabled=false;
+    pc.classList.remove("is-locked");
+    pc.textContent="Confirm prediction · "+PREDICT_COST+" ✦";
+  }
+  if(!canAfford){
+    if(ps){ps.textContent="Need "+PREDICT_COST+" coins to place a prediction. (You have "+coins+".)";ps.style.color="#fca5a5";}
+  }else if(!Duel.prediction){
+    if(ps){ps.textContent="Select a predicted winner, then press Confirm.";ps.style.color="#b9b4c9";}
+  }else{
+    if(ps){ps.textContent="Ready to stake "+PREDICT_COST+" coins on Wand "+(Duel.prediction==="a"?"A":"B")+".";ps.style.color="#f0d994";}
+  }
+}
+function setPredictChoice(side){
+  if(Duel.predictionPaid){toast("Prediction already locked for this duel.");return;}
+  if(!Duel.a||!Duel.b||Duel.a.id===Duel.b.id){toast("Choose two different wands first.");return;}
+  const w=readWallet();
+  if((+w.coins||0)<PREDICT_COST){toast("Need "+PREDICT_COST+" coins to predict. (You have "+(+w.coins||0)+".)");return;}
+  Duel.prediction=side;
+  updatePredictionPanel();
+  try{Sound.click();}catch(e){}
+}
+function confirmPrediction(ev){
+  if(ev){try{ev.preventDefault();}catch(e){}}
+  if(Duel.predictionPaid){toast("Prediction already locked. Press Start Duel.");return;}
+  if(!Duel.a||!Duel.b||Duel.a.id===Duel.b.id){toast("Choose two different wands first.");return;}
+  if(!Duel.prediction){toast("Select Wand A or Wand B as the winner first.");return;}
+  const w=readWallet();
+  const coins=Math.max(0,+w.coins||0);
+  if(coins<PREDICT_COST){toast("Not enough coins. Need "+PREDICT_COST+", have "+coins+".");return;}
+  if(!spendCoins(PREDICT_COST,"Duel prediction stake")){toast("Could not place stake.");return;}
+  Duel.predictionPaid=true;
+  Duel.predictionSettled=false;
+  updatePredictionPanel();
+  const start=$("duelStartBtn");
+  if(start)start.disabled=false;
+  toast("Prediction locked · "+PREDICT_COST+" coins staked");
+  try{Sound.click();}catch(e){}
+}
+function settlePrediction(winnerSide){
+  // winnerSide: 'a' | 'b' | null (stalemate)
+  if(!Duel.predictionPaid||Duel.predictionSettled)return;
+  Duel.predictionSettled=true;
+  const w=readWallet();
+  w.totalPredictions=(w.totalPredictions||0)+1;
+  writeWallet(w);
+  const box=$("predictResultBox");
+  if(box)box.replaceChildren();
+  if(winnerSide==null){
+    // refund stake on stalemate — fair
+    earnCoins(PREDICT_COST,"Stalemate refund");
+    if(box){
+      const el=document.createElement("div");
+      el.className="predict-result draw";
+      el.textContent="Stalemate — stake refunded (2 ✦)";
+      box.appendChild(el);
+    }
+    renderWallet();
+    return;
+  }
+  const correct=Duel.prediction===winnerSide;
+  if(correct){
+    earnCoins(PREDICT_PAYOUT,"Correct prediction payout");
+    recordCorrectPrediction();
+    if(box){
+      const el=document.createElement("div");
+      el.className="predict-result win";
+      el.textContent="★ Prediction correct! +4 coins";
+      box.appendChild(el);
+    }
+    toast("Prediction correct! +4 coins");
+  }else{
+    // stake already lost
+    if(box){
+      const el=document.createElement("div");
+      el.className="predict-result lose";
+      el.textContent="Prediction missed — stake lost";
+      box.appendChild(el);
+    }
+    toast("Prediction missed");
+  }
+  renderWallet();
+}
+
+/* --- Engraving --- */
+let selectedEngraving=null;
+function applyEngravingToShaft(shaftEl, engravingId){
+  if(!shaftEl)return;
+  ENGRAVINGS.forEach(e=>shaftEl.classList.remove(e.cls));
+  // Prefer dedicated layer child for visibility
+  let layer=shaftEl.querySelector(".engrave-layer");
+  if(!layer){
+    layer=document.createElement("div");
+    layer.className="engrave-layer";
+    shaftEl.appendChild(layer);
+  }
+  ENGRAVINGS.forEach(e=>layer.classList.remove(e.cls));
+  layer.classList.remove("active");
+  const eng=ENGRAVINGS.find(e=>e.id===engravingId);
+  if(eng){
+    shaftEl.classList.add(eng.cls);
+    layer.classList.add(eng.cls,"active");
+  }
+}
+function getCurrentEngraving(){
+  return readWallet().currentEngraving;
+}
+function setCurrentEngraving(id){
+  const w=readWallet();
+  w.currentEngraving=id||null;
+  writeWallet(w);
+  applyEngravingToShaft($("shaft"), id);
+  // badge under preview
+  let tag=$("engraveActiveTag");
+  if(!tag){
+    tag=document.createElement("div");
+    tag.id="engraveActiveTag";
+    tag.className="engrave-active-tag";
+    const info=document.querySelector(".info");
+    const specs=$("specs");
+    if(info&&specs)specs.insertAdjacentElement("afterend",tag);
+  }
+  if(id){
+    const eng=ENGRAVINGS.find(e=>e.id===id);
+    tag.hidden=false;
+    tag.textContent="✦ Engraved · "+(eng?eng.name:id);
+  }else{
+    tag.hidden=true;
+    tag.textContent="";
+  }
+}
+function openEngraving(){
+  const w=readWallet();
+  if(!w.engravingUnlocked){toast("Win 5 duel predictions to unlock the Engraving Workshop.");return;}
+  $("workshop").classList.add("hidden");
+  $("duelScreen").classList.remove("active");
+  const screen=$("engraveScreen");
+  screen.classList.add("active");
+  // Keep engraving UI inside the main shell look
+  screen.style.display="block";
+  selectedEngraving=w.currentEngraving||null;
+  renderEngraveGrid();
+  // Live preview current
+  if(selectedEngraving)applyEngravingToShaft($("shaft"), selectedEngraving);
+  try{Sound.book();}catch(e){}
+}
+function closeEngraving(){
+  const screen=$("engraveScreen");
+  screen.classList.remove("active");
+  screen.style.display="";
+  $("workshop").classList.remove("hidden");
+  // restore applied engraving on workbench (not just preview selection)
+  applyEngravingToShaft($("shaft"), getCurrentEngraving());
+  try{Sound.click();}catch(e){}
+}
+function refreshEngravePreview(){
+  const host=$("engravePreview");
+  if(!host)return;
+  host.replaceChildren();
+  const v=vals();
+  const stage=buildMiniWand(v, selectedEngraving||null);
+  host.appendChild(stage);
+}
+function renderEngraveGrid(){
+  const grid=$("engraveGrid");
+  if(!grid)return;
+  grid.replaceChildren();
+  ENGRAVINGS.forEach(e=>{
+    const card=document.createElement("button");
+    card.type="button";card.className="engrave-card"+(selectedEngraving===e.id?" selected":"");
+    const sw=document.createElement("div");sw.className="engrave-swatch";sw.style.background=e.swatch;
+    const h=document.createElement("h4");h.textContent=e.name;
+    const p=document.createElement("p");p.textContent=e.desc;
+    card.append(sw,h,p);
+    card.addEventListener("click",()=>{
+      selectedEngraving=e.id;
+      renderEngraveGrid();
+      applyEngravingToShaft($("shaft"), e.id);
+      refreshEngravePreview();
+      const note=$("engraveNote");
+      if(note)note.textContent="Preview: "+e.name+" — press Apply to keep it on this wand.";
+      try{Sound.click();}catch(err){}
+    });
+    grid.appendChild(card);
+  });
+  refreshEngravePreview();
+}
+
+
 /* ===== Duel prototype ===== */
 
 const Duel={
   a:null,b:null,
   scoreA:0,scoreB:0,round:0,maxRounds:3,busy:false,
   cracksA:0,cracksB:0,
+  prediction:null,predictionPaid:false,predictionSettled:false,
   stats(v){
     const power=4+((v.c%5)+1)+((v.w%3));
     const control=3+((v.c+2)%4)+Math.floor((15-v.l)/2);
-    const rarity=v.w>=9||v.c>=5?2:0;
-    return {power,control,rarity};
+    const meta=computeRarity(v);
+    const rarity=meta.rank; // 0..5 contributes to duel strength
+    return {power,control,rarity,rarityMeta:meta};
   },
   open(){
     $("workshop").classList.add("hidden");
+    $("engraveScreen").classList.remove("active");
     $("duelScreen").classList.add("active");
     $("duelStep").textContent="Select wands";
-    this.resetPick();
+    // Always start the arena on a clean prediction slate
+    $("duelArena").classList.remove("active");
+    $("duelPickPhase").style.display="";
+    if($("predictResultBox"))$("predictResultBox").replaceChildren();
+    if($("duelNextBtn"))$("duelNextBtn").hidden=true;
+    if($("duelRematchBtn"))$("duelRematchBtn").hidden=true;
+    if($("duelNewPickBtn"))$("duelNewPickBtn").hidden=true;
+    this.busy=false;
+    this.resetPick(); // clears wands + calls resetPredictionUI
+    resetPredictionUI(); // belt-and-braces full UI reset
     this.renderChoices();
+    updatePredictionPanel();
     try{Sound.book();}catch(e){}
   },
   close(){
+    // Refund unpaid-start prediction if player leaves after paying but before duel finishes
+    if(this.predictionPaid&&!this.predictionSettled&&$("duelPickPhase").style.display!=="none"){
+      earnCoins(PREDICT_COST,"Cancelled prediction refund");
+      toast("Prediction cancelled — 2 coins refunded");
+    }
     $("duelScreen").classList.remove("active");
     $("workshop").classList.remove("hidden");
     $("duelArena").classList.remove("active");
     $("duelPickPhase").style.display="";
     this.busy=false;
+    resetPredictionUI();
     try{Sound.click();}catch(e){}
   },
   resetPick(){
+    // If abandoning a paid-but-unsettled prediction on pick reset, refund
+    if(this.predictionPaid&&!this.predictionSettled){
+      earnCoins(PREDICT_COST,"Prediction reset refund");
+    }
     this.a=null;this.b=null;
     $("slotA").classList.remove("filled");
     $("slotB").classList.remove("filled");
@@ -2359,6 +3732,8 @@ const Duel={
     $("duelStartBtn").disabled=true;
     $("duelArena").classList.remove("active");
     $("duelPickPhase").style.display="";
+    resetPredictionUI();
+    updatePredictionPanel();
   },
   renderChoices(){
     const items=readCollection(),box=$("duelChoices"),need=$("duelNeedSave");
@@ -2372,9 +3747,14 @@ const Duel={
     items.forEach(item=>{
       const btn=document.createElement("button");
       btn.type="button";btn.className="duel-choice";
-      btn.innerHTML=`<h4></h4><p></p>`;
+      const meta=RARITY_META[item.rarity]||computeRarity(item.v);
+      btn.innerHTML=`<h4></h4><p></p><span class="rarity-tag"></span>`;
       btn.querySelector("h4").textContent=item.name;
       btn.querySelector("p").textContent=`${item.v.l}" · ${W[item.v.w][0]}`;
+      const rt=btn.querySelector(".rarity-tag");
+      rt.textContent=meta.icon+" "+meta.name;
+      rt.style.borderColor=meta.color+"88";rt.style.color=meta.color;
+      btn.classList.add("rarity-"+meta.id);
       if(this.a&&this.a.id===item.id)btn.classList.add("selected-a");
       if(this.b&&this.b.id===item.id)btn.classList.add("selected-b");
       btn.addEventListener("click",()=>this.pick(item));
@@ -2405,15 +3785,30 @@ const Duel={
     }
     slot.classList.add("filled");
     body.className="";body.replaceChildren();
-    body.appendChild(buildMiniWand(item.v));
+    body.appendChild(buildMiniWand(item.v,item.engraving));
     const n=document.createElement("div");n.style.cssText="text-align:center;color:#f2d98d;font-size:.88rem;margin-top:6px";
     n.textContent=item.name;body.appendChild(n);
+    const rMeta=RARITY_META[item.rarity]||computeRarity(item.v);
+    const rtag=document.createElement("div");rtag.className="rarity-tag";
+    rtag.style.cssText="display:inline-block;margin-top:4px;font:.62rem system-ui;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid";
+    rtag.textContent=rMeta.icon+" "+rMeta.name;
+    rtag.style.borderColor=rMeta.color+"88";rtag.style.color=rMeta.color;
+    body.appendChild(rtag);
   },
   syncStart(){
-    $("duelStartBtn").disabled=!(this.a&&this.b&&this.a.id!==this.b.id);
+    updatePredictionPanel();
+    // Must have both wands AND a paid prediction
+    $("duelStartBtn").disabled=!(this.a&&this.b&&this.a.id!==this.b.id&&this.predictionPaid);
   },
   start(){
     if(!this.a||!this.b)return;
+    if(!this.predictionPaid){
+      toast("Confirm a prediction (2 coins) before starting the duel.");
+      updatePredictionPanel();
+      return;
+    }
+    // Fresh duel settlement flag for this match
+    this.predictionSettled=false;
     this.scoreA=0;this.scoreB=0;this.round=0;this.busy=false;
     this.cracksA=0;this.cracksB=0;this.maxCracks=3;
     $("duelPickPhase").style.display="none";
@@ -2423,7 +3818,10 @@ const Duel={
     $("duelRematchBtn").hidden=true;
     $("duelNewPickBtn").hidden=true;
     $("duelLog").replaceChildren();
+    if($("predictResultBox"))$("predictResultBox").replaceChildren();
     $("duelScore").textContent="✧ 0  —  0 ✧";
+    $("duelScore").title="Round wins · A left, B right";
+    $("duelScore").dataset.integrity="Integrity 3♥ — 3♥";
     $("duelBanner").textContent="First wand to shatter loses. Cracks only on a lost exchange…";
     this.showFighters();
     try{Sound.cast();}catch(e){}
@@ -2432,7 +3830,7 @@ const Duel={
   showFighters(){
     const fill=(el,item)=>{
       el.replaceChildren();
-      el.appendChild(buildMiniWand(item.v));
+      el.appendChild(buildMiniWand(item.v,item.engraving));
       const name=document.createElement("div");name.className="name";name.textContent=item.name;
       const meta=document.createElement("div");meta.className="meta";
       const st=this.stats(item.v);
@@ -2447,7 +3845,7 @@ const Duel={
     const mount=(sideEl,item)=>{
       sideEl.classList.remove("cracked-1","cracked-2","cracked-3","shattering","casting","winner-pulse");
       sideEl.replaceChildren();
-      sideEl.appendChild(buildDuelWand(item.v));
+      sideEl.appendChild(buildDuelWand(item.v,item.engraving));
     };
     mount($("duelSideA"),this.a);
     mount($("duelSideB"),this.b);
@@ -2589,16 +3987,16 @@ const Duel={
     const ix=r.left-sr.left+r.width*0.65;
     const iy=r.top-sr.top+r.height/2;
 
-    FX.sparks(sr.left+ix,sr.top+iy,"#ffaa44",22,80,{fall:60});
+    FX.sparks(sr.left+ix,sr.top+iy,"#ffaa44",12,55,{fall:40});
     // wood chips
-    this.emitWoodDebris(side, 18);
+    this.emitWoodDebris(side, 8);
     // tip magical sparks
     const item=side.id==="duelSideA"?this.a:this.b;
     const c=C[item.v.c];
     const ox=tr.left+tr.width/2-sr.left, oy=tr.top+tr.height/2-sr.top;
-    for(let i=0;i<14;i++){
-      const ang=Math.random()*Math.PI*2,d=12+Math.random()*40;
-      spawnParticle(stage,ox,oy,Math.cos(ang)*d,Math.sin(ang)*d,c,{size:3+Math.random()*5,dur:400+Math.random()*350,cls:"sparkle",spark:"#fff",glow:c[2]});
+    for(let i=0;i<7;i++){
+      const ang=Math.random()*Math.PI*2,d=10+Math.random()*28;
+      spawnParticle(stage,ox,oy,Math.cos(ang)*d,Math.sin(ang)*d,c,{size:2+Math.random()*3,dur:320+Math.random()*280,cls:"sparkle",spark:"#fff",glow:c[2]});
     }
     try{Sound.noise(0.15,0.09);Sound.tone(220,0.12,"square",0.04,40);}catch(e){}
   },
@@ -2643,9 +4041,11 @@ const Duel={
           this.log(`R${this.round} · ${this.b.name} wins · A crack ${this.cracksA}/${this.maxCracks}`);
           try{Sound.save();}catch(e){}
         }
-        // Scoreboard shows crack damage
-        $("duelScore").textContent=`✧ ${this.cracksA}  —  ${this.cracksB} ✧`;
-        $("duelScore").title="Cracks (first to shatter loses)";
+        // Scoreboard: round wins for A (left) and B (right)
+        $("duelScore").textContent=`✧ ${this.scoreA}  —  ${this.scoreB} ✧`;
+        $("duelScore").title="Round wins · A left, B right · First wand to 3 cracks shatters";
+        const intA=this.maxCracks-this.cracksA,intB=this.maxCracks-this.cracksB;
+        $("duelScore").dataset.integrity=`Integrity ${intA}♥ — ${intB}♥`;
         this.applyCrackClasses();
         if(loserSide){
           loserSide.classList.remove("just-cracked");
@@ -2707,21 +4107,88 @@ const Duel={
     $("duelNextBtn").hidden=true;
     $("duelRematchBtn").hidden=false;
     $("duelNewPickBtn").hidden=false;
+    // Settle prediction once
+    let winSide=null;
+    if(aBroken&&!bBroken)winSide="b";
+    else if(bBroken&&!aBroken)winSide="a";
+    // stalemate -> null
+    settlePrediction(winSide);
     try{Sound.save();}catch(e){}
   }
 };
 
-$("duelBtn").addEventListener("click",()=>Duel.open());
-$("duelBack").addEventListener("click",()=>Duel.close());
-$("duelClearPick").addEventListener("click",()=>{Duel.resetPick();Duel.renderChoices();});
-$("duelStartBtn").addEventListener("click",()=>Duel.start());
-$("duelNextBtn").addEventListener("click",()=>{$("duelNextBtn").hidden=true;Duel.playRound();});
-$("duelRematchBtn").addEventListener("click",()=>Duel.start());
-$("duelNewPickBtn").addEventListener("click",()=>{
-  $("duelArena").classList.remove("active");
-  $("duelPickPhase").style.display="";
-  $("duelStep").textContent="Select wands";
-  Duel.resetPick();Duel.renderChoices();
+on("duelBtn","click",()=>Duel.open());
+on("duelBack","click",()=>Duel.close());
+on("duelClearPick","click",()=>{Duel.resetPick();Duel.renderChoices();});
+on("duelStartBtn","click",()=>Duel.start());
+on("duelNextBtn","click",()=>{const b=$("duelNextBtn");if(b)b.hidden=true;Duel.playRound();});
+// Prediction controls
+on("predictA","click",()=>setPredictChoice("a"));
+on("predictB","click",()=>setPredictChoice("b"));
+on("predictConfirm","click",confirmPrediction);
+// Engraving
+on("engraveBtn","click",()=>{
+  const w=readWallet();
+  if(w.engravingUnlocked)openEngraving();
+  else toast("Engraving locked — win "+(5-Math.min(5,w.correctPredictions||0))+" more correct duel predictions ("+(w.correctPredictions||0)+"/5).");
+});
+on("engraveBack","click",closeEngraving);
+on("engraveApply","click",()=>{
+  if(!selectedEngraving){toast("Select an engraving design first.");return;}
+  setCurrentEngraving(selectedEngraving);
+  applyEngravingToShaft($("shaft"), selectedEngraving);
+  try{refreshEngravePreview();}catch(e){}
+  const eng=ENGRAVINGS.find(e=>e.id===selectedEngraving);
+  const note=$("engraveNote");
+  if(note)note.textContent="Applied: "+(eng?eng.name:"design")+" — visible on the workbench wand. Save to keep it in your collection.";
+  toast((eng?eng.name:"Engraving")+" applied!");
+  try{Sound.save();}catch(e){}
+});
+on("engraveClear","click",()=>{
+  selectedEngraving=null;
+  setCurrentEngraving(null);
+  try{renderEngraveGrid();}catch(e){}
+  const note=$("engraveNote");
+  if(note)note.textContent="Engraving removed from the workbench wand.";
+  toast("Engraving removed");
+  try{Sound.click();}catch(e){}
+});
+function prepareFreshPrediction(keepWands){
+  Duel.prediction=null;
+  Duel.predictionPaid=false;
+  Duel.predictionSettled=false;
+  const pa=$("predictA"),pb=$("predictB"),pc=$("predictConfirm"),ps=$("predictStatus"),panel=$("predictPanel"),box=$("predictResultBox");
+  if(pa){pa.classList.remove("selected-a");pa.disabled=false;pa.textContent=(Duel.a&&Duel.a.name?Duel.a.name:"Wand A")+" wins";}
+  if(pb){pb.classList.remove("selected-b");pb.disabled=false;pb.textContent=(Duel.b&&Duel.b.name?Duel.b.name:"Wand B")+" wins";}
+  if(pc){pc.disabled=false;pc.classList.remove("is-locked");pc.textContent="Confirm prediction · "+PREDICT_COST+" ✦";}
+  if(ps){ps.textContent="";ps.style.color="#b9b4c9";}
+  if(box){box.replaceChildren();}
+  $("duelArena")&&$("duelArena").classList.remove("active");
+  const pick=$("duelPickPhase");if(pick)pick.style.display="";
+  const step=$("duelStep");if(step)step.textContent="Select wands";
+  if(panel){
+    const ready=!!(Duel.a&&Duel.b&&Duel.a.id!==Duel.b.id);
+    panel.hidden=!ready;
+  }
+  const start=$("duelStartBtn");if(start)start.disabled=true;
+  if(keepWands){
+    if(Duel.a)Duel.fillSlot("a",Duel.a);
+    if(Duel.b)Duel.fillSlot("b",Duel.b);
+    Duel.renderChoices();
+  }
+  updatePredictionPanel();
+}
+on("duelRematchBtn","click",()=>{
+  prepareFreshPrediction(true);
+  toast("Place a new prediction to rematch.");
+});
+on("duelNewPickBtn","click",()=>{
+  Duel.resetPick();
+  Duel.renderChoices();
+  $("duelArena")&&$("duelArena").classList.remove("active");
+  const pick=$("duelPickPhase");if(pick)pick.style.display="";
+  const step=$("duelStep");if(step)step.textContent="Select wands";
+  updatePredictionPanel();
 });
 
 /* ===== Fractures: each lost exchange opens new branching splits ===== */
@@ -2753,7 +4220,34 @@ Duel.applyCrackClasses=function(){
   }
  });
 };
-go();renderCollection();
+try{
+  renderWallet();
+  go();
+  applyEngravingToShaft($("shaft"), getCurrentEngraving());
+  const engId=getCurrentEngraving();
+  if(engId){
+    const e=ENGRAVINGS.find(x=>x.id===engId);
+    if(e){
+      let t=$("engraveActiveTag");
+      if(!t){
+        t=document.createElement("div");
+        t.id="engraveActiveTag";
+        t.className="engrave-active-tag";
+        const s=$("specs");
+        if(s)s.insertAdjacentElement("afterend",t);
+      }
+      t.hidden=false;
+      t.textContent="✦ Engraved · "+e.name;
+    }
+  }
+  renderCollection();
+  renderDiscoveries();
+}catch(err){
+  console.error("Arcane init error",err);
+  try{renderWallet();}catch(e){}
+  try{go();}catch(e){}
+  try{renderCollection();}catch(e){}
+}
 </script>
 </body>
 </html>
